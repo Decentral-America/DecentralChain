@@ -12,7 +12,8 @@ export const healthFilePath = (env: NodeJS.ProcessEnv = process.env): string =>
 /** Records a successful update. Never throws: a marker that cannot be written must not stop the daemon. */
 export const touchHealthFile = (file: string = healthFilePath()): void => {
   try {
-    writeFileSync(file, `${new Date().toISOString()}\n`);
+    // Owner-only: the healthcheck runs as the same user.
+    writeFileSync(file, `${new Date().toISOString()}\n`, { mode: 0o600 });
   } catch {
     // The healthcheck then reports unhealthy, which is the right signal for an unwritable marker.
   }
