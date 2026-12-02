@@ -196,18 +196,24 @@ test.describe('Network page sub-tabs', () => {
     await page.goto('/network');
     await page.waitForLoadState('domcontentloaded');
     const peersTab = page.getByRole('tab', { name: /peers/i });
-    await peersTab.click();
     const panel = page.getByRole('tabpanel', { name: /peers/i }).first();
-    await expect(panel).toBeVisible();
+    // A click before hydration is dropped, so retry until the panel opens.
+    await expect(async () => {
+      await peersTab.click();
+      await expect(panel).toBeVisible({ timeout: 1000 });
+    }).toPass();
   });
 
   test('switching to Node tab renders node panel', async ({ page }) => {
     await page.goto('/network');
     await page.waitForLoadState('domcontentloaded');
     const nodeTab = page.getByRole('tab', { name: /node/i });
-    await nodeTab.click();
     const panel = page.getByRole('tabpanel', { name: /node/i }).first();
-    await expect(panel).toBeVisible();
+    // A click before hydration is dropped, so retry until the panel opens.
+    await expect(async () => {
+      await nodeTab.click();
+      await expect(panel).toBeVisible({ timeout: 1000 });
+    }).toPass();
   });
 });
 

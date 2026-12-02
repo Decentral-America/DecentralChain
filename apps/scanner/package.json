@@ -70,6 +70,16 @@
   "name": "scanner",
   "nx": {
     "targets": {
+      "e2e": {
+        "dependsOn": [
+          "^build"
+        ],
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "playwright test",
+          "cwd": "apps/scanner"
+        }
+      },
       "build": {
         "outputs": [
           "{projectRoot}/build"

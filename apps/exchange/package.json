@@ -97,15 +97,7 @@
     "tags": [
       "scope:app",
       "layer:5"
-    ],
-    "targets": {
-      "test:e2e": {
-        "executor": "@nx/playwright:playwright",
-        "options": {
-          "config": "apps/exchange/playwright.config.ts"
-        }
-      }
-    }
+    ]
   },
   "private": true,
   "repository": {
