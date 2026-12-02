@@ -1,5 +1,9 @@
 import { defineConfig } from '@playwright/test';
 
+// E2E_BASE_URL points the suite at an already running server (e.g. `react-router-serve`
+// on a production build) instead of starting the dev server.
+const externalBaseURL = process.env.E2E_BASE_URL;
+
 export default defineConfig({
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },
@@ -15,15 +19,17 @@ export default defineConfig({
   testDir: './e2e',
   timeout: 30_000,
   use: {
-    baseURL: 'http://localhost:5173',
+    baseURL: externalBaseURL ?? 'http://localhost:5173',
     headless: true,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },
-  webServer: {
-    command: 'pnpm run dev --port 5173',
-    port: 5173,
-    reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
-  },
+  webServer: externalBaseURL
+    ? undefined
+    : {
+        command: 'pnpm run dev --port 5173',
+        port: 5173,
+        reuseExistingServer: !process.env.CI,
+        timeout: 60_000,
+      },
 });

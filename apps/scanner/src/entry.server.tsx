@@ -3,7 +3,9 @@ import { createReadableStreamFromReadable } from '@react-router/node';
 import { isbot } from 'isbot';
 import { renderToPipeableStream } from 'react-dom/server';
 import { type EntryContext, type RouterContextProvider, ServerRouter } from 'react-router';
+import { buildCsp, generateNonce } from '@/lib/csp';
 import { logError } from '@/lib/error-logger';
+import { NonceContext } from '@/lib/nonce';
 import { classifyServerError, describeRequest } from '@/lib/server-error';
 import { isMainnet } from '@/lib/site';
 
@@ -18,11 +20,14 @@ export default function handleRequest(
 ): Promise<Response> {
   return new Promise((resolve, reject) => {
     let shellRendered = false;
+    const nonce = generateNonce();
     const userAgent = request.headers.get('user-agent');
     const readyEvent = isbot(userAgent ?? '') ? 'onAllReady' : 'onShellReady';
 
     const { pipe, abort } = renderToPipeableStream(
-      <ServerRouter context={routerContext} url={request.url} />,
+      <NonceContext.Provider value={nonce}>
+        <ServerRouter context={routerContext} url={request.url} nonce={nonce} />
+      </NonceContext.Provider>,
       {
         [readyEvent]() {
           shellRendered = true;
@@ -38,10 +43,7 @@ export default function handleRequest(
             'camera=(), microphone=(), geolocation=(), interest-cohort=()',
           );
           responseHeaders.set('Cross-Origin-Opener-Policy', 'same-origin');
-          responseHeaders.set(
-            'Content-Security-Policy',
-            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
-          );
+          responseHeaders.set('Content-Security-Policy', buildCsp(nonce, process.env));
           if (!isMainnet()) responseHeaders.set('X-Robots-Tag', 'noindex, nofollow');
           resolve(
             new Response(stream, {
