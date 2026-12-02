@@ -31,6 +31,7 @@
     "bulletproof": "pnpm nx run-many -t biome-fix --exclude=data-service && pnpm run typecheck && pnpm run test",
     "bulletproof:check": "pnpm nx run-many -t biome-lint --exclude=data-service && pnpm run typecheck && pnpm run test",
     "check:boundaries": "node scripts/check-boundaries.mjs",
+    "docs:api": "pnpm --filter @decentralchain/typedoc-api exec typedoc --options ../../typedoc.json",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "graph": "nx graph",

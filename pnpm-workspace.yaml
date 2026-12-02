@@ -7,6 +7,7 @@ packages:
   - 'packages/e2e-blockchain'
   - 'apps/*'
   - 'e2e'
+  - 'tools/typedoc'
 
 catalog:
   '@arethetypeswrong/cli': 0.18.5
@@ -34,6 +35,7 @@ catalog:
   publint: 0.3.24
   size-limit: 14.1.0
   tsdown: 0.23.0
+  typedoc: 0.28.20
   vitest: 4.1.12
 
 # pnpm v11: non-auth .npmrc settings are ignored; declare them here instead.
@@ -69,6 +71,11 @@ allowBuilds:
   workerd: false
 
 overrides:
+  # 2026-12-02 advisories: GHSA-ghv9-86vm-4v8m (cross-spawn), GHSA-2rq8-3rm6-2w8f and -qhgm-jj2j-75wj
+  # (react-router) and ws pong-response memory exhaustion.
+  'cross-spawn@>=7.0.0 <7.1.0': '>=7.1.0 <8'
+  'react-router@>=8.0.0 <8.5.1': '>=8.5.1 <9'
+  'terser@>=5.0.0 <5.51.3': '>=5.51.3 <6'
   # vite 8.3.0-8.3.2 advisories (GHSA-698v-4r3x-3vcv, -r825-w8mm-5pxw, -587h-7wmj-h5pm, -rq7h-c2jc-7f22, -vfpm-58rq-9qcg);
   # fixed in 8.3.3. Reached transitively via vitest and nx with no patched parent range.
   vite: '>=8.3.3 <9.0.0'
@@ -164,7 +171,7 @@ overrides:
   # valibot <=1.4.1: record() issue paths can make flatten() throw for inherited
   # Object property names (GHSA advisory); 1.4.2 patches it.
   valibot: '>=1.4.2'
-  ws: '>=8.20.1'
+  ws: '>=8.23.0'
   yaml: '>=2.8.3'
   yauzl: '^3.2.1'
 
