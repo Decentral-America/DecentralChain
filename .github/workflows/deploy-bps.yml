@@ -3,26 +3,31 @@ name: Deploy BPS
 on:
   # Tag-based release trigger: deploy fires only when you explicitly push a
   # versioned tag — never on branch merges. Ship when you're ready.
-  # Usage: git tag bps/v1.2.3 && git push origin bps/v1.2.3
+  # Usage: git tag bps/<network>/v1.2.3 && git push origin bps/<network>/v1.2.3
   push:
     tags:
+      - 'bps/testnet/v*.*.*'
+      - 'bps/stagenet/v*.*.*'
+      - 'bps/mainnet/v*.*.*'
+      # No network in the tag: matched only so that the run fails with the reason.
       - 'bps/v*.*.*'
 
-  # Manual dispatch: deploy to stagenet or testnet on demand.
+  # Manual dispatch: deploy to any network on demand.
   workflow_dispatch:
     inputs:
       network:
-        description: 'Network to deploy (stagenet or testnet)'
+        description: 'Network to deploy'
         required: true
-        default: 'stagenet'
+        default: 'testnet'
         type: choice
         options:
-          - stagenet
           - testnet
+          - stagenet
+          - mainnet
 
 concurrency:
   # One deploy per network at a time.
-  group: ci-deploy-bps-${{ github.event_name == 'workflow_dispatch' && inputs.network || 'mainnet' }}
+  group: ci-deploy-bps-${{ inputs.network || (startsWith(github.ref_name, 'bps/testnet/') && 'testnet') || (startsWith(github.ref_name, 'bps/stagenet/') && 'stagenet') || (startsWith(github.ref_name, 'bps/mainnet/') && 'mainnet') || 'refused' }}
   # Never cancel an in-flight deploy — killing an SSH session mid-restart leaves
   # the service in a broken state. Queue the new run instead.
   cancel-in-progress: false
@@ -55,6 +60,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Resolve the target network (refuses a tag that names none)
+        env:
+          INPUT_NETWORK: ${{ inputs.network }}
+        run: ./scripts/resolve-deploy-network.sh bps
 
       - name: Require the deployed commit to be on main
         run: |
@@ -167,17 +177,20 @@ jobs:
     outputs:
       network: ${{ steps.network.outputs.network }}
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       - name: Determine target network
         id: network
         env:
           INPUT_NETWORK: ${{ inputs.network }}
         run: |
           set -euo pipefail
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            echo "network=${INPUT_NETWORK}" >> "$GITHUB_OUTPUT"
-          else
-            echo "network=mainnet" >> "$GITHUB_OUTPUT"
-          fi
+          NETWORK=$(./scripts/resolve-deploy-network.sh bps)
+          echo "network=$NETWORK" >> "$GITHUB_OUTPUT"
+
 
   # ── Deploy via infra reusable workflow ────────────────────────────────────────
   # Calls Decentral-America/infra/.github/workflows/deploy-container.yml.
