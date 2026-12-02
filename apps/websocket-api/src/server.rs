@@ -170,6 +170,13 @@ pub fn start<R: Repo + 'static>(
     (stop_tx, server_fut)
 }
 
+/// Largest inbound WebSocket message accepted from a client. Client messages are small JSON
+/// subscribe/unsubscribe/ping requests, so 64 KiB is far above any legitimate use while bounding
+/// per-connection memory. A larger message closes the connection (tungstenite "message too long").
+pub const MAX_WS_MESSAGE_BYTES: usize = 64 * 1024;
+/// Largest single inbound WebSocket frame; equal to the message cap so fragmentation cannot evade it.
+pub const MAX_WS_FRAME_BYTES: usize = MAX_WS_MESSAGE_BYTES;
+
 async fn ws_handler<R: Repo + 'static>(
     ws: WebSocketUpgrade,
     ConnectInfo(peer): ConnectInfo<SocketAddr>,
@@ -197,7 +204,9 @@ async fn ws_handler<R: Repo + 'static>(
         }
     };
 
-    ws.on_upgrade(move |socket| async move {
+    ws.max_message_size(MAX_WS_MESSAGE_BYTES)
+        .max_frame_size(MAX_WS_FRAME_BYTES)
+        .on_upgrade(move |socket| async move {
         // Hold the global permit and the per-IP slot for the lifetime of this connection.
         let _permit = permit;
         let _ip_guard = ip_guard;
