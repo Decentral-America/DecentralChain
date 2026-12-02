@@ -5,7 +5,11 @@ import { sentryVitePlugin } from '@sentry/vite-plugin';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 import pkg from './package.json' with { type: 'json' };
-import { resolveBuildNetwork, withNoindexHeader } from './scripts/verifyHeaders.js';
+import {
+  resolveBuildNetwork,
+  withCspReportOnly,
+  withNoindexHeader,
+} from './scripts/verifyHeaders.js';
 
 const { NODE_ENV, VITE_API_URL, VITE_NODE_URL, VITE_SOLANA_RPC_URL } = process.env;
 
@@ -81,15 +85,22 @@ const bridgeEnvGuard = (): Plugin => ({
 const networkIndexingPlugin = (): Plugin => {
   let headersFile = '';
   let network = 'mainnet';
+  let cspMode = 'enforce';
+  let cspReportUri = '';
   return {
     apply: 'build',
     closeBundle() {
-      if (network === 'mainnet') return;
-      writeFileSync(headersFile, withNoindexHeader(readFileSync(headersFile, 'utf8')));
+      let text = readFileSync(headersFile, 'utf8');
+      // Report-Only rollout switch (ECO-129): the source file stays enforcing.
+      if (cspMode === 'report-only') text = withCspReportOnly(text, cspReportUri);
+      if (network !== 'mainnet') text = withNoindexHeader(text);
+      writeFileSync(headersFile, text);
     },
     configResolved(config) {
       // Throws for a production build without VITE_NETWORK (no silent mainnet default).
       network = resolveBuildNetwork(config.env, config.isProduction);
+      cspMode = config.env.VITE_CSP_MODE === 'report-only' ? 'report-only' : 'enforce';
+      cspReportUri = config.env.VITE_CSP_REPORT_URI ?? '';
       headersFile = path.resolve(config.root, config.build.outDir, '_headers');
     },
     name: 'network-indexing',

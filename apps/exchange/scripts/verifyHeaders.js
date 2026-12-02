@@ -86,6 +86,31 @@ export function withNoindexHeader(text) {
   return lines.join('\n');
 }
 
+/** Header names the CSP ships under, per rollout mode. */
+const CSP_HEADER = {
+  enforce: 'content-security-policy',
+  'report-only': 'content-security-policy-report-only',
+};
+
+/**
+ * Switches the `/*` rule's enforcing Content-Security-Policy to
+ * Content-Security-Policy-Report-Only (ECO-129 rollout phase), appending
+ * `report-uri <reportUri>` when given. Applied to dist/_headers only; the source
+ * file always stays enforcing.
+ */
+export function withCspReportOnly(text, reportUri) {
+  let found = false;
+  const out = text.split('\n').map((line) => {
+    if (!/^\s+Content-Security-Policy\s*:/i.test(line)) return line;
+    found = true;
+    const value = line.slice(line.indexOf(':') + 1).trim();
+    const withReport = reportUri ? `${value}; report-uri ${reportUri}` : value;
+    return `  Content-Security-Policy-Report-Only: ${withReport}`;
+  });
+  if (!found) throw new Error('_headers has no Content-Security-Policy to switch to Report-Only');
+  return out.join('\n');
+}
+
 export function parseCsp(value) {
   const directives = new Map();
   for (const part of value.split(';')) {
@@ -142,7 +167,13 @@ function checkSourceBreadth(directives, analyticsEnabled) {
 
 export function checkHeaders(
   text,
-  { network, requiredOrigins = [], bundleOrigins = [], analyticsEnabled = false },
+  {
+    network,
+    requiredOrigins = [],
+    bundleOrigins = [],
+    analyticsEnabled = false,
+    cspMode = 'enforce',
+  },
 ) {
   const problems = [];
   text.split('\n').forEach((line, index) => {
@@ -152,10 +183,15 @@ export function checkHeaders(
   });
 
   const root = headersForPattern(parseHeadersFile(text), '/*');
-  const csp = root.get('content-security-policy');
+  const cspName = CSP_HEADER[cspMode];
+  if (!cspName) throw new Error(`unknown CSP mode "${cspMode}"`);
+  const csp = root.get(cspName);
   if (!csp) {
-    problems.push('/* has no Content-Security-Policy');
+    problems.push(`/* has no ${cspMode === 'enforce' ? 'Content-Security-Policy' : cspName}`);
   } else {
+    if (cspMode === 'report-only' && root.has(CSP_HEADER.enforce)) {
+      problems.push('report-only build must not also send an enforcing Content-Security-Policy');
+    }
     const directives = parseCsp(csp);
     const expectExactly = (name, expected) => {
       const actual = (directives.get(name) ?? []).join(' ');
@@ -167,6 +203,11 @@ export function checkHeaders(
     if ((directives.get('script-src') ?? []).includes("'unsafe-inline'")) {
       problems.push("CSP script-src must not allow 'unsafe-inline'");
     }
+    for (const name of ['script-src', 'default-src']) {
+      if ((directives.get(name) ?? []).includes("'unsafe-eval'")) {
+        problems.push(`CSP ${name} must not allow 'unsafe-eval'`);
+      }
+    }
     problems.push(...checkSourceBreadth(directives, analyticsEnabled));
     const connect = directives.get('connect-src') ?? [];
     for (const origin of requiredOrigins) {
@@ -174,7 +215,7 @@ export function checkHeaders(
         problems.push(`CSP connect-src does not allow ${origin}`);
       }
     }
-    problems.push(...checkBundleOrigins(text, bundleOrigins));
+    problems.push(...checkBundleOrigins(text, bundleOrigins, TEMPLATED_ORIGINS, cspName));
   }
 
   const maxAge = Number(
@@ -222,6 +263,10 @@ export const NON_FETCH_ORIGINS = new Map([
   ['https://testnet.decentralscan.com', 'explorer links; the exchange never calls the explorer'],
   ['https://stagenet.decentralscan.com', 'explorer links; the exchange never calls the explorer'],
   ['https://github.com', 'outbound links'],
+  [
+    'https://www.tradingview.com',
+    'lightweight-charts attribution link (an <a href>, never fetched)',
+  ],
   ['https://solflare.com', 'wallet install links'],
   ['https://phantom.app', 'wallet install links'],
   ['https://solanamobile.com', 'wallet install links'],
@@ -351,8 +396,13 @@ function collectOrigins(text, origins) {
  * non-fetch references. A fully templated host cannot be matched against the
  * CSP, so it is reported unless `allowedTemplated` lists it.
  */
-export function checkBundleOrigins(headersText, origins, allowedTemplated = TEMPLATED_ORIGINS) {
-  const csp = headersForPattern(parseHeadersFile(headersText), '/*').get('content-security-policy');
+export function checkBundleOrigins(
+  headersText,
+  origins,
+  allowedTemplated = TEMPLATED_ORIGINS,
+  cspName = CSP_HEADER.enforce,
+) {
+  const csp = headersForPattern(parseHeadersFile(headersText), '/*').get(cspName);
   if (!csp || origins.length === 0) return [];
   const directives = parseCsp(csp);
   const sources = [
@@ -429,6 +479,7 @@ function main([file, network]) {
   const problems = checkHeaders(readFileSync(file, 'utf8'), {
     analyticsEnabled: analyticsEnabledFor(network),
     bundleOrigins: scanBundleOrigins(path.dirname(path.resolve(file))),
+    cspMode: process.env.VITE_CSP_MODE === 'report-only' ? 'report-only' : 'enforce',
     network,
     requiredOrigins: requiredOriginsFor(network),
   });

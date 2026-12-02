@@ -1,13 +1,21 @@
 # Security headers for every response. Cloudflare Pages serves this file; the
 # nginx configs in this app are not in the production path.
 #
+# Content-Security-Policy ships ENFORCING here. To run it as Report-Only first
+# (ECO-129 rollout), build with VITE_CSP_MODE=report-only and, optionally,
+# VITE_CSP_REPORT_URI=<Sentry CSP report endpoint>; vite.config.ts then renames
+# the header in dist/_headers only. Unset or "enforce" leaves this file as is.
+# connect-src keeps https://amm-indexer-production.up.railway.app: src/services/amm/indexer.ts
+# fetches it (pool stats, recent swaps), so dropping it would block the Swap pools panel.
+# CI (check-csp target) fails if this file has no Content-Security-Policy.
+#
 # Cloudflare merges every rule whose pattern matches a request (a repeated
 # header is comma-joined), so nothing set on /* may be set again on a narrower
 # pattern. That is why /* sets no Cache-Control: HTML gets Pages' default
 # (public, max-age=0, must-revalidate) and hashed assets keep a clean
 # "immutable". scripts/verifyHeaders.js enforces all of this on dist/_headers.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' blob: https://s3.tradingview.com https://*.tradingview.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://s3.tradingview.com https://*.tradingview.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.decentralchain.io wss://*.decentralchain.io https://api-production-c9a68.up.railway.app https://amm-indexer-production.up.railway.app https://api.mainnet-beta.solana.com wss://api.mainnet-beta.solana.com https://*.helius-rpc.com wss://*.helius-rpc.com ws://localhost:* https://s3.tradingview.com https://*.tradingview.com https://cdn.jsdelivr.net https://*.ingest.de.sentry.io; frame-src 'self' https://connect.solflare.com https://s3.tradingview.com https://*.tradingview.com https://www.tradingview-widget.com https://s.tradingview.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.decentralchain.io wss://*.decentralchain.io https://api-production-c9a68.up.railway.app https://amm-indexer-production.up.railway.app https://api.mainnet-beta.solana.com wss://api.mainnet-beta.solana.com https://*.helius-rpc.com wss://*.helius-rpc.com ws://localhost:* https://cdn.jsdelivr.net https://*.ingest.de.sentry.io; frame-src 'self' https://connect.solflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=63072000; includeSubDomains
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
