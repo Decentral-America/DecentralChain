@@ -55,3 +55,33 @@ version control. Kubernetes or a shared cluster would couple stagenet to testnet
 ### Consequences
 - ECO-2109 generates the genesis from four public keys supplied at provisioning time.
 - Teardown (`terraform destroy`) is allowed only on resources created for stagenet by that code.
+
+## D-3. GPL curve25519 and the public plugin jars (ECO-2116, analysis ready, counsel sign-off pending)
+
+This is an engineering analysis, not legal advice. The decision itself belongs to counsel.
+
+### Facts checked 2026-12-02
+- `io.decentralchain:curve25519` 1.0.1 is GPL-3.0-only (`packages/jvm/curve25519`); node-scala ships notices for it
+  (`THIRD_PARTY_NOTICES.md`, `META-INF/NOTICE`) and treats the Docker image and DEB as a combined work under GPL-3.0.
+- The public repo `Decentral-America/infra` (visibility PUBLIC) tracks two plugin jars: `plugins/testnet/ext.jar`
+  (dex-ext, 188 KB) and `plugins/testnet/grpc.jar` (dex-grpc, 4.9 MB), both built from commit `0767d2468ae8`.
+- Neither jar contains curve25519 classes (no `curve25519`/`whispersystems` entries); they are loaded onto the same
+  classpath as the node/matcher, which does link curve25519.
+- The matcher and node source are public; the curve25519 source is public at the link above.
+
+### Question for counsel
+Whether jars that run in the same JVM as GPL-3.0 curve25519, but do not contain it, may stay public under their
+current terms, or whether they (and the matcher distribution) must be offered under GPL-3.0 terms.
+
+### Options
+1. Keep the jars public and document the GPL notice and source offer next to them (lowest effort, depends on counsel
+   accepting "same classpath, not bundled").
+2. Remove the jars from the public repo (private artifact store or GHCR with access control) and publish only
+   source and a build recipe. The jars are binary build outputs and need not live in git anyway.
+3. Relicense the combined matcher plugins under GPL-3.0-compatible terms.
+
+### Recommendation
+Option 2 as the conservative default until counsel signs off, plus a `NOTICE` in the infra repo either way.
+
+### Status
+Counsel sign-off is human and not obtained. Ticket ECO-2116 returns to To Do with this analysis attached.
