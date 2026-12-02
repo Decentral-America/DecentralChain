@@ -26,6 +26,10 @@ ignore = [
     # it never processes untrusted archives in production. Track upstream fix at:
     # https://github.com/nickelc/tokio-tar/issues — remove once testcontainers-modules upgrades.
     { id = "RUSTSEC-2025-0111", reason = "test-only transitive dep via testcontainers-modules; no production tar parsing" },
+    # RUSTSEC-2026-0543: chrono is marked unmaintained (not a vulnerability). It is a direct
+    # dependency and part of the diesel type mapping, so replacing it is a migration of its own.
+    # Review by 2027-03-01.
+    { id = "RUSTSEC-2026-0543", reason = "unmaintained notice only; replacement requires a diesel type migration" },
 ]
 
 # ────────────────────────────────────────────────────────────────────────────
