@@ -1,8 +1,10 @@
+import { Effect } from 'effect';
 import type postgres from 'postgres';
 import { type PgDriver } from '../../db/driver';
 import getErrorMessage from '../../errorHandling/getErrorMessage';
 
 import logTaskProgress from '../utils/logTaskProgress';
+import { touchHealthFile } from './health';
 import * as sql from './sql';
 
 type Logger = { info: (msg: unknown) => void; error: (msg: unknown) => void };
@@ -39,7 +41,7 @@ const loop = ({
       await t.unsafe(sql.truncateTable(pairsTableName));
       await t.unsafe(sql.fillTable(pairsTableName));
     }),
-  );
+  ).pipe(Effect.tap(() => Effect.sync(() => touchHealthFile())));
 };
 
 export default ({

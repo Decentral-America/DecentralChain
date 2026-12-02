@@ -48,7 +48,6 @@ RUN echo "OS package epoch: ${OS_PKG_EPOCH}" && \
     apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
         ca-certificates \
-        curl \
         libpq5 && \
     rm -rf /var/lib/apt/lists/*
 
@@ -58,10 +57,12 @@ RUN useradd --system --no-create-home --uid 1001 --shell /bin/false app
 COPY --from=builder /app/target/release/consumer ./consumer
 COPY --from=builder /app/target/release/migration ./migration
 COPY --from=builder /app/migrations ./migrations/
+# Healthcheck helper (bash /dev/tcp): the image no longer ships curl.
+COPY --chmod=0755 scripts/healthcheck.sh /usr/local/bin/bps-healthcheck
 
 USER app
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-    CMD curl -fsS "http://localhost:${METRICS_PORT:-9090}/health" || exit 1
+    CMD ["/usr/local/bin/bps-healthcheck", "/health"]
 
 CMD ["./consumer"]
