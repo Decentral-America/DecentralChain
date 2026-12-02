@@ -145,7 +145,7 @@ Last upstream sync: `d4546dbb5094dd4389207cafd61d0c1a285b6f2b`
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
 
 `JNILibrary.java` is derived from the [hawtjni](https://github.com/fusesource/hawtjni)
 project (FuseSource Corp / Eclipse Foundation) and is licensed under the
