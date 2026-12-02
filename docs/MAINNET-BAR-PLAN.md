@@ -34,3 +34,24 @@ scheme `S`, a placeholder genesis and no peers (`node-scala/node/decentralchain-
 - ECO-2144 builds the mainnet replay procedure; "N2" and "G-stagenet" in the old plan that required a replay on
   stagenet are satisfied by that procedure, not by stagenet itself.
 - No mainnet keys or funds are used anywhere on stagenet.
+
+## D-2. Stagenet seeds, validators and topology (ECO-2108, decided 2026-12-02)
+
+### Decision
+- **Validators: 4.** Matches the four-node testnet, tolerates one faulty or offline validator under the BFT
+  rule (n ≥ 3f + 1), and is small enough to run on four plain VPSes.
+- **Seed nodes (peers): the same four hosts**, each listing the other three as `known-peers`; no separate seed
+  tier. Peer addresses go in `decentralchain-stagenet.conf` only after the hosts exist.
+- **Seed phrases and wallet passwords:** one per validator, generated at provisioning time, stored only in the
+  secret manager the infra repo already uses (never in a repo, a ticket, a log or a chat). The infra owner
+  holds access; the genesis config receives public addresses and keys only.
+- **Topology: plain VPSes created from code (Terraform in the infra repo) and destroyed after the soak**, one
+  region, no shared state with testnet or mainnet, no mainnet peers, no mainnet keys.
+
+### Reason
+The simplest topology that still exercises multi-validator consensus, is disposable, and keeps secrets out of
+version control. Kubernetes or a shared cluster would couple stagenet to testnet's blast radius.
+
+### Consequences
+- ECO-2109 generates the genesis from four public keys supplied at provisioning time.
+- Teardown (`terraform destroy`) is allowed only on resources created for stagenet by that code.
