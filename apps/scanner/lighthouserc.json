@@ -1,0 +1,45 @@
+{
+  "ci": {
+    "assert": {
+      "assertions": {
+        "categories:performance": [
+          "error",
+          {
+            "minScore": 0.85
+          }
+        ],
+        "errors-in-console": "warn",
+        "interactive": [
+          "warn",
+          {
+            "maxNumericValue": 3000
+          }
+        ],
+        "resource-summary:script:size": [
+          "error",
+          {
+            "maxNumericValue": 204800
+          }
+        ]
+      }
+    },
+    "collect": {
+      "numberOfRuns": 3,
+      "settings": {
+        "formFactor": "mobile"
+      },
+      "startServerCommand": "node_modules/.bin/react-router-serve build/server/index.js",
+      "startServerReadyPattern": "react-router-serve",
+      "startServerReadyTimeout": 60000,
+      "url": [
+        "http://localhost:3000/",
+        "http://localhost:3000/address?addr=31LAqgqVTLySNCPuYqgLAYhcgS76wvBaLr9",
+        "http://localhost:3000/transaction?id=HPuU1JPJArgAXAXj2DgPNdfeXGDw4hgTB4YfvRmFEYXn"
+      ]
+    },
+    "upload": {
+      "outputDir": "lighthouse-reports",
+      "target": "filesystem"
+    }
+  }
+}
