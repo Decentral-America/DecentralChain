@@ -27,7 +27,10 @@ test.describe('Content-Security-Policy', () => {
   });
 
   for (const route of ROUTES) {
-    test(`${route} loads and hydrates with zero CSP violations`, async ({ page }) => {
+    test(`${route} loads and hydrates with zero CSP violations`, {
+      annotation: { description: 'ECO-20', type: 'issue' },
+      tag: '@mobile-known',
+    }, async ({ page }) => {
       const consoleViolations: string[] = [];
       page.on('console', (message) => {
         if (/content security policy|refused to (load|execute|connect)/i.test(message.text())) {

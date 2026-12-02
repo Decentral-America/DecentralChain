@@ -67,6 +67,7 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
     "@babel/core": "catalog:",
     "@playwright/test": "^1.63.0",
     "@rolldown/plugin-babel": "catalog:",

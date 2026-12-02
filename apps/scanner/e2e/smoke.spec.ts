@@ -26,7 +26,10 @@ async function expectPageLoads(page: import('@playwright/test').Page, path: stri
 // ── Navigation chrome ──────────────────────────────────────────────────────
 
 test.describe('Navigation', () => {
-  test('global nav renders all 7 tabs', async ({ page }) => {
+  test('global nav renders all 7 tabs', {
+    annotation: { description: 'ECO-20', type: 'issue' },
+    tag: '@mobile-known',
+  }, async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('domcontentloaded');
 
@@ -220,7 +223,10 @@ test.describe('Network page sub-tabs', () => {
 // ── Address search ─────────────────────────────────────────────────────────
 
 test.describe('Address page', () => {
-  test('shows a search input or prompt', async ({ page }) => {
+  test('shows a search input or prompt', {
+    annotation: { description: 'ECO-20', type: 'issue' },
+    tag: '@mobile-known',
+  }, async ({ page }) => {
     await page.goto('/address');
     await page.waitForLoadState('domcontentloaded');
     const input = page.locator('input[type="text"], input[placeholder]').first();

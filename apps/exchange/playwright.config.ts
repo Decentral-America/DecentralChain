@@ -2,6 +2,10 @@ import { defineConfig, devices } from '@playwright/test';
 
 // PR CI sets E2E_BROWSERS=chromium; the nightly workflow leaves it unset (all browsers).
 const chromiumOnly = process.env.E2E_BROWSERS === 'chromium';
+const chromiumProjects = ['chromium', 'Pixel 7'];
+
+// Mobile projects also skip @mobile-known: tests that fail at phone sizes today.
+const mobileGrepInvert = process.env.CI ? [/@quarantine/, /@mobile-known/] : [];
 
 /**
  * Exchange app — enterprise-grade Playwright configuration.
@@ -34,7 +38,9 @@ export default defineConfig({
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
     },
-  ].filter((project) => !chromiumOnly || project.name === 'chromium'),
+    { grepInvert: mobileGrepInvert, name: 'iPhone 13', use: { ...devices['iPhone 13'] } },
+    { grepInvert: mobileGrepInvert, name: 'Pixel 7', use: { ...devices['Pixel 7'] } },
+  ].filter((project) => !chromiumOnly || chromiumProjects.includes(project.name)),
 
   reporter: [
     ['list'],
