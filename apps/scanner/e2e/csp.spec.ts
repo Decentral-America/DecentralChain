@@ -15,6 +15,13 @@ declare global {
 }
 
 test.describe('Content-Security-Policy', () => {
+  // The default headless UA counts as a bot (isbot), which renders without streaming.
+  // A real browser UA exercises the streamed path and its inline scripts.
+  test.use({
+    userAgent:
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36',
+  });
+
   test('response carries exactly one nonce-based policy without unsafe-inline scripts', async ({
     request,
   }) => {
