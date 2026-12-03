@@ -191,7 +191,9 @@ export default function NetworkStatistics() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-bold text-foreground mb-2">{t('networkStatisticsTitle')}</h1>
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
+          {t('networkStatisticsTitle')}
+        </h1>
         <p className="text-muted-foreground">{t('advancedAnalytics')}</p>
       </div>
 

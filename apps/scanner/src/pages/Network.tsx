@@ -566,7 +566,7 @@ function PeersTab() {
   return (
     <div className="space-y-4">
       <Tabs defaultValue="connected">
-        <TabsList>
+        <TabsList className="h-auto flex-wrap justify-start">
           <TabsTrigger value="connected">
             {t('connected')}
             {connected && (
@@ -739,14 +739,14 @@ export default function Network() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-bold text-foreground mb-2">Network</h1>
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">Network</h1>
         <p className="text-muted-foreground">
           Analytics, peer status, and node health for the DecentralChain network.
         </p>
       </div>
 
       <Tabs defaultValue="overview">
-        <TabsList className="mb-4">
+        <TabsList className="mb-4 h-auto flex-wrap justify-start">
           <TabsTrigger value="overview">
             <BarChart3 className="w-4 h-4 mr-2" />
             Overview

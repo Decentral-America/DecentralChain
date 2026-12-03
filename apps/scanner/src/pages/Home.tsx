@@ -55,7 +55,9 @@ export default function Home() {
     <div className="space-y-16">
       {/* Hero */}
       <section className="text-center py-16 space-y-6">
-        <h1 className="text-4xl md:text-5xl font-bold text-foreground">{t('appName')}</h1>
+        <h1 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-foreground">
+          {t('appName')}
+        </h1>
         <p className="text-lg text-muted-foreground dark:text-muted-foreground max-w-2xl mx-auto">
           {t('appSubtitle')} — Search blocks, transactions, addresses, and assets on the
           DecentralChain network.
