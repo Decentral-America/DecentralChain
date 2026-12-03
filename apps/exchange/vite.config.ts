@@ -99,8 +99,8 @@ const networkIndexingPlugin = (): Plugin => {
     configResolved(config) {
       // Throws for a production build without VITE_NETWORK (no silent mainnet default).
       network = resolveBuildNetwork(config.env, config.isProduction);
-      cspMode = config.env.VITE_CSP_MODE === 'report-only' ? 'report-only' : 'enforce';
-      cspReportUri = config.env.VITE_CSP_REPORT_URI ?? '';
+      cspMode = config.env['VITE_CSP_MODE'] === 'report-only' ? 'report-only' : 'enforce';
+      cspReportUri = config.env['VITE_CSP_REPORT_URI'] ?? '';
       headersFile = path.resolve(config.root, config.build.outDir, '_headers');
     },
     name: 'network-indexing',
