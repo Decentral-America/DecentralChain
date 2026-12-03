@@ -19,7 +19,7 @@ const footerLinks = {
   resources: [
     { href: 'https://docs.decentralchain.io', key: 'documentation' },
     { href: 'https://decentralchain.io', key: 'decentralchain' },
-    { href: 'https://decentralscan.com', key: 'blockExplorer' },
+    { href: config.explorerUrl, key: 'blockExplorer' },
   ],
   support: [
     { href: 'https://docs.decentralchain.io', key: 'helpCenter' },

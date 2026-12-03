@@ -13,6 +13,7 @@ const ledgerFlag = vi.hoisted(() => ({ enabled: false }));
 
 vi.mock('@/config', () => ({
   config: {
+    explorerUrl: 'https://testnet.decentralscan.com',
     get ledgerEnabled() {
       return ledgerFlag.enabled;
     },

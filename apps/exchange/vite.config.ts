@@ -5,6 +5,7 @@ import { sentryVitePlugin } from '@sentry/vite-plugin';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 import pkg from './package.json' with { type: 'json' };
+import { networkConfigPlugin } from './scripts/networkConfigPlugin.js';
 import { resolveBuildNetwork, withNoindexHeader } from './scripts/verifyHeaders.js';
 
 const { NODE_ENV, VITE_API_URL, VITE_NODE_URL, VITE_SOLANA_RPC_URL } = process.env;
@@ -226,6 +227,7 @@ export default defineConfig({
   },
   plugins: [
     bridgeEnvGuard(),
+    networkConfigPlugin(),
     react(),
     // React Compiler auto-memoizes components and hook results at build time.
     // This app has 263 useCallback and 78 useMemo calls but no React.memo, so
