@@ -23,8 +23,12 @@ interface Recording {
 
 export interface NetworkMock {
   /** Answers every request whose key matches, ahead of the recordings. Newest wins. */
+  /** `json` may be a function of the request URL. */
   override(pattern: RegExp, json: unknown): void;
 }
+
+const load = (file: string): Record<string, Recording> =>
+  existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
 
 export function isGuarded(url: URL): boolean {
   if (CHAIN_HOST.test(url.hostname)) return true;
@@ -45,6 +49,26 @@ const pathOf = (key: string): string => key.split(' ').slice(0, 2).join(' ').spl
 const shapeOf = (key: string): string =>
   pathOf(key).replace(/\/(\d+|[1-9A-HJ-NP-Za-km-z]{32,})(?=\/|$)/g, '/:id');
 
+/** Fetches the live response once and adds it to the fixture file. */
+async function capture(
+  route: Route,
+  key: string,
+  fixtureFile: string,
+  recordings: Record<string, Recording>,
+): Promise<Recording> {
+  const response = await route.fetch();
+  const hit = {
+    body: await response.text(),
+    contentType: response.headers()['content-type'] ?? 'application/json',
+    status: response.status(),
+  };
+  recordings[key] = hit;
+  const merged = { ...load(fixtureFile), ...recordings };
+  const sorted = Object.fromEntries(Object.entries(merged).sort(([a], [b]) => (a < b ? -1 : 1)));
+  writeFileSync(fixtureFile, `${JSON.stringify(sorted, null, 2)}\n`);
+  return hit;
+}
+
 export async function mockNetwork(
   context: BrowserContext,
   fixtureFile: string,
@@ -59,9 +83,7 @@ export async function mockNetwork(
   }
 
   const record = process.env.E2E_RECORD === '1';
-  const load = (): Record<string, Recording> =>
-    existsSync(fixtureFile) ? JSON.parse(readFileSync(fixtureFile, 'utf8')) : {};
-  const recordings = load();
+  const recordings = load(fixtureFile);
   const unrecorded = new Set<string>();
 
   const handle = async (route: Route): Promise<void> => {
@@ -73,27 +95,16 @@ export async function mockNetwork(
     };
     const override = overrides.find(([pattern]) => pattern.test(key));
     if (override) {
-      await route.fulfill({ headers, json: override[1] });
+      const json =
+        typeof override[1] === 'function' ? override[1](new URL(request.url())) : override[1];
+      await route.fulfill({ headers, json });
       return;
     }
     const near = (same: (k: string) => string) =>
       Object.entries(recordings).find(([other]) => same(other) === same(key))?.[1];
     // While recording, only an exact key counts, so that new ones are captured.
     let hit = recordings[key] ?? (record ? undefined : (near(pathOf) ?? near(shapeOf)));
-    if (!hit && record) {
-      const response = await route.fetch();
-      hit = {
-        body: await response.text(),
-        contentType: response.headers()['content-type'] ?? 'application/json',
-        status: response.status(),
-      };
-      recordings[key] = hit;
-      const merged = { ...load(), [key]: hit };
-      const sorted = Object.fromEntries(
-        Object.entries(merged).sort(([a], [b]) => (a < b ? -1 : 1)),
-      );
-      writeFileSync(fixtureFile, `${JSON.stringify(sorted, null, 2)}\n`);
-    }
+    if (!hit && record) hit = await capture(route, key, fixtureFile, recordings);
     if (!hit) {
       unrecorded.add(key);
       await route.abort('blockedbyclient');

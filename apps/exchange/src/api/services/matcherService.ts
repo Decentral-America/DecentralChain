@@ -429,8 +429,8 @@ export const useMatcherSettings = (options?: {
   return useQuery({
     enabled: options?.enabled !== false,
     queryFn: async () => {
-      // Use empty string because matcherClient base URL is already '/matcher'
-      const { data } = await matcherClient.get<MatcherSettings>('/');
+      // The base URL already ends in '/matcher'; its root answers with the public key only.
+      const { data } = await matcherClient.get<MatcherSettings>('/settings');
       return data;
     },
     queryKey: ['matcher', 'settings'],

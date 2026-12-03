@@ -3,7 +3,7 @@ import path from 'node:path';
 import babel from '@rolldown/plugin-babel';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import pkg from './package.json' with { type: 'json' };
 import { resolveBuildNetwork, withNoindexHeader } from './scripts/verifyHeaders.js';
 
@@ -94,6 +94,20 @@ const networkIndexingPlugin = (): Plugin => {
     },
     name: 'network-indexing',
   };
+};
+
+/**
+ * Dev-server `/matcher` proxy, pointed at the matcher of the mode being served.
+ * Vite does not put `.env.<mode>` values in `process.env` for this file.
+ */
+const matcherProxyPlugin: Plugin = {
+  apply: 'serve',
+  config(_config, { mode }) {
+    const url = loadEnv(mode, import.meta.dirname)['VITE_MATCHER_URL'];
+    const target = new URL(url || 'https://mainnet-matcher.decentralchain.io').origin;
+    return { server: { proxy: { '/matcher': { changeOrigin: true, target } } } };
+  },
+  name: 'dev-matcher-proxy',
 };
 
 export default defineConfig({
@@ -225,6 +239,7 @@ export default defineConfig({
     ],
   },
   plugins: [
+    matcherProxyPlugin,
     bridgeEnvGuard(),
     react(),
     // React Compiler auto-memoizes components and hook results at build time.
@@ -288,10 +303,6 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (reqPath) => reqPath.replace(/^\/bridge-api/, ''),
         target: 'https://api-production-c9a68.up.railway.app',
-      },
-      '/matcher': {
-        changeOrigin: true,
-        target: 'https://mainnet-matcher.decentralchain.io',
       },
       // testnet-node.decentralchain.io sends no Access-Control-Allow-Origin on
       // any endpoint (confirmed via curl — infra-side gap, not fixable here).

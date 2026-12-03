@@ -1,11 +1,976 @@
 {
+  "GET dev-proxy/matcher/": {
+    "body": "\"BWK6Avs2WV1Tj8YMifGYZ5iChvw3wqwepjvxp6np57T1\"",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET dev-proxy/matcher/orderbook": {
+    "body": "{\"markets\":[{\"amountAsset\":\"J8ze3oUGSz7WYuRU6RwkmmHfg6cUgqizSp21LGPfVpJN\",\"amountAssetName\":\"ACWX\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"EWEs2nSfNGiBFsdmTojKnKqBhD4zXKQ5fMPm6tHtDzaL\",\"priceAssetName\":\"Forexia\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431347,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"G9TVbwiiUZd5WxFxoY7Tb6ZPjGGLfynJK4a3aoC59cMo\",\"amountAssetName\":\"CR Coin\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb\",\"priceAssetName\":\"Dogefather\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431350,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"DCC\",\"amountAssetName\":\"DCC\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"25iPQ8zKBRR5q1UKUksCijiyb18EGupggjus6muEbuvK\",\"priceAssetName\":\"Bitcoin\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431353,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"G9TVbwiiUZd5WxFxoY7Tb6ZPjGGLfynJK4a3aoC59cMo\",\"amountAssetName\":\"CR Coin\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"mQcebByKggtyRy6qLcmJkC8f6svx7wRTE89LZsVKDeY\",\"priceAssetName\":\"MesoCoin\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431354,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"9WbWi1vHgEkVpx4XiHZn4xwYKkp3uzBDfAb7Fed9Mqqs\",\"amountAssetName\":\"Test Token\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"25iPQ8zKBRR5q1UKUksCijiyb18EGupggjus6muEbuvK\",\"priceAssetName\":\"Bitcoin\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431355,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"9WbWi1vHgEkVpx4XiHZn4xwYKkp3uzBDfAb7Fed9Mqqs\",\"amountAssetName\":\"Test Token\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431355,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"EWEs2nSfNGiBFsdmTojKnKqBhD4zXKQ5fMPm6tHtDzaL\",\"amountAssetName\":\"Forexia\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431355,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"G9TVbwiiUZd5WxFxoY7Tb6ZPjGGLfynJK4a3aoC59cMo\",\"amountAssetName\":\"CR Coin\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"EWEs2nSfNGiBFsdmTojKnKqBhD4zXKQ5fMPm6tHtDzaL\",\"priceAssetName\":\"Forexia\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431356,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"CeZecrbYFybmwGwFkByknnVhodwq48MKDNk3JDSPaDjQ\",\"amountAssetName\":\"zorionak\",\"amountAssetInfo\":{\"decimals\":7},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431362,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"CduutLFxqaFyWbeV8kUsQxamd7hqij3VRb4GVTBsuzD3\",\"amountAssetName\":\"CryptoMENSAJE\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431364,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"G9TVbwiiUZd5WxFxoY7Tb6ZPjGGLfynJK4a3aoC59cMo\",\"amountAssetName\":\"CR Coin\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431364,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"FvVLpaLMZzrKsZ3W49rMAR1cCNXrh7ii2dxfGhPtP7bL\",\"amountAssetName\":\"Pura Vida Coin\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431365,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"mQcebByKggtyRy6qLcmJkC8f6svx7wRTE89LZsVKDeY\",\"amountAssetName\":\"MesoCoin\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"25iPQ8zKBRR5q1UKUksCijiyb18EGupggjus6muEbuvK\",\"priceAssetName\":\"Bitcoin\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431365,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"BDhmk6UuX4Lxq9M94uTAqvKN27jUm7a9LmUyd2smQsa5\",\"amountAssetName\":\"🧍 Fabrizio\",\"amountAssetInfo\":{\"decimals\":3},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431368,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"E4ZWm3xRo856pydDvgT54QMM8bJrhp6dQjwGshE43xXs\",\"amountAssetName\":\"Ojalas\",\"amountAssetInfo\":{\"decimals\":0},\"priceAsset\":\"Bv82r7uhPJ2fBt2r38jmtWcRCkg8P1zg49Ta21oVpX78\",\"priceAssetName\":\"Theseus\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431372,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"47WJDbbUd9ymAndcWASwXyACxpL7Mt3MeKqmbrskdFVQ\",\"amountAssetName\":\"GT Coin\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431383,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"G9TVbwiiUZd5WxFxoY7Tb6ZPjGGLfynJK4a3aoC59cMo\",\"amountAssetName\":\"CR Coin\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"25iPQ8zKBRR5q1UKUksCijiyb18EGupggjus6muEbuvK\",\"priceAssetName\":\"Bitcoin\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431383,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"BQv7zFcLvxUQtYDghtz3kpBtYni6qcbPGGow6CoVNeg9\",\"amountAssetName\":\"Alma de Mattey\",\"amountAssetInfo\":{\"decimals\":0},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431389,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb\",\"amountAssetName\":\"Dogefather\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"25iPQ8zKBRR5q1UKUksCijiyb18EGupggjus6muEbuvK\",\"priceAssetName\":\"Bitcoin\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431390,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb\",\"amountAssetName\":\"Dogefather\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431390,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"NP1Z6ChhP2L4AZFfHwrjrvfj4PgdVpXrF2qrfUgoeKi\",\"amountAssetName\":\"Columbia Coin\",\"amountAssetInfo\":{\"decimals\":2},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431390,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"DFSaRVMf77bTnbHu2uRudACSbkUwQ5fjFkcacdMQtYUx\",\"amountAssetName\":\"Winlife\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431391,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"HnPTHuawgGaExvNAnFimBCNzr54ckpBxFGdeSgJjQpeg\",\"amountAssetName\":\"innovacoin\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431391,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"24h7obWmUBcYNvxp6Bd5YjpG18eWoPMXuovHSYBeFpSM\",\"amountAssetName\":\"DONOR COC\",\"amountAssetInfo\":{\"decimals\":3},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431392,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"mQcebByKggtyRy6qLcmJkC8f6svx7wRTE89LZsVKDeY\",\"amountAssetName\":\"MesoCoin\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431392,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"2V7ndttaAVBANvRJN2Qgy4sMVxFnR7ZGmoA3EAgk31xU\",\"amountAssetName\":\"Otkapp OTK Token\",\"amountAssetInfo\":{\"decimals\":4},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431392,\"matchingRules\":{\"tickSize\":\"0.00000001\"}},{\"amountAsset\":\"CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb\",\"amountAssetName\":\"Dogefather\",\"amountAssetInfo\":{\"decimals\":8},\"priceAsset\":\"8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc\",\"priceAssetName\":\"Carranza Coin\",\"priceAssetInfo\":{\"decimals\":1},\"created\":1793386431393,\"matchingRules\":{\"tickSize\":\"0.1\"}},{\"amountAsset\":\"3hN37UTWqkM4DdUpfv8m1LifFfBYwAFiSr3TNTkimBoE\",\"amountAssetName\":\"Joe Coin\",\"amountAssetInfo\":{\"decimals\":5},\"priceAsset\":\"DCC\",\"priceAssetName\":\"DCC\",\"priceAssetInfo\":{\"decimals\":8},\"created\":1793386431393,\"matchingRules\":{\"tickSize\":\"0.00000001\"}}],\"success\":true,\"matcherPublicKey\":\"BWK6Avs2WV1Tj8YMifGYZ5iChvw3wqwepjvxp6np57T1\",\"status\":\"SimpleResponse\"}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET dev-proxy/matcher/orderbook/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc/publicKey/2pbBsuNSVcqMom697tvmmCGNko144a7ipiqMUBaDxa3D": {
+    "body": "{\"success\":false,\"status\":\"InfoNotFound\",\"result\":null,\"error\":11534345,\"message\":\"The asset 8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc not found\",\"template\":\"The asset {{assetId}} not found\",\"params\":{\"assetId\":\"8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc\"}}",
+    "contentType": "application/json",
+    "status": 404
+  },
+  "GET dev-proxy/matcher/orderbook/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc/publicKey/9bB3kQx6nMzR3hvzvAwum4UTGUo352U5JzydQK8TVe3Y": {
+    "body": "{\"success\":false,\"status\":\"InfoNotFound\",\"result\":null,\"error\":11534345,\"message\":\"The asset 8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc not found\",\"template\":\"The asset {{assetId}} not found\",\"params\":{\"assetId\":\"8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc\"}}",
+    "contentType": "application/json",
+    "status": 404
+  },
+  "GET dev-proxy/matcher/orderbook/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc/publicKey/A3263VkyaPFgVbKuLjk3G9Sn1mbaySvYxDpHkKRuPJPy": {
+    "body": "{\"success\":false,\"status\":\"InfoNotFound\",\"result\":null,\"error\":11534345,\"message\":\"The asset 8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc not found\",\"template\":\"The asset {{assetId}} not found\",\"params\":{\"assetId\":\"8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc\"}}",
+    "contentType": "application/json",
+    "status": 404
+  },
+  "GET dev-proxy/matcher/orderbook/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc/publicKey/GhQynEx7YvVcw9twN2SrGLvmqHTdjajUu1Hvdy7XHirz": {
+    "body": "{\"success\":false,\"status\":\"InfoNotFound\",\"result\":null,\"error\":11534345,\"message\":\"The asset 8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc not found\",\"template\":\"The asset {{assetId}} not found\",\"params\":{\"assetId\":\"8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc\"}}",
+    "contentType": "application/json",
+    "status": 404
+  },
+  "GET dev-proxy/matcher/settings": {
+    "body": "{\"success\":true,\"status\":\"SimpleResponse\",\"matcherPublicKey\":\"BEtB5b2kX8Yge4sb5RRbTUqd5Va8Ah8PhphowcW31z6Y\",\"matcherVersion\":\"0.0.0-112531217078236c49adbdfe9d969f8f89f14359\",\"priceAssets\":[],\"rates\":{\"DCC\":1},\"orderFee\":{\"dynamic\":{\"baseFee\":300000}},\"orderVersions\":[1,2,3],\"networkByte\":33}",
+    "contentType": "application/json",
+    "status": 200
+  },
   "GET dev-proxy/node-proxy/utils/time": {
     "body": "{\"system\":1796256838464,\"NTP\":1796256838470}",
     "contentType": "application/json",
     "status": 200
   },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31a19TELVrP8Ww4RfEggdZ7sJGczUDC7PCN": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31armkEQmVmrvMT3kWmgHaCMMEHcqHBcr3N": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31b27NbTE2xuexuosNdT5AwB6XHezB5mNY3": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31bhoAMqHpifF5kdmRip2n9HUmsWQWwsW6L": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31eWqwn5oLSWrZkwGW8uEnjWdjgZ4oSHWia": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31JcofTbJN9UPbQRhmTTAYd176rvAxCTYK5": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31JvP4mXracVGPms9rWdfonvo8AeMTsRvQE": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31JyLQY9PCMLQeiVztvVJiyFxBT9yPjmepy": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31KDGTrkTX8xSexXV7hdeAYdcPbkEPFGMvD": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31KDYFMTaCsQYFau4gUAA811ccu9EoUWkRN": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31KHn5P7G97whSnXWSS8HGQpGck7rYDyeSG": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31Li9BkGgwFEvoEEWBSvkvLDg4HPUSFNCvr": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31P6Wyc5hrVGZAPAAQf7eFsAzqQX5nTzsFM": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31Safr7NmmZ4x8kcvvfiRvNDAYuahV7XES2": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31SSyQvc58tUweHid4BaJ27bqAEGbWwzaaa": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31SyZ3wXSKimazPgWtxT6TXLFBqctB4oe7z": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31T761cEumVoX1zhjWbZMZbdd2xAxY1iH8D": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31Tc8VRHefWfpKezUa6SEH8NGruuZzytzPU": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31TTJyFSAucUspGAMARtQuFxrFrVC9Vi4oD": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31Ty8UU67DXz9Ms8aD8t1azUCynP3GR4nFH": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31VryoDj12UWWaH4Lb1vcAby17BR5yXfkSR": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31VTEGxrAP9m6B5zaz69ZGNWDMaHHNpeDYg": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31VVf4yMawRymp4HCdSavqgBM73XPLmxeyS": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31VZ7qZbVEjj3QUaGs9Pw5AR75nXDkaWWxu": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31XFmFubAa8DkoSya1ekwairwsWASaanTfJ": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31XfRGyKsbtxPMihYKb6AADDnQEqab7goyq": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31XGaTY9dVa1fFSmtmQgQHmtfjRj2mWVHeZ": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31YULNg3f5emH1C7wUpxaNzAg1WBWoLi7Br": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/aliases?address=31ZUYMEjdVLadosvMNfVPWZXndyTPZ6ibPb": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8; large-significand-format=string",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/assets?ids=CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb&ids=8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc": {
+    "body": "{\"__type\":\"list\",\"data\":[{\"__type\":\"asset\",\"data\":null},{\"__type\":\"asset\",\"data\":null}]}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/assets?ids=DCC": {
+    "body": "{\"__type\":\"list\",\"data\":[{\"__type\":\"asset\",\"data\":{\"description\":\"\",\"hasScript\":false,\"height\":0,\"id\":\"DCC\",\"minSponsoredFee\":null,\"name\":\"DecentralCoin\",\"precision\":8,\"quantity\":10391082000000000,\"reissuable\":false,\"sender\":\"\",\"ticker\":\"DCC\",\"timestamp\":\"2026-09-04T16:32:59.643Z\"}}]}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1738371360000&timeStart=1733187360000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1738371600000&timeStart=1733187600000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1738371660000&timeStart=1733187660000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1743558960000&timeStart=1738374960000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1743559200000&timeStart=1738375200000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1743559260000&timeStart=1738375260000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1748746560000&timeStart=1743562560000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1748746800000&timeStart=1743562800000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1748746860000&timeStart=1743562860000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1753934160000&timeStart=1748750160000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1753934400000&timeStart=1748750400000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1753934460000&timeStart=1748750460000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1759121760000&timeStart=1753937760000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1759122000000&timeStart=1753938000000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1759122060000&timeStart=1753938060000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1764309360000&timeStart=1759125360000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1764309600000&timeStart=1759125600000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1764309660000&timeStart=1759125660000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1769496960000&timeStart=1764312960000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1769497200000&timeStart=1764313200000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1769497260000&timeStart=1764313260000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1774684560000&timeStart=1769500560000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1774684800000&timeStart=1769500800000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1774684860000&timeStart=1769500860000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1779872160000&timeStart=1774688160000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1779872400000&timeStart=1774688400000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1779872460000&timeStart=1774688460000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1785059760000&timeStart=1779875760000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1785060000000&timeStart=1779876000000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1785060060000&timeStart=1779876060000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1790247360000&timeStart=1785063360000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1790247600000&timeStart=1785063600000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1790247660000&timeStart=1785063660000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1795434960000&timeStart=1790250960000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1795435200000&timeStart=1790251200000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1795435260000&timeStart=1790251260000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1796259420000&timeStart=1795179360000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1796259420000&timeStart=1795438560000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1796259660000&timeStart=1795179600000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1796259660000&timeStart=1795438800000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1796259720000&timeStart=1795179660000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1796259720000&timeStart=1795438860000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&matcher=31VMNVAvVh67dPZ41nMnYZvhoZFW7wwPrmq&timeEnd=1796260140000&timeStart=1795180080000": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&timeEnd=1796259379265&timeStart=1796172979265": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&timeEnd=1796259380432&timeStart=1796172980432": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&timeEnd=1796259639219&timeStart=1796173239219": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&timeEnd=1796259640373&timeStart=1796173240373": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&timeEnd=1796259668557&timeStart=1796173268557": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&timeEnd=1796259669748&timeStart=1796173269748": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&timeEnd=1796260120509&timeStart=1796173720509": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&timeEnd=1796260132674&timeStart=1796173732674": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/candles/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc?interval=1h&timeEnd=1796260133990&timeStart=1796173733990": {
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 500
+  },
+  "GET testnet-data-service.decentralchain.io/v0/transactions/exchange?amountAsset=CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb&limit=1&priceAsset=8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc": {
+    "body": "{\"__type\":\"list\",\"isLastPage\":true,\"data\":[]}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "GET testnet-matcher.decentralchain.io/matcher/": {
+    "body": "\"BEtB5b2kX8Yge4sb5RRbTUqd5Va8Ah8PhphowcW31z6Y\"",
+    "contentType": "application/json",
+    "status": 200
+  },
   "GET testnet-matcher.decentralchain.io/matcher/settings": {
     "body": "{\"success\":true,\"status\":\"SimpleResponse\",\"matcherPublicKey\":\"BEtB5b2kX8Yge4sb5RRbTUqd5Va8Ah8PhphowcW31z6Y\",\"matcherVersion\":\"0.0.0-112531217078236c49adbdfe9d969f8f89f14359\",\"priceAssets\":[],\"rates\":{\"DCC\":1},\"orderFee\":{\"dynamic\":{\"baseFee\":300000}},\"orderVersions\":[1,2,3],\"networkByte\":33}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31a19TELVrP8Ww4RfEggdZ7sJGczUDC7PCN": {
+    "body": "{\"address\":\"31a19TELVrP8Ww4RfEggdZ7sJGczUDC7PCN\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31armkEQmVmrvMT3kWmgHaCMMEHcqHBcr3N": {
+    "body": "{\"address\":\"31armkEQmVmrvMT3kWmgHaCMMEHcqHBcr3N\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31b27NbTE2xuexuosNdT5AwB6XHezB5mNY3": {
+    "body": "{\"address\":\"31b27NbTE2xuexuosNdT5AwB6XHezB5mNY3\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31bhoAMqHpifF5kdmRip2n9HUmsWQWwsW6L": {
+    "body": "{\"address\":\"31bhoAMqHpifF5kdmRip2n9HUmsWQWwsW6L\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31eWqwn5oLSWrZkwGW8uEnjWdjgZ4oSHWia": {
+    "body": "{\"address\":\"31eWqwn5oLSWrZkwGW8uEnjWdjgZ4oSHWia\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31JcofTbJN9UPbQRhmTTAYd176rvAxCTYK5": {
+    "body": "{\"address\":\"31JcofTbJN9UPbQRhmTTAYd176rvAxCTYK5\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31JvP4mXracVGPms9rWdfonvo8AeMTsRvQE": {
+    "body": "{\"address\":\"31JvP4mXracVGPms9rWdfonvo8AeMTsRvQE\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31JyLQY9PCMLQeiVztvVJiyFxBT9yPjmepy": {
+    "body": "{\"address\":\"31JyLQY9PCMLQeiVztvVJiyFxBT9yPjmepy\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31KDGTrkTX8xSexXV7hdeAYdcPbkEPFGMvD": {
+    "body": "{\"address\":\"31KDGTrkTX8xSexXV7hdeAYdcPbkEPFGMvD\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31KDYFMTaCsQYFau4gUAA811ccu9EoUWkRN": {
+    "body": "{\"address\":\"31KDYFMTaCsQYFau4gUAA811ccu9EoUWkRN\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31KHn5P7G97whSnXWSS8HGQpGck7rYDyeSG": {
+    "body": "{\"address\":\"31KHn5P7G97whSnXWSS8HGQpGck7rYDyeSG\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31Li9BkGgwFEvoEEWBSvkvLDg4HPUSFNCvr": {
+    "body": "{\"address\":\"31Li9BkGgwFEvoEEWBSvkvLDg4HPUSFNCvr\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31P6Wyc5hrVGZAPAAQf7eFsAzqQX5nTzsFM": {
+    "body": "{\"address\":\"31P6Wyc5hrVGZAPAAQf7eFsAzqQX5nTzsFM\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31Safr7NmmZ4x8kcvvfiRvNDAYuahV7XES2": {
+    "body": "{\"address\":\"31Safr7NmmZ4x8kcvvfiRvNDAYuahV7XES2\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31SSyQvc58tUweHid4BaJ27bqAEGbWwzaaa": {
+    "body": "{\"address\":\"31SSyQvc58tUweHid4BaJ27bqAEGbWwzaaa\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31SyZ3wXSKimazPgWtxT6TXLFBqctB4oe7z": {
+    "body": "{\"address\":\"31SyZ3wXSKimazPgWtxT6TXLFBqctB4oe7z\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31T761cEumVoX1zhjWbZMZbdd2xAxY1iH8D": {
+    "body": "{\"address\":\"31T761cEumVoX1zhjWbZMZbdd2xAxY1iH8D\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31Tc8VRHefWfpKezUa6SEH8NGruuZzytzPU": {
+    "body": "{\"address\":\"31Tc8VRHefWfpKezUa6SEH8NGruuZzytzPU\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31TTJyFSAucUspGAMARtQuFxrFrVC9Vi4oD": {
+    "body": "{\"address\":\"31TTJyFSAucUspGAMARtQuFxrFrVC9Vi4oD\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31Ty8UU67DXz9Ms8aD8t1azUCynP3GR4nFH": {
+    "body": "{\"address\":\"31Ty8UU67DXz9Ms8aD8t1azUCynP3GR4nFH\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31VryoDj12UWWaH4Lb1vcAby17BR5yXfkSR": {
+    "body": "{\"address\":\"31VryoDj12UWWaH4Lb1vcAby17BR5yXfkSR\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31VTEGxrAP9m6B5zaz69ZGNWDMaHHNpeDYg": {
+    "body": "{\"address\":\"31VTEGxrAP9m6B5zaz69ZGNWDMaHHNpeDYg\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31VVf4yMawRymp4HCdSavqgBM73XPLmxeyS": {
+    "body": "{\"address\":\"31VVf4yMawRymp4HCdSavqgBM73XPLmxeyS\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31VZ7qZbVEjj3QUaGs9Pw5AR75nXDkaWWxu": {
+    "body": "{\"address\":\"31VZ7qZbVEjj3QUaGs9Pw5AR75nXDkaWWxu\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31XFmFubAa8DkoSya1ekwairwsWASaanTfJ": {
+    "body": "{\"address\":\"31XFmFubAa8DkoSya1ekwairwsWASaanTfJ\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31XfRGyKsbtxPMihYKb6AADDnQEqab7goyq": {
+    "body": "{\"address\":\"31XfRGyKsbtxPMihYKb6AADDnQEqab7goyq\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31XGaTY9dVa1fFSmtmQgQHmtfjRj2mWVHeZ": {
+    "body": "{\"address\":\"31XGaTY9dVa1fFSmtmQgQHmtfjRj2mWVHeZ\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31YULNg3f5emH1C7wUpxaNzAg1WBWoLi7Br": {
+    "body": "{\"address\":\"31YULNg3f5emH1C7wUpxaNzAg1WBWoLi7Br\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/balance/details/31ZUYMEjdVLadosvMNfVPWZXndyTPZ6ibPb": {
+    "body": "{\"address\":\"31ZUYMEjdVLadosvMNfVPWZXndyTPZ6ibPb\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/data/31TayDxQeiDMSi4eiXHLp1C1p6WuGHPaNQS": {
+    "body": "[]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/scriptInfo/31JcofTbJN9UPbQRhmTTAYd176rvAxCTYK5": {
+    "body": "{\"address\":\"31JcofTbJN9UPbQRhmTTAYd176rvAxCTYK5\",\"script\":null,\"scriptText\":null,\"version\":null,\"complexity\":0,\"verifierComplexity\":0,\"callableComplexities\":{},\"extraFee\":0,\"publicKey\":null}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/scriptInfo/31VZ7qZbVEjj3QUaGs9Pw5AR75nXDkaWWxu": {
+    "body": "{\"address\":\"31VZ7qZbVEjj3QUaGs9Pw5AR75nXDkaWWxu\",\"script\":null,\"scriptText\":null,\"version\":null,\"complexity\":0,\"verifierComplexity\":0,\"callableComplexities\":{},\"extraFee\":0,\"publicKey\":null}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/addresses/scriptInfo/31XGaTY9dVa1fFSmtmQgQHmtfjRj2mWVHeZ": {
+    "body": "{\"address\":\"31XGaTY9dVa1fFSmtmQgQHmtfjRj2mWVHeZ\",\"script\":null,\"scriptText\":null,\"version\":null,\"complexity\":0,\"verifierComplexity\":0,\"callableComplexities\":{},\"extraFee\":0,\"publicKey\":null}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31a19TELVrP8Ww4RfEggdZ7sJGczUDC7PCN": {
+    "body": "{\"address\":\"31a19TELVrP8Ww4RfEggdZ7sJGczUDC7PCN\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31armkEQmVmrvMT3kWmgHaCMMEHcqHBcr3N": {
+    "body": "{\"address\":\"31armkEQmVmrvMT3kWmgHaCMMEHcqHBcr3N\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31armkEQmVmrvMT3kWmgHaCMMEHcqHBcr3N/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc": {
+    "body": "{\"address\":\"31armkEQmVmrvMT3kWmgHaCMMEHcqHBcr3N\",\"assetId\":\"8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc\",\"balance\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31b27NbTE2xuexuosNdT5AwB6XHezB5mNY3": {
+    "body": "{\"address\":\"31b27NbTE2xuexuosNdT5AwB6XHezB5mNY3\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31bhoAMqHpifF5kdmRip2n9HUmsWQWwsW6L": {
+    "body": "{\"address\":\"31bhoAMqHpifF5kdmRip2n9HUmsWQWwsW6L\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31eWqwn5oLSWrZkwGW8uEnjWdjgZ4oSHWia": {
+    "body": "{\"address\":\"31eWqwn5oLSWrZkwGW8uEnjWdjgZ4oSHWia\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31JcofTbJN9UPbQRhmTTAYd176rvAxCTYK5": {
+    "body": "{\"address\":\"31JcofTbJN9UPbQRhmTTAYd176rvAxCTYK5\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31JvP4mXracVGPms9rWdfonvo8AeMTsRvQE": {
+    "body": "{\"address\":\"31JvP4mXracVGPms9rWdfonvo8AeMTsRvQE\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31JyLQY9PCMLQeiVztvVJiyFxBT9yPjmepy": {
+    "body": "{\"address\":\"31JyLQY9PCMLQeiVztvVJiyFxBT9yPjmepy\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31KDGTrkTX8xSexXV7hdeAYdcPbkEPFGMvD": {
+    "body": "{\"address\":\"31KDGTrkTX8xSexXV7hdeAYdcPbkEPFGMvD\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31KDYFMTaCsQYFau4gUAA811ccu9EoUWkRN": {
+    "body": "{\"address\":\"31KDYFMTaCsQYFau4gUAA811ccu9EoUWkRN\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31KHn5P7G97whSnXWSS8HGQpGck7rYDyeSG": {
+    "body": "{\"address\":\"31KHn5P7G97whSnXWSS8HGQpGck7rYDyeSG\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31KHn5P7G97whSnXWSS8HGQpGck7rYDyeSG/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc": {
+    "body": "{\"address\":\"31KHn5P7G97whSnXWSS8HGQpGck7rYDyeSG\",\"assetId\":\"8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc\",\"balance\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31Li9BkGgwFEvoEEWBSvkvLDg4HPUSFNCvr": {
+    "body": "{\"address\":\"31Li9BkGgwFEvoEEWBSvkvLDg4HPUSFNCvr\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31Li9BkGgwFEvoEEWBSvkvLDg4HPUSFNCvr/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc": {
+    "body": "{\"address\":\"31Li9BkGgwFEvoEEWBSvkvLDg4HPUSFNCvr\",\"assetId\":\"8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc\",\"balance\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31P6Wyc5hrVGZAPAAQf7eFsAzqQX5nTzsFM": {
+    "body": "{\"address\":\"31P6Wyc5hrVGZAPAAQf7eFsAzqQX5nTzsFM\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31Safr7NmmZ4x8kcvvfiRvNDAYuahV7XES2": {
+    "body": "{\"address\":\"31Safr7NmmZ4x8kcvvfiRvNDAYuahV7XES2\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31SSyQvc58tUweHid4BaJ27bqAEGbWwzaaa": {
+    "body": "{\"address\":\"31SSyQvc58tUweHid4BaJ27bqAEGbWwzaaa\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31SyZ3wXSKimazPgWtxT6TXLFBqctB4oe7z": {
+    "body": "{\"address\":\"31SyZ3wXSKimazPgWtxT6TXLFBqctB4oe7z\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31SyZ3wXSKimazPgWtxT6TXLFBqctB4oe7z/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc": {
+    "body": "{\"address\":\"31SyZ3wXSKimazPgWtxT6TXLFBqctB4oe7z\",\"assetId\":\"8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc\",\"balance\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31T761cEumVoX1zhjWbZMZbdd2xAxY1iH8D": {
+    "body": "{\"address\":\"31T761cEumVoX1zhjWbZMZbdd2xAxY1iH8D\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31Tc8VRHefWfpKezUa6SEH8NGruuZzytzPU": {
+    "body": "{\"address\":\"31Tc8VRHefWfpKezUa6SEH8NGruuZzytzPU\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31TTJyFSAucUspGAMARtQuFxrFrVC9Vi4oD": {
+    "body": "{\"address\":\"31TTJyFSAucUspGAMARtQuFxrFrVC9Vi4oD\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31Ty8UU67DXz9Ms8aD8t1azUCynP3GR4nFH": {
+    "body": "{\"address\":\"31Ty8UU67DXz9Ms8aD8t1azUCynP3GR4nFH\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31VryoDj12UWWaH4Lb1vcAby17BR5yXfkSR": {
+    "body": "{\"address\":\"31VryoDj12UWWaH4Lb1vcAby17BR5yXfkSR\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31VTEGxrAP9m6B5zaz69ZGNWDMaHHNpeDYg": {
+    "body": "{\"address\":\"31VTEGxrAP9m6B5zaz69ZGNWDMaHHNpeDYg\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31VVf4yMawRymp4HCdSavqgBM73XPLmxeyS": {
+    "body": "{\"address\":\"31VVf4yMawRymp4HCdSavqgBM73XPLmxeyS\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31VZ7qZbVEjj3QUaGs9Pw5AR75nXDkaWWxu": {
+    "body": "{\"address\":\"31VZ7qZbVEjj3QUaGs9Pw5AR75nXDkaWWxu\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31XFmFubAa8DkoSya1ekwairwsWASaanTfJ": {
+    "body": "{\"address\":\"31XFmFubAa8DkoSya1ekwairwsWASaanTfJ\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31XfRGyKsbtxPMihYKb6AADDnQEqab7goyq": {
+    "body": "{\"address\":\"31XfRGyKsbtxPMihYKb6AADDnQEqab7goyq\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31XGaTY9dVa1fFSmtmQgQHmtfjRj2mWVHeZ": {
+    "body": "{\"address\":\"31XGaTY9dVa1fFSmtmQgQHmtfjRj2mWVHeZ\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31XGaTY9dVa1fFSmtmQgQHmtfjRj2mWVHeZ/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc": {
+    "body": "{\"address\":\"31XGaTY9dVa1fFSmtmQgQHmtfjRj2mWVHeZ\",\"assetId\":\"8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc\",\"balance\":0}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31YULNg3f5emH1C7wUpxaNzAg1WBWoLi7Br": {
+    "body": "{\"address\":\"31YULNg3f5emH1C7wUpxaNzAg1WBWoLi7Br\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/balance/31ZUYMEjdVLadosvMNfVPWZXndyTPZ6ibPb": {
+    "body": "{\"address\":\"31ZUYMEjdVLadosvMNfVPWZXndyTPZ6ibPb\",\"balances\":[]}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/assets/details/8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc": {
+    "body": "{\"error\":313,\"message\":\"Asset does not exist: 8WEeqBxqiby1V78CX5cmDPwr4xKx6nzC4d3ji2ioLqQc\"}",
+    "contentType": "application/json",
+    "status": 404
+  },
+  "GET testnet-node.decentralchain.io/assets/details/CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb": {
+    "body": "{\"error\":313,\"message\":\"Asset does not exist: CCcUGv8eoyoF96c8HHbnbGsPdumr7jPpoRS6orPeg6Wb\"}",
+    "contentType": "application/json",
+    "status": 404
+  },
+  "GET testnet-node.decentralchain.io/blocks/height": {
+    "body": "{\"height\":201256}",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/leasing/active/31VZ7qZbVEjj3QUaGs9Pw5AR75nXDkaWWxu": {
+    "body": "[]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31a19TELVrP8Ww4RfEggdZ7sJGczUDC7PCN/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31armkEQmVmrvMT3kWmgHaCMMEHcqHBcr3N/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31b27NbTE2xuexuosNdT5AwB6XHezB5mNY3/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31bhoAMqHpifF5kdmRip2n9HUmsWQWwsW6L/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31eWqwn5oLSWrZkwGW8uEnjWdjgZ4oSHWia/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31JvP4mXracVGPms9rWdfonvo8AeMTsRvQE/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31JyLQY9PCMLQeiVztvVJiyFxBT9yPjmepy/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31KDGTrkTX8xSexXV7hdeAYdcPbkEPFGMvD/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31KDYFMTaCsQYFau4gUAA811ccu9EoUWkRN/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31KHn5P7G97whSnXWSS8HGQpGck7rYDyeSG/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31Li9BkGgwFEvoEEWBSvkvLDg4HPUSFNCvr/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31P6Wyc5hrVGZAPAAQf7eFsAzqQX5nTzsFM/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31Safr7NmmZ4x8kcvvfiRvNDAYuahV7XES2/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31SSyQvc58tUweHid4BaJ27bqAEGbWwzaaa/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31SyZ3wXSKimazPgWtxT6TXLFBqctB4oe7z/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31T761cEumVoX1zhjWbZMZbdd2xAxY1iH8D/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31Tc8VRHefWfpKezUa6SEH8NGruuZzytzPU/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31TTJyFSAucUspGAMARtQuFxrFrVC9Vi4oD/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31Ty8UU67DXz9Ms8aD8t1azUCynP3GR4nFH/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31VTEGxrAP9m6B5zaz69ZGNWDMaHHNpeDYg/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31VVf4yMawRymp4HCdSavqgBM73XPLmxeyS/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31VZ7qZbVEjj3QUaGs9Pw5AR75nXDkaWWxu/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31VZ7qZbVEjj3QUaGs9Pw5AR75nXDkaWWxu/limit/100": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31VZ7qZbVEjj3QUaGs9Pw5AR75nXDkaWWxu/limit/500": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31XFmFubAa8DkoSya1ekwairwsWASaanTfJ/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31XfRGyKsbtxPMihYKb6AADDnQEqab7goyq/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31XGaTY9dVa1fFSmtmQgQHmtfjRj2mWVHeZ/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31YULNg3f5emH1C7wUpxaNzAg1WBWoLi7Br/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/address/31ZUYMEjdVLadosvMNfVPWZXndyTPZ6ibPb/limit/10": {
+    "body": "[[]]",
+    "contentType": "application/json",
+    "status": 200
+  },
+  "GET testnet-node.decentralchain.io/transactions/unconfirmed": {
+    "body": "[]",
     "contentType": "application/json",
     "status": 200
   }

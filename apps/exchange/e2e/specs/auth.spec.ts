@@ -84,10 +84,7 @@ test.describe('Create Account flow', () => {
     await expect(auth.createWalletBtn).toBeEnabled({ timeout: 5_000 });
   });
 
-  test('stepping back from the password step keeps what was typed', {
-    annotation: { description: 'ECO-21', type: 'issue' },
-    tag: '@mobile-known',
-  }, async ({ page }) => {
+  test('stepping back from the password step keeps what was typed', async ({ page }) => {
     const auth = new AuthPage(page);
     await auth.gotoCreateAccount();
     await auth.reachPasswordStep();
@@ -142,25 +139,10 @@ test.describe('Import Account flow', () => {
 });
 
 test.describe('Save Seed page', () => {
-  test('/save-seed page renders', {
-    annotation: { description: 'ECO-21', type: 'issue' },
-    tag: '@mobile-known',
-  }, async ({ page }) => {
+  test('/save-seed says there is nothing to back up without an account', async ({ page }) => {
     await page.goto('/save-seed');
-    await page.waitForLoadState('domcontentloaded');
-    await expect(page.locator('body')).not.toBeEmpty();
-  });
-
-  test('seed words area is present (expects 12+ words)', async ({ page }) => {
-    await page.goto('/save-seed');
-    await page.waitForLoadState('domcontentloaded');
-    await expect(page.locator('body')).not.toBeEmpty();
-    const count = await page
-      .locator('[class*="seed"], [class*="word"], [data-testid*="seed"], textarea')
-      .count();
-    if (count > 0) {
-      expect(count).toBeGreaterThanOrEqual(1);
-    }
+    await expect(page.getByRole('heading', { name: 'No Accounts Found' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Create Account' })).toBeVisible();
   });
 });
 
@@ -183,11 +165,9 @@ test.describe('Restore Backup page', () => {
 });
 
 test.describe('Welcome page', () => {
-  test('/welcome page renders with create / import options', async ({ page }) => {
+  test('/welcome offers to create a wallet or sign in', async ({ page }) => {
     await page.goto('/welcome');
-    await page.waitForLoadState('domcontentloaded');
-    await expect(page.locator('body')).not.toBeEmpty();
-    const cta = page.getByRole('button').first().or(page.getByRole('link').first());
-    await expect(cta).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByRole('button', { name: 'Create New Wallet' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Sign In' })).toBeVisible();
   });
 });

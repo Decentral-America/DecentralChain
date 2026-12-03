@@ -55,8 +55,7 @@ export function StepRail({ steps, current }: { steps: string[]; current: number 
                 '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
                 color: state === 'upcoming' ? t.text.secondary : t.text.primary,
                 fontWeight: state === 'current' ? 700 : 400,
-                opacity: state === 'upcoming' ? 0.6 : 1,
-                transition: 'opacity 200ms ease, color 200ms ease',
+                transition: 'color 200ms ease',
               }}
             >
               {label}

@@ -63,7 +63,7 @@ export class AuthPage {
     await this.page.waitForLoadState('domcontentloaded');
     // The route is a lazy chunk behind Suspense — domcontentloaded fires before
     // it mounts, so wait for the wizard itself.
-    await expect(this.stepArea).toBeVisible({ timeout: 10_000 });
+    await expect(this.stepArea).toBeVisible();
   }
 
   async gotoSignIn(): Promise<void> {
@@ -108,7 +108,7 @@ export class AuthPage {
   async expectVisible(): Promise<void> {
     await expect(this.page.locator('body')).not.toBeEmpty();
     const formElement = this.page.locator('input, textarea, form').first();
-    await expect(formElement).toBeVisible({ timeout: 10_000 });
+    await expect(formElement).toBeVisible();
   }
 
   /* ────────── create-wallet wizard ────────── */
@@ -122,7 +122,7 @@ export class AuthPage {
   /** Step 1 → step 2. */
   async continueFromIntro(): Promise<void> {
     await this.introContinueBtn.click();
-    await expect(this.seedGrid).toBeVisible({ timeout: 10_000 });
+    await expect(this.seedGrid).toBeVisible();
   }
 
   /**
@@ -153,7 +153,7 @@ export class AuthPage {
   async confirmPhraseSaved(): Promise<void> {
     await expect(this.savedItBtn).toBeEnabled();
     await this.savedItBtn.click();
-    await expect(this.passwordInput).toBeVisible({ timeout: 10_000 });
+    await expect(this.passwordInput).toBeVisible();
   }
 
   /** The whole wizard up to, but not including, submitting the password step. */
