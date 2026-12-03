@@ -1,36 +1,40 @@
 /**
  * Exchange — settings spec.
  */
-import { expect, test } from '@playwright/test';
-import { SettingsPage } from '../page-objects/SettingsPage';
+import { expect, test } from '../fixtures/network.fixture';
+import { createLocalWallet, PASSWORD, visit } from '../fixtures/wallet';
+
+test('a changed setting persists after a reload', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'ECO-21: not yet adapted to the phone account hub');
+  const openSettings = () => visit(page, '/desktop/settings');
+  await createLocalWallet(page);
+  await openSettings();
+  const advanced = page.getByRole('switch', { name: 'Advanced features' });
+  await expect(advanced).not.toBeChecked();
+  await advanced.check();
+
+  // A reload locks the vault, so the same password opens it again.
+  await page.reload();
+  await page.goto('/sign-in');
+  await page.getByRole('textbox', { name: 'Password' }).fill(PASSWORD);
+  await page.getByRole('button', { name: 'Login' }).click();
+  await expect(page).toHaveURL(/\/desktop/);
+  await openSettings();
+  await expect(advanced).toBeChecked();
+});
 
 test.describe('Settings page', () => {
-  test('/desktop/settings responds without server error', async ({ page }) => {
-    const response = await page.goto('/desktop/settings');
-    expect(response?.status()).toBeLessThan(500);
-    await expect(page.locator('body')).not.toBeEmpty();
-  });
-
-  test('settings page renders app shell or redirect', async ({ page }) => {
-    const settings = new SettingsPage(page);
-    await settings.goto();
-    const el = page.locator('header, nav, main, h1, h2, [role="navigation"]').first();
-    await expect(el).toBeVisible({ timeout: 10_000 });
-  });
-
   test('all setting categories visible when authenticated', async ({ page }) => {
     test.skip(!process.env.TEST_SEED, 'Full settings UI requires authenticated session');
-    const settings = new SettingsPage(page);
-    await settings.goto();
-    await settings.expectAllSectionsVisible();
+    await page.goto('/desktop/settings');
+    await expect(page.getByRole('radiogroup', { name: 'Settings sections' })).toBeVisible();
   });
 });
 
 test.describe('Settings sections — authenticated', () => {
   test('general settings section accessible', async ({ page }) => {
     test.skip(!process.env.TEST_SEED, 'Requires TEST_SEED');
-    const settings = new SettingsPage(page);
-    await settings.goto();
+    await page.goto('/desktop/settings');
     const general = page
       .getByRole('tab', { name: /general/i })
       .first()
@@ -41,8 +45,7 @@ test.describe('Settings sections — authenticated', () => {
 
   test('security settings section accessible', async ({ page }) => {
     test.skip(!process.env.TEST_SEED, 'Requires TEST_SEED');
-    const settings = new SettingsPage(page);
-    await settings.goto();
+    await page.goto('/desktop/settings');
     const security = page
       .getByRole('tab', { name: /security/i })
       .first()
@@ -53,8 +56,7 @@ test.describe('Settings sections — authenticated', () => {
 
   test('network settings section accessible', async ({ page }) => {
     test.skip(!process.env.TEST_SEED, 'Requires TEST_SEED');
-    const settings = new SettingsPage(page);
-    await settings.goto();
+    await page.goto('/desktop/settings');
     const network = page
       .getByRole('tab', { name: /network/i })
       .first()
@@ -65,8 +67,7 @@ test.describe('Settings sections — authenticated', () => {
 
   test('language setting is accessible', async ({ page }) => {
     test.skip(!process.env.TEST_SEED, 'Requires TEST_SEED');
-    const settings = new SettingsPage(page);
-    await settings.goto();
+    await page.goto('/desktop/settings');
     const language = page
       .getByRole('tab', { name: /language/i })
       .first()

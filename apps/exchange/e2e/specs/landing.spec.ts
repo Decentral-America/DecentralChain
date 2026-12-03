@@ -1,71 +1,35 @@
 /**
  * Exchange — landing page spec.
  */
-import { expect, test } from '@playwright/test';
-import { LandingPage } from '../page-objects/LandingPage';
+import { expect, test } from '../fixtures/network.fixture';
 
 test.describe('Landing page', () => {
-  test('page loads with a non-empty body', async ({ page }) => {
-    const landing = new LandingPage(page);
-    await landing.goto();
-    await expect(page.locator('body')).not.toBeEmpty();
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
   });
 
-  test('hero / main section is visible', async ({ page }) => {
-    const landing = new LandingPage(page);
-    await landing.goto();
-    await landing.expectVisible();
+  test('renders the hero and the feature sections', async ({ page }) => {
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(
+      /future of decentralized finance/i,
+    );
+    await expect(page.getByRole('heading', { name: /trade on the order book/i })).toBeAttached();
   });
 
-  test('"Get Started" CTA is visible', async ({ page }) => {
-    const landing = new LandingPage(page);
-    await landing.goto();
-    const cta = page
-      .getByRole('link', { name: /get started|create account|create.{0,3}wallet|start trading/i })
+  test('the create button opens the wallet wizard', async ({ page }) => {
+    await page
+      .getByRole('button', { name: /create your wallet/i })
       .first()
-      .or(
-        page
-          .getByRole('button', {
-            name: /get started|create account|create.{0,3}wallet|start trading/i,
-          })
-          .first(),
-      );
-    await expect(cta).toBeVisible({ timeout: 10_000 });
+      .click();
+    await expect(page).toHaveURL(/\/create-account/);
+    await expect(page.getByTestId('wizard-step-area')).toBeVisible();
   });
 
-  test('"Get Started" CTA navigates to account creation', async ({ page }) => {
-    const landing = new LandingPage(page);
-    await landing.goto();
-    const cta = page
-      .getByRole('link', { name: /get started|create account|create.{0,3}wallet|start trading/i })
+  test('the existing-wallet button leaves for sign-in or import', async ({ page }) => {
+    await page
+      .getByRole('button', { name: /i already have one/i })
       .first()
-      .or(
-        page
-          .getByRole('button', {
-            name: /get started|create account|create.{0,3}wallet|start trading/i,
-          })
-          .first(),
-      );
-    await Promise.all([
-      page.waitForURL(/\/(create-account|signup|welcome|sign)/i, { timeout: 15_000 }),
-      cta.click(),
-    ]).catch(() => {});
-    const onAuthPage = page.url().match(/\/(create-account|signup|welcome|sign)/i) !== null;
-    const formRendered = await page
-      .locator('input, form')
-      .first()
-      .isVisible()
-      .catch(() => false);
-    expect(onAuthPage || formRendered, 'CTA should lead to auth flow').toBe(true);
-  });
-
-  test('sign-in link is present', async ({ page }) => {
-    const landing = new LandingPage(page);
-    await landing.goto();
-    const signIn = page
-      .getByRole('link', { name: /sign.?in|log.?in/i })
-      .first()
-      .or(page.getByRole('button', { name: /sign.?in|log.?in/i }).first());
-    await expect(signIn).toBeVisible({ timeout: 10_000 });
+      .click();
+    await expect(page).toHaveURL(/\/(sign-?in|import)/);
+    await expect(page.locator('input, textarea').first()).toBeVisible();
   });
 });

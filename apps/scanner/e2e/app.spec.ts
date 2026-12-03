@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/network.fixture';
 
 test.describe('App smoke tests', () => {
   test('homepage loads without crashing', async ({ page }) => {

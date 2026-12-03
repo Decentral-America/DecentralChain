@@ -1,103 +1,52 @@
 /**
- * Exchange — wallet spec.
+ * Exchange — wallet spec: each wallet screen renders for a freshly created, empty wallet.
  */
-import { expect, test } from '@playwright/test';
-import { WalletPage } from '../page-objects/WalletPage';
+import { expect, test } from '../fixtures/network.fixture';
+import { createLocalWallet, visit } from '../fixtures/wallet';
 
-async function expectWalletRouteResponds(
-  page: import('@playwright/test').Page,
-  path: string,
-): Promise<void> {
-  const response = await page.goto(path);
-  expect(response?.status(), `${path} must not return a server error`).toBeLessThan(500);
-  await expect(page.locator('body')).not.toBeEmpty();
-}
-
-test.describe('Wallet dashboard', () => {
-  test('/desktop/wallet responds without server error', async ({ page }) => {
-    await expectWalletRouteResponds(page, '/desktop/wallet');
-  });
-
-  test('wallet page renders app shell (header or nav)', async ({ page }) => {
-    await page.goto('/desktop/wallet');
-    await page.waitForLoadState('domcontentloaded');
-    const appEl = page.locator('header, nav, [role="navigation"], h1, h2, main').first();
-    await expect(appEl).toBeVisible({ timeout: 10_000 });
-  });
+test.beforeEach(async ({ page }) => {
+  await createLocalWallet(page);
 });
 
-test.describe('Portfolio tab', () => {
-  test('/desktop/wallet/portfolio responds without server error', async ({ page }) => {
-    await expectWalletRouteResponds(page, '/desktop/wallet/portfolio');
-  });
-
-  test('portfolio page body is non-empty', async ({ page }) => {
-    await page.goto('/desktop/wallet/portfolio');
-    await page.waitForLoadState('domcontentloaded');
-    await expect(page.locator('body')).not.toBeEmpty();
-  });
+test('the dashboard shows an empty balance and the quick actions', async ({ page, isMobile }) => {
+  const main = page.getByRole('main');
+  // The phone balance is a digit roller, so its text cannot be matched as a number.
+  if (isMobile) await expect(main.getByText('Available balance')).toBeVisible();
+  else await expect(main.getByText(/0 assets · 0 aliases/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'No assets yet' })).toBeVisible();
+  // Phones have no "Quick actions" group; the same buttons sit under the balance.
+  const actions = isMobile ? main : page.getByRole('group', { name: 'Quick actions' });
+  await expect(actions.getByRole('button', { name: 'Send' }).first()).toBeVisible();
+  await expect(actions.getByRole('button', { name: 'Receive' }).first()).toBeVisible();
 });
 
-test.describe('Transactions tab', () => {
-  test('/desktop/wallet/transactions responds without server error', async ({ page }) => {
-    await expectWalletRouteResponds(page, '/desktop/wallet/transactions');
-  });
-
-  test('transactions page renders table or empty state', async ({ page }) => {
-    const wallet = new WalletPage(page);
-    await wallet.gotoTab('transactions');
-    const content = page
-      .locator('table, [class*="transaction"], [data-testid*="transaction"], main')
-      .or(page.getByText(/no transactions|empty/i))
-      .first();
-    await expect(content).toBeVisible({ timeout: 15_000 });
-  });
+test('the portfolio lists no assets', async ({ page, isMobile }) => {
+  await visit(page, '/desktop/wallet/portfolio');
+  await expect(page.getByRole('heading', { level: 1, name: 'Portfolio' })).toBeVisible();
+  const empty = isMobile ? /no assets yet/i : /your wallet is empty/i;
+  await expect(page.getByRole('heading', { name: empty })).toBeVisible();
 });
 
-test.describe('Leasing tab', () => {
-  test('/desktop/wallet/leasing responds without server error', async ({ page }) => {
-    await expectWalletRouteResponds(page, '/desktop/wallet/leasing');
-  });
-
-  test('leasing page renders leasing options or empty state', async ({ page }) => {
-    const wallet = new WalletPage(page);
-    await wallet.gotoTab('leasing');
-    const content = page
-      .locator('[class*="leas"], [data-testid*="leas"], main, h1, h2')
-      .or(page.getByText(/leas/i))
-      .first();
-    await expect(content).toBeVisible({ timeout: 15_000 });
-  });
+test('the transaction history shows its empty state', async ({ page, network }) => {
+  network.override(/\/transactions\/address\//, [[]]);
+  await visit(page, '/desktop/wallet/transactions');
+  await expect(page.getByRole('heading', { name: /no transactions yet/i })).toBeVisible();
 });
 
-test.describe('Aliases tab', () => {
-  test('/desktop/wallet/aliases responds without server error', async ({ page }) => {
-    await expectWalletRouteResponds(page, '/desktop/wallet/aliases');
-  });
-
-  test('aliases page renders alias section or empty state', async ({ page }) => {
-    const wallet = new WalletPage(page);
-    await wallet.gotoTab('aliases');
-    const content = page
-      .locator('[class*="alias"], [data-testid*="alias"], main, h1, h2')
-      .or(page.getByText(/alias/i))
-      .first();
-    await expect(content).toBeVisible({ timeout: 15_000 });
-  });
+test('a lease cannot be started with nothing to lease', async ({ page }) => {
+  await visit(page, '/desktop/wallet/leasing');
+  await expect(page.getByRole('heading', { name: 'Start a lease' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /hold to start lease/i })).toBeDisabled();
 });
 
-test.describe('Account Manager tab', () => {
-  test('/desktop/wallet/account-manager responds without server error', async ({ page }) => {
-    await expectWalletRouteResponds(page, '/desktop/wallet/account-manager');
-  });
+test('the aliases screen shows the new address and no aliases', async ({ page }) => {
+  await visit(page, '/desktop/wallet/aliases');
+  await expect(page.getByRole('main').locator('code')).toHaveText(/^3[1-9A-HJ-NP-Za-km-z]{34}$/);
+  await expect(page.getByRole('heading', { name: /no aliases yet/i })).toBeVisible();
+});
 
-  test('account-manager page renders account list or empty state', async ({ page }) => {
-    const wallet = new WalletPage(page);
-    await wallet.gotoTab('account-manager');
-    const content = page
-      .locator('[class*="account"], [data-testid*="account"], main, h1, h2')
-      .or(page.getByText(/account/i))
-      .first();
-    await expect(content).toBeVisible({ timeout: 15_000 });
-  });
+test('the account manager lists the one account', async ({ page, isMobile }) => {
+  await visit(page, '/desktop/wallet/account-manager');
+  const only = isMobile ? 'No other accounts in your vault' : '1 wallet in your vault';
+  await expect(page.getByText(only)).toBeVisible();
 });

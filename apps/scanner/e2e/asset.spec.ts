@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/network.fixture';
 
 test.describe('Asset page', () => {
   test('asset page loads without crash', async ({ page }) => {
@@ -7,7 +7,10 @@ test.describe('Asset page', () => {
     await expect(page.locator('body')).not.toBeEmpty();
   });
 
-  test('asset search input is visible', async ({ page }) => {
+  test('asset search input is visible', {
+    annotation: { description: 'ECO-20', type: 'issue' },
+    tag: '@mobile-known',
+  }, async ({ page }) => {
     await page.goto('/asset');
     await page.waitForLoadState('domcontentloaded');
     const input = page.locator('input').first();

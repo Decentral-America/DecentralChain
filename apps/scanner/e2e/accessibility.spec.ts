@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/network.fixture';
 
 const pages = ['/', '/blocks', '/transaction', '/address', '/asset', '/dexpairs', '/network'];
 
