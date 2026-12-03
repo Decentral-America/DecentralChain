@@ -29,6 +29,8 @@ export default function handleRequest(
         <ServerRouter context={routerContext} url={request.url} nonce={nonce} />
       </NonceContext.Provider>,
       {
+        // React's own streamed inline scripts (Suspense reveals) need the nonce too.
+        nonce,
         [readyEvent]() {
           shellRendered = true;
           const body = new PassThrough();
