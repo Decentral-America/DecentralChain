@@ -14,9 +14,11 @@ export async function createLocalWallet(page: Page): Promise<void> {
   await auth.fillPassword(PASSWORD);
   await auth.confirmPassword(PASSWORD);
   await auth.createWalletBtn.click();
-  await expect(page.getByRole('heading', { level: 1, name: /welcome back/i })).toBeVisible({
-    timeout: 60_000,
-  });
+  await expect(page.getByRole('heading', { level: 1, name: /welcome back|^wallet$/i })).toBeVisible(
+    {
+      timeout: 60_000,
+    },
+  );
 }
 
 /** Client-side navigation: a full load would drop the in-memory unlocked session. */

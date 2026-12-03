@@ -39,7 +39,8 @@ const assets = (url: URL) => ({
   })),
 });
 
-test('order book rows render from the matcher response', async ({ page, network }) => {
+test('order book rows render from the matcher response', async ({ page, network, isMobile }) => {
+  test.skip(isMobile, 'ECO-21: the phone trade screen has no order book panel by default');
   network.override(/\/v0\/assets\?ids=(?!DCC)/, assets);
   network.override(/\/matcher\/orderbook\/[^/ ?]+\/[^/ ?]+( |\?|$)/, BOOK);
   await createLocalWallet(page);

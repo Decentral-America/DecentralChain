@@ -8,18 +8,22 @@ test.beforeEach(async ({ page }) => {
   await createLocalWallet(page);
 });
 
-test('the dashboard shows an empty balance and the quick actions', async ({ page }) => {
-  await expect(page.getByRole('main').getByText(/0 assets · 0 aliases/)).toBeVisible();
+test('the dashboard shows an empty balance and the quick actions', async ({ page, isMobile }) => {
+  const main = page.getByRole('main');
+  if (isMobile) await expect(main).toContainText(/0\s*DCC/);
+  else await expect(main.getByText(/0 assets · 0 aliases/)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No assets yet' })).toBeVisible();
-  const actions = page.getByRole('group', { name: 'Quick actions' });
-  await expect(actions.getByRole('button', { name: 'Send' })).toBeVisible();
-  await expect(actions.getByRole('button', { name: 'Receive' })).toBeVisible();
+  // Phones have no "Quick actions" group; the same buttons sit under the balance.
+  const actions = isMobile ? main : page.getByRole('group', { name: 'Quick actions' });
+  await expect(actions.getByRole('button', { name: 'Send' }).first()).toBeVisible();
+  await expect(actions.getByRole('button', { name: 'Receive' }).first()).toBeVisible();
 });
 
-test('the portfolio lists no assets', async ({ page }) => {
+test('the portfolio lists no assets', async ({ page, isMobile }) => {
   await visit(page, '/desktop/wallet/portfolio');
   await expect(page.getByRole('heading', { level: 1, name: 'Portfolio' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: /your wallet is empty/i })).toBeVisible();
+  const empty = isMobile ? /no assets yet/i : /your wallet is empty/i;
+  await expect(page.getByRole('heading', { name: empty })).toBeVisible();
 });
 
 test('the transaction history shows its empty state', async ({ page, network }) => {
@@ -40,7 +44,8 @@ test('the aliases screen shows the new address and no aliases', async ({ page })
   await expect(page.getByRole('heading', { name: /no aliases yet/i })).toBeVisible();
 });
 
-test('the account manager lists the one account', async ({ page }) => {
+test('the account manager lists the one account', async ({ page, isMobile }) => {
   await visit(page, '/desktop/wallet/account-manager');
-  await expect(page.getByText('1 wallet in your vault')).toBeVisible();
+  const only = isMobile ? 'No other accounts in your vault' : '1 wallet in your vault';
+  await expect(page.getByText(only)).toBeVisible();
 });

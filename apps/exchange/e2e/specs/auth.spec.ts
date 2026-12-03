@@ -90,7 +90,11 @@ test.describe('Create Account flow', () => {
     await auth.reachPasswordStep();
     await auth.fillPassword('TestPassword123!');
 
-    await page.getByRole('button', { name: /^back$/i }).click();
+    // Phones add a header "Back" button; the wizard's own is the last one.
+    await page
+      .getByRole('button', { name: /^back$/i })
+      .last()
+      .click();
     await expect(auth.seedGrid).toBeVisible();
     // Still revealed from before, so the way forward is still open.
     await expect(auth.seedGrid).toHaveAttribute('data-revealed', 'true');
