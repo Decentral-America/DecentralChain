@@ -14,11 +14,12 @@ export default defineConfig({
     },
   ],
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : [['list']],
-  retries: process.env.CI ? 2 : 0,
+  retries: 0,
   timeout: 30_000,
   use: {
     headless: true,
     screenshot: 'only-on-failure',
+    serviceWorkers: 'block',
     trace: 'on-first-retry',
   },
   webServer: {
