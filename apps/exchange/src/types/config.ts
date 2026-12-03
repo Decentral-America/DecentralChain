@@ -49,9 +49,6 @@ export interface ConfigContextType {
   networkByte: number;
   apiVersion: string;
 
-  // Network switching
-  setNetwork: (network: NetworkType) => void;
-
   // Service URLs
   apiUrl: string;
   nodeUrl: string;
