@@ -31,7 +31,7 @@ import {
 } from '@/hooks/useAddress';
 import { useAddressTransactions } from '@/hooks/useTransactions';
 import { fetchAssetsBalance, type TAssetsBalance } from '@/lib/api';
-import { txTypeName } from '@/lib/transactionTypes';
+import { txTypeLabel } from '@/lib/transactionTypes';
 import { type Transaction } from '@/types';
 import { createPageUrl } from '@/utils';
 import { useLanguage } from '../components/contexts/LanguageContext';
@@ -69,8 +69,8 @@ export async function loader({ request }: { request: Request }): Promise<LoaderD
 export function ErrorBoundary() {
   return (
     <RouteError
-      notFoundTitle="Address Not Found"
-      notFoundDescription="No wallet address with that ID exists on DecentralChain. Please check the address and try again."
+      notFoundTitle="uiAddressNotFoundTitle"
+      notFoundDescription="uiAddressNotFoundText"
     />
   );
 }
@@ -232,10 +232,10 @@ export default function Address() {
           <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 gap-4">
             {(['regular', 'available', 'generating', 'effective'] as const).map((field) => {
               const labels: Record<string, string> = {
-                available: 'Available',
-                effective: 'Effective',
-                generating: 'Generating',
-                regular: 'Balance',
+                available: t('uiAvailable'),
+                effective: t('uiEffective'),
+                generating: t('uiGenerating'),
+                regular: t('uiBalance'),
               };
               const raw = nativeBalance?.[field];
               const value = raw != null ? Number(raw) / 1e8 : null;
@@ -438,7 +438,7 @@ export default function Address() {
                               </Link>
                             </TableCell>
                             <TableCell>
-                              <Badge variant="secondary">{txTypeName(tx.type)}</Badge>
+                              <Badge variant="secondary">{txTypeLabel(t, tx.type)}</Badge>
                             </TableCell>
                             <TableCell className="text-sm text-muted-foreground">
                               {fromUnix(tx.timestamp)}

@@ -27,3 +27,9 @@ export function txTypeName(type: number | null | undefined): string {
   if (type == null) return 'Unknown';
   return TX_TYPE_NAMES[type] ?? `Type ${type}`;
 }
+
+/** Localised variant of txTypeName for rendered UI. */
+export function txTypeLabel(t: (key: string) => string, type: number | null | undefined): string {
+  if (type == null) return t('uiUnknown');
+  return type in TX_TYPE_NAMES ? t(`txType${type}`) : `${t('type')} ${type}`;
+}

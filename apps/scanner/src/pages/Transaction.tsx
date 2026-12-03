@@ -36,7 +36,7 @@ import {
   formatAssetAmount,
   toAssetMetaMap,
 } from '@/lib/assetAmount';
-import { txTypeName } from '@/lib/transactionTypes';
+import { txTypeLabel, txTypeName } from '@/lib/transactionTypes';
 import { type Transaction as TransactionType } from '@/types';
 import { createPageUrl } from '@/utils';
 import { useLanguage } from '../components/contexts/LanguageContext';
@@ -88,8 +88,8 @@ export async function loader({ request }: { request: Request }): Promise<LoaderD
 export function ErrorBoundary() {
   return (
     <RouteError
-      notFoundTitle="Transaction Not Found"
-      notFoundDescription="No transaction with that ID exists on DecentralChain. Please check the ID and try again."
+      notFoundTitle="uiTransactionNotFoundTitle"
+      notFoundDescription="uiTransactionNotFoundText"
     />
   );
 }
@@ -159,14 +159,14 @@ export default function Transaction() {
   return (
     <div className="space-y-6">
       <Tabs defaultValue={defaultTab}>
-        <TabsList>
+        <TabsList className="h-auto flex-wrap justify-start">
           <TabsTrigger value="lookup">
             <Receipt className="w-4 h-4 mr-2" />
             {t('transactions')}
           </TabsTrigger>
           <TabsTrigger value="mempool">
             <Clock className="w-4 h-4 mr-2" />
-            Mempool
+            {t('uiMempool')}
           </TabsTrigger>
         </TabsList>
 
@@ -271,7 +271,7 @@ export default function Transaction() {
                         <div className="md:col-span-2">
                           <p className="text-sm text-muted-foreground mb-2">{t('transactionId')}</p>
                           <div className="flex items-center gap-2">
-                            <code className="text-sm bg-muted p-2 rounded flex-1 overflow-x-auto">
+                            <code className="min-w-0 flex-1 break-all rounded bg-muted p-2 text-sm">
                               {displayTx.id}
                             </code>
                             <CopyButton text={displayTx.id} label={t('copyTransactionId')} />
@@ -280,7 +280,7 @@ export default function Transaction() {
                         <div>
                           <p className="text-sm text-muted-foreground mb-2">{t('type')}</p>
                           <Badge variant="secondary" className="text-base">
-                            {txTypeName(displayTx.type)}
+                            {txTypeLabel(t, displayTx.type)}
                           </Badge>
                         </div>
                         <div>
@@ -378,7 +378,8 @@ export default function Transaction() {
                       <CardTitle>{t('rawTransactionData')}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <pre className="bg-muted p-4 rounded-lg overflow-x-auto text-xs">
+                      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable regions must be reachable by keyboard */}
+                      <pre className="bg-muted p-4 rounded-lg overflow-x-auto text-xs" tabIndex={0}>
                         {JSON.stringify(displayTx, null, 2)}
                       </pre>
                     </CardContent>
@@ -406,7 +407,7 @@ export default function Transaction() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   className="pl-10 w-full sm:w-64"
-                  placeholder="Filter by ID, sender, recipient…"
+                  placeholder={t('uiFilterByIdSenderRecipient')}
                   value={mempoolSearch}
                   onChange={(e) => setMempoolSearch(e.target.value)}
                 />
@@ -419,7 +420,7 @@ export default function Transaction() {
                 />
                 <Label htmlFor="mempool-refresh" className="flex items-center gap-1 cursor-pointer">
                   <RefreshCw className="w-3 h-3" />
-                  Live
+                  {t('live')}
                 </Label>
               </div>
             </div>
@@ -431,11 +432,11 @@ export default function Transaction() {
                 <table className="w-full text-sm">
                   <thead className="border-b">
                     <tr className="text-muted-foreground">
-                      <th className="text-left p-4 font-medium">TX ID</th>
-                      <th className="text-left p-4 font-medium">Type</th>
-                      <th className="text-left p-4 font-medium">Sender</th>
-                      <th className="text-left p-4 font-medium">Fee</th>
-                      <th className="text-left p-4 font-medium">Age</th>
+                      <th className="text-left p-4 font-medium">{t('uiTxId')}</th>
+                      <th className="text-left p-4 font-medium">{t('type')}</th>
+                      <th className="text-left p-4 font-medium">{t('sender')}</th>
+                      <th className="text-left p-4 font-medium">{t('uiFee2')}</th>
+                      <th className="text-left p-4 font-medium">{t('uiAge')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -465,11 +466,11 @@ export default function Transaction() {
                           <td className="p-4 font-mono text-xs">
                             <div className="flex items-center gap-2">
                               {truncate(tx.id, 12)}
-                              <CopyButton label="Copy TX ID" text={tx.id} />
+                              <CopyButton label={t('uiCopyTxId')} text={tx.id} />
                             </div>
                           </td>
                           <td className="p-4">
-                            <Badge variant="outline">{txTypeName(tx.type)}</Badge>
+                            <Badge variant="outline">{txTypeLabel(t, tx.type)}</Badge>
                           </td>
                           <td className="p-4 font-mono text-xs text-muted-foreground">
                             {tx.sender ? truncate(tx.sender, 12) : '—'}

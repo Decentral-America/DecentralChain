@@ -2,6 +2,7 @@ import { AlertCircle, ArrowLeft, Box } from 'lucide-react';
 import { data, Link, useLoaderData, useNavigate, useSearchParams } from 'react-router';
 import { ClientNumber } from '@/components/ClientNumber';
 import { ClientTimeAgo } from '@/components/ClientTimeAgo';
+import { useT } from '@/components/contexts/LanguageContext';
 import RouteError from '@/components/RouteError';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -12,7 +13,7 @@ import { useAssetMetas } from '@/hooks/useAssets';
 import { useBlockAt, useBlockById } from '@/hooks/useBlocks';
 import { fetchBlockById, fetchBlockHeadersSeq, type IBlock, type IBlockHeader } from '@/lib/api';
 import { assetIdsOf, formatAssetAmount } from '@/lib/assetAmount';
-import { txTypeName } from '@/lib/transactionTypes';
+import { txTypeLabel } from '@/lib/transactionTypes';
 import { createPageUrl } from '@/utils';
 import CopyButton from '../components/shared/CopyButton';
 import { formatAmount, fromUnix, truncate } from '../components/utils/formatters';
@@ -55,10 +56,7 @@ export async function loader({ request }: { request: Request }): Promise<LoaderD
 
 export function ErrorBoundary() {
   return (
-    <RouteError
-      notFoundTitle="Block Not Found"
-      notFoundDescription="No block with that height or ID exists on DecentralChain. Please check the value and try again."
-    />
+    <RouteError notFoundTitle="uiBlockNotFoundTitle" notFoundDescription="uiBlockNotFoundText" />
   );
 }
 
@@ -96,6 +94,7 @@ function feeAssetIdOf(tx: unknown): string | null | undefined {
 }
 
 export default function BlockDetail() {
+  const t = useT();
   const { block: serverBlock } = useLoaderData() as LoaderData;
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -118,11 +117,11 @@ export default function BlockDetail() {
       <div className="space-y-6">
         <Button variant="ghost" onClick={() => navigate(-1)} className="gap-2">
           <ArrowLeft className="w-4 h-4" />
-          Back
+          {t('back')}
         </Button>
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
-          <AlertDescription>{error.message || 'Failed to load block'}</AlertDescription>
+          <AlertDescription>{error.message || t('uiFailedToLoadBlock')}</AlertDescription>
         </Alert>
       </div>
     );
@@ -133,15 +132,15 @@ export default function BlockDetail() {
       <div className="flex flex-wrap items-center gap-4">
         <Button variant="ghost" onClick={() => navigate(-1)} className="gap-2">
           <ArrowLeft className="w-4 h-4" />
-          Back
+          {t('back')}
         </Button>
         <div>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground">
-            Block Details
+            {t('uiBlockDetails')}
           </h1>
           {block && (
             <p className="text-muted-foreground mt-1">
-              Height: <ClientNumber value={block.height} fallback="N/A" />
+              {t('uiHeight')} <ClientNumber value={block.height} fallback="N/A" />
             </p>
           )}
         </div>
@@ -169,19 +168,19 @@ export default function BlockDetail() {
             <CardHeader className="bg-gradient-to-r from-blue-600 to-blue-700 text-white">
               <CardTitle className="flex items-center gap-2">
                 <Box className="w-5 h-5" />
-                Block Information
+                {t('uiBlockInformation')}
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <p className="text-sm text-muted-foreground mb-2">Block Height</p>
+                  <p className="text-sm text-muted-foreground mb-2">{t('uiBlockHeight')}</p>
                   <p className="text-2xl font-bold">
                     <ClientNumber value={block.height} fallback="N/A" />
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground mb-2">Timestamp</p>
+                  <p className="text-sm text-muted-foreground mb-2">{t('uiTimestamp')}</p>
                   <p className="font-semibold">{fromUnix(block.timestamp)}</p>
                   <ClientTimeAgo
                     timestamp={block.timestamp}
@@ -189,48 +188,48 @@ export default function BlockDetail() {
                   />
                 </div>
                 <div className="md:col-span-2">
-                  <p className="text-sm text-muted-foreground mb-2">Block ID</p>
+                  <p className="text-sm text-muted-foreground mb-2">{t('uiBlockId')}</p>
                   <div className="flex items-center gap-2">
                     <code
                       data-testid="block-id"
-                      className="text-sm bg-muted p-2 rounded flex-1 overflow-x-auto"
+                      className="min-w-0 flex-1 break-all rounded bg-muted p-2 text-sm"
                     >
                       {block.id}
                     </code>
-                    <CopyButton text={block.id} label="Copy block ID" />
+                    <CopyButton text={block.id} label={t('uiCopyBlockId')} />
                   </div>
                 </div>
                 <div className="md:col-span-2">
-                  <p className="text-sm text-muted-foreground mb-2">Block Signature</p>
+                  <p className="text-sm text-muted-foreground mb-2">{t('uiBlockSignature')}</p>
                   <div className="flex items-center gap-2">
-                    <code className="text-sm bg-muted p-2 rounded flex-1 overflow-x-auto">
+                    <code className="min-w-0 flex-1 break-all rounded bg-muted p-2 text-sm">
                       {block.signature || 'N/A'}
                     </code>
                     {block.signature && (
-                      <CopyButton text={block.signature} label="Copy signature" />
+                      <CopyButton text={block.signature} label={t('uiCopySignature')} />
                     )}
                   </div>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground mb-2">Version</p>
+                  <p className="text-sm text-muted-foreground mb-2">{t('version')}</p>
                   <Badge>{block.version || 'N/A'}</Badge>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground mb-2">Transactions</p>
+                  <p className="text-sm text-muted-foreground mb-2">{t('transactions')}</p>
                   <p className="font-semibold">{block.transactionCount || 0}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground mb-2">Block Size</p>
+                  <p className="text-sm text-muted-foreground mb-2">{t('blockSize')}</p>
                   <p className="font-semibold">
-                    <ClientNumber value={block.blocksize ?? 0} /> bytes
+                    <ClientNumber value={block.blocksize ?? 0} /> {t('uiBytes')}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground mb-2">Reward</p>
+                  <p className="text-sm text-muted-foreground mb-2">{t('reward')}</p>
                   <p className="font-semibold">{formatAmount(block.reward ?? 0)} DCC</p>
                 </div>
                 <div className="md:col-span-2">
-                  <p className="text-sm text-muted-foreground mb-2">Generator</p>
+                  <p className="text-sm text-muted-foreground mb-2">{t('generator')}</p>
                   {block.generator ? (
                     <Link
                       to={createPageUrl('Address', `?addr=${block.generator}`)}
@@ -244,7 +243,7 @@ export default function BlockDetail() {
                 </div>
                 {block.reference && (
                   <div className="md:col-span-2">
-                    <p className="text-sm text-muted-foreground mb-2">Parent Block</p>
+                    <p className="text-sm text-muted-foreground mb-2">{t('uiParentBlock')}</p>
                     <Link
                       to={createPageUrl('BlockDetail', `?id=${block.reference}`)}
                       className="text-link hover:text-link-hover font-mono text-sm break-all"
@@ -261,7 +260,10 @@ export default function BlockDetail() {
           {isFullBlock(block) && block.transactions.length > 0 && (
             <Card className="border-none shadow-lg">
               <CardHeader>
-                <CardTitle>Transactions ({block.transactions.length})</CardTitle>
+                <CardTitle>
+                  {t('uiTransactions')}
+                  {block.transactions.length})
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
@@ -278,11 +280,11 @@ export default function BlockDetail() {
                           {truncate(tx.id, 16)}
                         </Link>
                         <p className="text-sm text-muted-foreground mt-1">
-                          Type: {txTypeName(tx.type)}
+                          {t('uiType')} {txTypeLabel(t, tx.type)}
                         </p>
                       </div>
                       <Badge variant="secondary">
-                        Fee: {formatAssetAmount(tx.fee ?? 0, feeAssetIdOf(tx), feeAssets)}
+                        {t('uiFee')} {formatAssetAmount(tx.fee ?? 0, feeAssetIdOf(tx), feeAssets)}
                       </Badge>
                     </div>
                   ))}
@@ -294,10 +296,11 @@ export default function BlockDetail() {
           {/* Raw JSON */}
           <Card className="border-none shadow-lg">
             <CardHeader>
-              <CardTitle>Raw Block Data</CardTitle>
+              <CardTitle>{t('uiRawBlockData')}</CardTitle>
             </CardHeader>
             <CardContent>
-              <pre className="bg-muted p-4 rounded-lg overflow-x-auto text-xs">
+              {/* biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable regions must be reachable by keyboard */}
+              <pre className="bg-muted p-4 rounded-lg overflow-x-auto text-xs" tabIndex={0}>
                 {JSON.stringify(block, null, 2)}
               </pre>
             </CardContent>
@@ -306,7 +309,7 @@ export default function BlockDetail() {
       ) : (
         <Alert>
           <AlertCircle className="h-4 w-4" />
-          <AlertDescription>Block not found or invalid block identifier provided.</AlertDescription>
+          <AlertDescription>{t('uiBlockNotFoundOrInvalid')}</AlertDescription>
         </Alert>
       )}
     </div>

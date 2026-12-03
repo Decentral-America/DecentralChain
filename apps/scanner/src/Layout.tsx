@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { Dialog } from 'radix-ui';
 import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useRouteLoaderData } from 'react-router';
 import { Button } from '@/components/ui/button';
@@ -26,7 +27,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { createPageUrl } from '@/utils';
-import { LanguageProvider, useLanguage } from './components/contexts/LanguageContext';
+import { useLanguage } from './components/contexts/LanguageContext';
 import SearchBar from './components/shared/SearchBar';
 import { type loader as rootLoader } from './root';
 
@@ -69,10 +70,67 @@ interface NavigationItem {
   icon: LucideIcon;
 }
 
+/**
+ * Fullscreen navigation overlay for viewports without the desktop tab row. Radix Dialog
+ * supplies the dialog role, focus trap, Esc-to-close and focus return.
+ */
+function MobileNav({ items }: { items: NavigationItem[] }) {
+  const [open, setOpen] = useState(false);
+  const location = useLocation();
+  const { t } = useLanguage();
+
+  return (
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Trigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="lg:hidden"
+          aria-label={t('uiToggleNavigationMenu')}
+        >
+          <Menu className="w-5 h-5" aria-hidden="true" />
+        </Button>
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Content
+          aria-describedby={undefined}
+          className="fixed inset-0 z-[60] overflow-y-auto bg-background p-4 lg:hidden"
+        >
+          <div className="flex h-10 items-center justify-between">
+            <Dialog.Title className="text-lg font-bold">{t('uiMobileNavigation')}</Dialog.Title>
+            <Dialog.Close asChild>
+              <Button variant="ghost" size="icon" aria-label={t('uiClose')}>
+                <X className="w-5 h-5" aria-hidden="true" />
+              </Button>
+            </Dialog.Close>
+          </div>
+          <nav aria-label={t('uiMobileNavigation')} className="mt-4 flex flex-col gap-2">
+            {items.map((item) => (
+              <Link
+                key={item.url}
+                to={item.url}
+                onClick={() => setOpen(false)}
+                aria-current={location.pathname === item.url ? 'page' : undefined}
+                className={`flex items-center gap-3 rounded-lg px-4 py-3 text-base font-medium transition-colors ${
+                  location.pathname === item.url
+                    ? 'bg-accent text-accent-foreground'
+                    : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+                }`}
+              >
+                <item.icon className="w-5 h-5" aria-hidden="true" />
+                <span>{item.title}</span>
+              </Link>
+            ))}
+          </nav>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
 function LayoutContent() {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { language, changeLanguage, t } = useLanguage();
   const { theme, setTheme } = useTheme();
   const rootConfig = useRouteLoaderData<typeof rootLoader>('root');
@@ -85,9 +143,9 @@ function LayoutContent() {
     { icon: Wallet, title: t('address'), url: createPageUrl('Address') },
     { icon: Coins, title: t('assets'), url: createPageUrl('Asset') },
     { icon: ArrowUpDown, title: t('dexPairs'), url: createPageUrl('DexPairs') },
-    { icon: Network, title: 'Network', url: createPageUrl('Network') },
-    { icon: Gauge, title: 'Stress', url: createPageUrl('Stress') },
-    ...(isTestnet ? [{ icon: Droplets, title: 'Faucet', url: '/faucet' }] : []),
+    { icon: Network, title: t('uiNetwork'), url: createPageUrl('Network') },
+    { icon: Gauge, title: t('uiStress'), url: createPageUrl('Stress') },
+    ...(isTestnet ? [{ icon: Droplets, title: t('uiFaucet'), url: '/faucet' }] : []),
   ];
 
   useEffect(() => {
@@ -104,7 +162,7 @@ function LayoutContent() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:p-4 focus:bg-background focus:text-foreground"
       >
-        Skip to main content
+        {t('uiSkipToMainContent')}
       </a>
       {/* Analytics Tracker - invisible component that tracks page views */}
       <AnalyticsTracker />
@@ -125,7 +183,7 @@ function LayoutContent() {
               <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow overflow-hidden flex-shrink-0">
                 <img
                   src="/favicon.png?v=2"
-                  alt="DecentralChain logo"
+                  alt={t('uiDecentralchainLogo')}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -153,7 +211,7 @@ function LayoutContent() {
               >
                 <Sun className="w-5 h-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
                 <Moon className="absolute w-5 h-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                <span className="sr-only">Toggle theme</span>
+                <span className="sr-only">{t('uiToggleTheme')}</span>
               </Button>
 
               {/* Language Switcher */}
@@ -161,7 +219,7 @@ function LayoutContent() {
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" size="icon">
                     <Languages className="w-5 h-5" />
-                    <span className="sr-only">Change language</span>
+                    <span className="sr-only">{t('uiChangeLanguage')}</span>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
@@ -169,27 +227,18 @@ function LayoutContent() {
                     onClick={() => changeLanguage('en')}
                     className={language === 'en' ? 'bg-accent' : ''}
                   >
-                    🇺🇸 English
+                    <span aria-hidden="true">🇺🇸</span> English
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() => changeLanguage('es')}
                     className={language === 'es' ? 'bg-accent' : ''}
                   >
-                    🇪🇸 Español
+                    <span aria-hidden="true">🇪🇸</span> Español
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
 
-              <Button
-                variant="ghost"
-                size="icon"
-                className="lg:hidden"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label="Toggle navigation menu"
-                aria-expanded={mobileMenuOpen}
-              >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </Button>
+              <MobileNav items={navigationItems} />
             </div>
           </div>
 
@@ -203,7 +252,7 @@ function LayoutContent() {
         <div className="hidden lg:block border-t bg-background/50">
           <div className="container mx-auto px-4">
             <nav
-              aria-label="Main navigation"
+              aria-label={t('uiMainNavigation')}
               className="flex items-center gap-1 overflow-x-auto py-2"
             >
               {navigationItems.map((item) => (
@@ -223,32 +272,6 @@ function LayoutContent() {
             </nav>
           </div>
         </div>
-
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden border-t bg-background">
-            <nav
-              aria-label="Mobile navigation"
-              className="container mx-auto px-4 py-4 grid grid-cols-2 gap-2"
-            >
-              {navigationItems.map((item) => (
-                <Link
-                  key={item.title}
-                  to={item.url}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                    location.pathname === item.url
-                      ? 'bg-accent text-accent-foreground'
-                      : 'text-muted-foreground hover:bg-accent'
-                  }`}
-                >
-                  <item.icon className="w-4 h-4" />
-                  <span>{item.title}</span>
-                </Link>
-              ))}
-            </nav>
-          </div>
-        )}
       </header>
 
       {/* Main Content */}
@@ -261,12 +284,14 @@ function LayoutContent() {
         <div className="container mx-auto px-4 py-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <img src="/favicon.png?v=2" alt="DecentralChain" className="w-5 h-5 rounded" />
+              <img src="/favicon.png?v=2" alt="" className="w-5 h-5 rounded" />
               <span className="font-semibold">
                 Decentral<span className="text-[#392CB7]">Scan</span>
               </span>
             </div>
-            <p className="text-sm text-muted-foreground">Powered by DecentralChain Public API</p>
+            <p className="text-sm text-muted-foreground">
+              {t('uiPoweredByDecentralchainPublicApi')}
+            </p>
           </div>
         </div>
       </footer>
@@ -275,9 +300,5 @@ function LayoutContent() {
 }
 
 export default function Layout() {
-  return (
-    <LanguageProvider>
-      <LayoutContent />
-    </LanguageProvider>
-  );
+  return <LayoutContent />;
 }

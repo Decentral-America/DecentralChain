@@ -39,6 +39,7 @@ import {
   YAxis,
 } from 'recharts';
 import { NodeRegistration } from '@/api/entities';
+import { useT } from '@/components/contexts/LanguageContext';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -269,7 +270,7 @@ function OverviewTab() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Activity className="w-5 h-5" />
-              {t('transactionsPerBlock')} (last 50)
+              {t('transactionsPerBlock')} {t('uiLast50')}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -282,7 +283,12 @@ function OverviewTab() {
                   <XAxis dataKey="height" tick={{ fontSize: 10 }} tickFormatter={(v) => `${v}`} />
                   <YAxis tick={{ fontSize: 10 }} />
                   <Tooltip />
-                  <Bar dataKey="txCount" fill="#3b82f6" name="Transactions" radius={[2, 2, 0, 0]} />
+                  <Bar
+                    dataKey="txCount"
+                    fill="#3b82f6"
+                    name={t('transactions')}
+                    radius={[2, 2, 0, 0]}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -293,7 +299,7 @@ function OverviewTab() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Clock className="w-5 h-5" />
-              {t('blockTime')} (last 50)
+              {t('blockTime')} {t('uiLast50')}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -309,7 +315,7 @@ function OverviewTab() {
                   <Line
                     dataKey="time"
                     dot={false}
-                    name="Block Time"
+                    name={t('uiBlockTime')}
                     stroke="#10b981"
                     strokeWidth={2}
                     type="monotone"
@@ -324,7 +330,7 @@ function OverviewTab() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Database className="w-5 h-5" />
-              {t('blockSize')} (last 50)
+              {t('blockSize')} {t('uiLast50')}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -337,7 +343,7 @@ function OverviewTab() {
                   <XAxis dataKey="height" tick={{ fontSize: 10 }} />
                   <YAxis tick={{ fontSize: 10 }} unit="B" />
                   <Tooltip formatter={(v) => [`${v} B`, 'Block size']} />
-                  <Bar dataKey="size" fill="#8b5cf6" name="Size" radius={[2, 2, 0, 0]} />
+                  <Bar dataKey="size" fill="#8b5cf6" name={t('uiSize')} radius={[2, 2, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -348,14 +354,14 @@ function OverviewTab() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Zap className="w-5 h-5" />
-              Node Status
+              {t('uiNodeStatus')}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {[
-              { label: 'Status', value: nodeStatus?.blockGeneratorStatus ?? 'generating' },
+              { label: t('status'), value: nodeStatus?.blockGeneratorStatus ?? t('uiGenerating') },
               {
-                label: 'Block hash',
+                label: t('uiBlockHash'),
                 value: recentBlocks?.length
                   ? `${recentBlocks[recentBlocks.length - 1]?.id?.slice(0, 24)}…`
                   : nodeStatus?.stateHash
@@ -363,7 +369,7 @@ function OverviewTab() {
                     : '—',
               },
               {
-                label: 'Peers',
+                label: t('peers'),
                 value: String(connectedPeers?.peers?.length ?? nodeStatus?.peersCount ?? '—'),
               },
             ].map(({ label, value }) => (
@@ -475,7 +481,7 @@ function PeersTab() {
               <TableHead>{t('declaredAddress')}</TableHead>
               <TableHead>{t('nodeName')}</TableHead>
               <TableHead>{t('country')}</TableHead>
-              <TableHead>Green Host</TableHead>
+              <TableHead>{t('uiGreenHost')}</TableHead>
               <TableHead>{t('lastSeen')}</TableHead>
             </TableRow>
           </TableHeader>
@@ -493,7 +499,7 @@ function PeersTab() {
             ) : peerList.length === 0 ? (
               <TableRow>
                 <TableCell className="text-center text-muted-foreground py-8" colSpan={6}>
-                  No peers found
+                  {t('noPeersFound')}
                 </TableCell>
               </TableRow>
             ) : (
@@ -548,7 +554,7 @@ function PeersTab() {
                       {peer.lastSeen ? (
                         fromUnix(Math.floor(Number(peer.lastSeen) / 1000))
                       ) : peer.peerName !== undefined ? (
-                        <span className="text-green-500 font-medium">Active</span>
+                        <span className="text-green-500 font-medium">{t('active')}</span>
                       ) : (
                         '—'
                       )}
@@ -694,17 +700,17 @@ function NodeTab() {
         <InfoCard
           badge={status?.blockGeneratorStatus}
           icon={Activity}
-          title="Generator Status"
+          title={t('uiGeneratorStatus')}
           value={status?.blockGeneratorStatus ?? '—'}
         />
         <InfoCard
           icon={NetworkIcon}
-          title="Connected Peers"
+          title={t('uiConnectedPeers')}
           value={String(connectedPeers?.peers?.length ?? status?.peersCount ?? '—')}
         />
         <InfoCard
           icon={Database}
-          title="Block Hash"
+          title={t('uiBlockHash2')}
           value={
             lastBlock?.id
               ? `${lastBlock.id.slice(0, 12)}…`
@@ -718,10 +724,14 @@ function NodeTab() {
       {status && (
         <Card className="border-none shadow-lg">
           <CardHeader>
-            <CardTitle>Raw Node Status</CardTitle>
+            <CardTitle>{t('uiRawNodeStatus')}</CardTitle>
           </CardHeader>
           <CardContent>
-            <pre className="text-xs bg-muted rounded-lg p-4 overflow-auto max-h-80 whitespace-pre-wrap break-all">
+            <pre
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable regions must be reachable by keyboard
+              tabIndex={0}
+              className="text-xs bg-muted rounded-lg p-4 overflow-auto max-h-80 whitespace-pre-wrap break-all"
+            >
               {JSON.stringify(status, null, 2)}
             </pre>
           </CardContent>
@@ -736,28 +746,29 @@ function NodeTab() {
 export const meta = () => pageMeta('Network');
 
 export default function Network() {
+  const t = useT();
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">Network</h1>
-        <p className="text-muted-foreground">
-          Analytics, peer status, and node health for the DecentralChain network.
-        </p>
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
+          {t('uiNetwork')}
+        </h1>
+        <p className="text-muted-foreground">{t('uiAnalyticsPeerStatusAndNode')}</p>
       </div>
 
       <Tabs defaultValue="overview">
         <TabsList className="mb-4 h-auto flex-wrap justify-start">
           <TabsTrigger value="overview">
             <BarChart3 className="w-4 h-4 mr-2" />
-            Overview
+            {t('uiOverview')}
           </TabsTrigger>
           <TabsTrigger value="peers">
             <NetworkIcon className="w-4 h-4 mr-2" />
-            Peers
+            {t('peers')}
           </TabsTrigger>
           <TabsTrigger value="node">
             <Server className="w-4 h-4 mr-2" />
-            Node
+            {t('node')}
           </TabsTrigger>
         </TabsList>
 
