@@ -10,9 +10,9 @@ import { useMempoolSize } from '../hooks/useMempoolSize';
 
 function SecondsBadge({ seconds }: { seconds: number }) {
   const t = useT();
-  let color = 'text-green-500';
-  if (seconds >= 30) color = 'text-red-500';
-  else if (seconds >= 10) color = 'text-yellow-500';
+  let color = 'text-green-700 dark:text-green-500';
+  if (seconds >= 30) color = 'text-red-700 dark:text-red-500';
+  else if (seconds >= 10) color = 'text-yellow-800 dark:text-yellow-500';
 
   return <span className={`font-bold text-2xl ${color}`}>{t('uiSecondsAgo', { seconds })}</span>;
 }
@@ -62,7 +62,7 @@ export function ChainPulse() {
           ) : (
             <p
               className={`text-4xl font-bold tabular-nums transition-colors duration-300 ${
-                flash ? 'text-green-500' : 'text-foreground'
+                flash ? 'text-green-700 dark:text-green-500' : 'text-foreground'
               }`}
             >
               {pulse.height.toLocaleString()}
