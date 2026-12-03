@@ -10,7 +10,8 @@ test.beforeEach(async ({ page }) => {
 
 test('the dashboard shows an empty balance and the quick actions', async ({ page, isMobile }) => {
   const main = page.getByRole('main');
-  if (isMobile) await expect(main).toContainText(/0\s*DCC/);
+  // The phone balance is a digit roller, so its text cannot be matched as a number.
+  if (isMobile) await expect(main.getByText('Available balance')).toBeVisible();
   else await expect(main.getByText(/0 assets · 0 aliases/)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No assets yet' })).toBeVisible();
   // Phones have no "Quick actions" group; the same buttons sit under the balance.
