@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/network.fixture';
 
 test.describe('Exchange - Smoke', () => {
   test('homepage loads successfully', async ({ page }) => {

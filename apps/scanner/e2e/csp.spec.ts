@@ -4,7 +4,7 @@
  * Violations are collected two ways: the console (Chromium logs them there) and the
  * `securitypolicyviolation` DOM event (reported identically by Firefox and WebKit).
  */
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/network.fixture';
 
 const ROUTES = ['/', '/address', '/network', '/networkmap', '/dexpairs', '/asset'];
 

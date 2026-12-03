@@ -5,7 +5,11 @@ const chromiumOnly = process.env.E2E_BROWSERS === 'chromium';
 const chromiumProjects = ['chromium', 'Pixel 7'];
 
 // Mobile projects also skip @mobile-known: tests that fail at phone sizes today.
-const mobileGrepInvert = process.env.CI ? [/@quarantine/, /@mobile-known/] : [];
+// ECO-121: mocked projects answer chain hosts from recorded fixtures and never retry.
+// E2E_LIVE=1 selects the nightly live-testnet project instead.
+const live = process.env.E2E_LIVE === '1';
+const grepInvert = [/@live/, ...(process.env.CI ? [/@quarantine/] : [])];
+const mobileGrepInvert = [...grepInvert, ...(process.env.CI ? [/@mobile-known/] : [])];
 
 /**
  * Exchange app — enterprise-grade Playwright configuration.
@@ -21,26 +25,36 @@ export default defineConfig({
   /* Run tests in parallel across files */
   fullyParallel: true,
 
-  /* Specs tagged @quarantine fail today and are skipped in CI. The list may only shrink. */
-  grepInvert: process.env.CI ? /@quarantine/ : undefined,
-
+  // Specs tagged @quarantine fail today and are skipped in CI. The list may only shrink.
   /* Browser project matrix */
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
-    { grepInvert: mobileGrepInvert, name: 'iPhone 13', use: { ...devices['iPhone 13'] } },
-    { grepInvert: mobileGrepInvert, name: 'Pixel 7', use: { ...devices['Pixel 7'] } },
-  ].filter((project) => !chromiumOnly || chromiumProjects.includes(project.name)),
+  projects: live
+    ? [
+        {
+          name: 'live-testnet',
+          retries: 1,
+          timeout: 120_000,
+          use: { ...devices['Desktop Chrome'] },
+        },
+      ]
+    : [
+        {
+          grepInvert,
+          name: 'chromium',
+          use: { ...devices['Desktop Chrome'] },
+        },
+        {
+          grepInvert,
+          name: 'firefox',
+          use: { ...devices['Desktop Firefox'] },
+        },
+        {
+          grepInvert,
+          name: 'webkit',
+          use: { ...devices['Desktop Safari'] },
+        },
+        { grepInvert: mobileGrepInvert, name: 'iPhone 13', use: { ...devices['iPhone 13'] } },
+        { grepInvert: mobileGrepInvert, name: 'Pixel 7', use: { ...devices['Pixel 7'] } },
+      ].filter((project) => !chromiumOnly || chromiumProjects.includes(project.name)),
 
   reporter: [
     ['list'],
@@ -48,8 +62,8 @@ export default defineConfig({
     ['junit', { outputFile: 'playwright-report/results.xml' }],
   ],
 
-  /* Two retries in CI, none locally */
-  retries: process.env.CI ? 2 : 0,
+  /* A mocked run that needs a retry is a bug (live-testnet sets its own) */
+  retries: 0,
 
   /* Directory containing all spec files */
   testDir: './e2e',
@@ -65,6 +79,9 @@ export default defineConfig({
 
     /* Screenshots only attached when a test fails */
     screenshot: 'only-on-failure',
+
+    /* A service worker would answer requests behind the guard's back */
+    serviceWorkers: 'block',
 
     /* Traces on first retry help diagnose flaky tests */
     trace: 'on-first-retry',

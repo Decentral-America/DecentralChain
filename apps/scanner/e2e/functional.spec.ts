@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/network.fixture';
 
 test.describe('Dashboard functional', () => {
   test('block height is a positive integer', async ({ page }) => {
