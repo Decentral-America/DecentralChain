@@ -199,17 +199,17 @@ function OverviewTab() {
     loading?: boolean;
   }) => (
     <Card className="border-none shadow-lg">
-      <CardContent className="p-6">
-        <div className="flex items-center justify-between">
-          <div>
+      <CardContent className="p-4 sm:p-6">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
             <p className="text-sm text-muted-foreground mb-1">{title}</p>
             {loading ? (
               <Skeleton className="h-8 w-24" />
             ) : (
-              <p className="text-2xl font-bold text-foreground">{value}</p>
+              <p className="text-xl font-bold text-foreground break-words sm:text-2xl">{value}</p>
             )}
           </div>
-          <div className={`p-3 ${color} rounded-xl`}>
+          <div className={`shrink-0 p-2 sm:p-3 ${color} rounded-xl`}>
             <Icon className={`w-6 h-6 ${color.replace('bg-', 'text-').replace('/10', '')}`} />
           </div>
         </div>
@@ -219,7 +219,7 @@ function OverviewTab() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
         <StatCard
           color="bg-blue-500/10"
           icon={Activity}
