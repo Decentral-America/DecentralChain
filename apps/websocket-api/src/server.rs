@@ -207,11 +207,11 @@ async fn ws_handler<R: Repo + 'static>(
     ws.max_message_size(MAX_WS_MESSAGE_BYTES)
         .max_frame_size(MAX_WS_FRAME_BYTES)
         .on_upgrade(move |socket| async move {
-        // Hold the global permit and the per-IP slot for the lifetime of this connection.
-        let _permit = permit;
-        let _ip_guard = ip_guard;
-        handle_upgraded::<R>(socket, state, request_id).await;
-    })
+            // Hold the global permit and the per-IP slot for the lifetime of this connection.
+            let _permit = permit;
+            let _ip_guard = ip_guard;
+            handle_upgraded::<R>(socket, state, request_id).await;
+        })
 }
 
 async fn handle_upgraded<R: Repo + 'static>(
