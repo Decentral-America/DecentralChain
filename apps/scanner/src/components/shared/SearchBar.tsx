@@ -1,6 +1,7 @@
 import { Loader2, Search } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useT } from '@/components/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
@@ -8,6 +9,7 @@ import { fetchAssetDetailsById, fetchBlockById, fetchTransactionInfo } from '@/l
 import { createPageUrl } from '@/utils';
 
 export default function SearchBar(): React.ReactElement {
+  const t = useT();
   const [query, setQuery] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
   const navigate = useNavigate();
@@ -69,9 +71,8 @@ export default function SearchBar(): React.ReactElement {
       void navigate(createPageUrl('Address', `?addr=${trimmedQuery}`));
     } catch (error: unknown) {
       toast({
-        description:
-          error instanceof Error ? error.message : 'Could not find the requested resource',
-        title: 'Search Error',
+        description: error instanceof Error ? error.message : t('uiCouldNotFindTheRequested'),
+        title: t('uiSearchError'),
         variant: 'destructive',
       });
     }
@@ -82,7 +83,7 @@ export default function SearchBar(): React.ReactElement {
   return (
     <form
       onSubmit={handleSearch}
-      aria-label="Search the blockchain"
+      aria-label={t('uiSearchTheBlockchain')}
       className="relative flex-1 max-w-2xl"
     >
       <Search
@@ -91,8 +92,8 @@ export default function SearchBar(): React.ReactElement {
       />
       <Input
         type="text"
-        placeholder="Search by block height, block ID, transaction ID, address, or asset ID..."
-        aria-label="Search by block height, transaction ID, address, or asset ID"
+        placeholder={t('uiSearchByBlockHeightBlock')}
+        aria-label={t('uiSearchByBlockHeightTransaction')}
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         className="pl-10 pr-24"
@@ -107,10 +108,10 @@ export default function SearchBar(): React.ReactElement {
         {loading ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            <span className="sr-only">Searching...</span>
+            <span className="sr-only">{t('uiSearching')}</span>
           </>
         ) : (
-          'Search'
+          t('search')
         )}
       </Button>
     </form>

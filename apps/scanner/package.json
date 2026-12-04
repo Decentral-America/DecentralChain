@@ -29,6 +29,7 @@
   },
   "description": "A modern, full-featured blockchain explorer for the DecentralChain (DCC) network. Explore blocks, transactions, addresses, assets, and network health in real time.",
   "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
     "@playwright/test": "^1.63.0",
     "@react-router/dev": "8.4.0",
     "@sentry/vite-plugin": "^5.4.0",
@@ -70,6 +71,16 @@
   "name": "scanner",
   "nx": {
     "targets": {
+      "e2e": {
+        "dependsOn": [
+          "^build"
+        ],
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "playwright test",
+          "cwd": "apps/scanner"
+        }
+      },
       "build": {
         "outputs": [
           "{projectRoot}/build"
@@ -110,10 +121,11 @@
     "build": "react-router build",
     "bulletproof": "pnpm run lint:fix && pnpm run typecheck && pnpm run test:run",
     "bulletproof:check": "pnpm run lint:check && pnpm run typecheck && pnpm run test:run",
-    "ci:check": "cd ../.. && bash scripts/run-with-required-node.sh pnpm nx run scanner:biome-lint --skip-nx-cache && bash scripts/run-with-required-node.sh pnpm nx run scanner:typecheck --skip-nx-cache && bash scripts/run-with-required-node.sh pnpm nx run scanner:test --skip-nx-cache && bash scripts/run-with-required-node.sh pnpm nx run scanner:build --skip-nx-cache && bash scripts/run-with-required-node.sh node apps/scanner/scripts/audit-scanner-deps.mjs",
+    "ci:check": "cd ../.. && bash scripts/run-with-required-node.sh pnpm nx run scanner:biome-lint --skip-nx-cache && bash scripts/run-with-required-node.sh node apps/scanner/scripts/find-hardcoded-text.mjs && bash scripts/run-with-required-node.sh pnpm nx run scanner:typecheck --skip-nx-cache && bash scripts/run-with-required-node.sh pnpm nx run scanner:test --skip-nx-cache && bash scripts/run-with-required-node.sh pnpm nx run scanner:build --skip-nx-cache && bash scripts/run-with-required-node.sh node apps/scanner/scripts/audit-scanner-deps.mjs",
     "dev": "react-router dev",
     "format": "biome format --write .",
     "format:check": "biome format .",
+    "i18n:check": "node scripts/find-hardcoded-text.mjs",
     "lint": "biome check .",
     "lint:check": "biome check .",
     "lint:fix": "biome check --write .",

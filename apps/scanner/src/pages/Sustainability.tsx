@@ -3,6 +3,7 @@ import { Award, Globe, Leaf, TrendingUp, Zap } from 'lucide-react';
 import { useEffect, useState } from 'react';
 // biome-ignore lint/suspicious/noDeprecatedImports: recharts marks Cell's internal CellReader context as deprecated; Cell itself is still the documented public API with no replacement
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
+import { useT } from '@/components/contexts/LanguageContext';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -29,6 +30,7 @@ type SustainabilityStats = {
 export const meta = () => pageMeta('Sustainability');
 
 export default function Sustainability() {
+  const t = useT();
   const [greenStats, setGreenStats] = useState<SustainabilityStats | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -63,11 +65,11 @@ export default function Sustainability() {
           totalChecked++;
           if (greenData.green) {
             greenCount++;
-            const provider = greenData.hostedBy || 'Unknown';
+            const provider = greenData.hostedBy || t('uiUnknown');
             hostingProviders[provider] = (hostingProviders[provider] || 0) + 1;
           }
 
-          const country = geoData.country || 'Unknown';
+          const country = geoData.country || t('uiUnknown');
 
           if (!countriesData[country]) {
             countriesData[country] = { green: 0, total: 0 };
@@ -95,12 +97,12 @@ export default function Sustainability() {
     };
 
     void analyzeGreenHosting();
-  }, [connected]);
+  }, [connected, t]);
 
   const pieData = greenStats
     ? [
-        { color: '#22c55e', name: 'Green Hosting', value: greenStats.greenNodes },
-        { color: '#94a3b8', name: 'Standard Hosting', value: greenStats.standardNodes },
+        { color: '#22c55e', name: t('uiGreenHosting2'), value: greenStats.greenNodes },
+        { color: '#94a3b8', name: t('uiStandardHosting'), value: greenStats.standardNodes },
       ]
     : [];
 
@@ -126,13 +128,11 @@ export default function Sustainability() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-4xl font-bold text-foreground mb-2 flex items-center gap-3">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2 flex items-center gap-3">
           <Leaf className="w-10 h-10 text-success" />
-          Network Sustainability
+          {t('uiNetworkSustainability')}
         </h1>
-        <p className="text-muted-foreground">
-          Tracking renewable energy usage across DecentralChain network nodes
-        </p>
+        <p className="text-muted-foreground">{t('uiTrackingRenewableEnergyUsageAcross')}</p>
       </div>
 
       {/* Overview Stats */}
@@ -141,7 +141,7 @@ export default function Sustainability() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground mb-1">Green Hosting %</p>
+                <p className="text-sm text-muted-foreground mb-1">{t('uiGreenHosting')}</p>
                 <p className="text-3xl font-bold text-success">
                   {loading ? '...' : `${greenStats?.greenPercentage.toFixed(1)}%`}
                 </p>
@@ -157,7 +157,7 @@ export default function Sustainability() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground mb-1">Green Nodes</p>
+                <p className="text-sm text-muted-foreground mb-1">{t('uiGreenNodes')}</p>
                 <p className="text-3xl font-bold text-success">
                   {loading ? '...' : greenStats?.greenNodes || 0}
                 </p>
@@ -173,7 +173,7 @@ export default function Sustainability() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground mb-1">Total Analyzed</p>
+                <p className="text-sm text-muted-foreground mb-1">{t('uiTotalAnalyzed')}</p>
                 <p className="text-3xl font-bold text-foreground">
                   {loading ? '...' : greenStats?.totalNodes || 0}
                 </p>
@@ -192,7 +192,7 @@ export default function Sustainability() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Leaf className="w-5 h-5 text-success" />
-              Hosting Distribution
+              {t('uiHostingDistribution')}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -230,7 +230,7 @@ export default function Sustainability() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Award className="w-5 h-5 text-success" />
-              Top Green Hosting Providers
+              {t('uiTopGreenHostingProviders')}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -255,7 +255,9 @@ export default function Sustainability() {
                 ))}
               </div>
             ) : (
-              <p className="text-center text-muted-foreground py-8">No green providers found</p>
+              <p className="text-center text-muted-foreground py-8">
+                {t('uiNoGreenProvidersFound')}
+              </p>
             )}
           </CardContent>
         </Card>
@@ -266,7 +268,7 @@ export default function Sustainability() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <TrendingUp className="w-5 h-5 text-success" />
-            Top Countries by Green Hosting Adoption
+            {t('uiTopCountriesByGreenHosting')}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -287,7 +289,7 @@ export default function Sustainability() {
                       <Badge className="bg-success/10 text-success">#{index + 1}</Badge>
                       <span className="font-medium">{country.name}</span>
                       <span className="text-sm text-muted-foreground">
-                        ({country.greenCount}/{country.total} nodes)
+                        ({country.greenCount}/{country.total} {t('uiNodes')}
                       </span>
                     </div>
                     <span className="text-lg font-bold text-success">
@@ -299,7 +301,7 @@ export default function Sustainability() {
               ))}
             </div>
           ) : (
-            <p className="text-center text-muted-foreground py-8">No data available</p>
+            <p className="text-center text-muted-foreground py-8">{t('uiNoDataAvailable')}</p>
           )}
         </CardContent>
       </Card>
@@ -312,11 +314,9 @@ export default function Sustainability() {
               <Leaf className="w-6 h-6 text-success" />
             </div>
             <div>
-              <h3 className="font-semibold text-lg mb-2">About Green Hosting</h3>
+              <h3 className="font-semibold text-lg mb-2">{t('uiAboutGreenHosting')}</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Green hosting indicates that the server infrastructure uses renewable energy sources
-                or carbon offset programs. Data is verified by The Green Web Foundation, an
-                independent organization tracking the environmental impact of the internet.
+                {t('uiGreenHostingIndicatesThatThe')}
               </p>
             </div>
           </div>

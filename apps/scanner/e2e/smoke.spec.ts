@@ -30,6 +30,15 @@ test.describe('Navigation', () => {
     await page.goto('/');
     await page.waitForLoadState('domcontentloaded');
 
+    // Below lg the nav lives behind the menu button. Retry: the click can precede hydration.
+    const menuButton = page.getByRole('button', { name: 'Toggle navigation menu' });
+    if (await menuButton.isVisible()) {
+      await expect(async () => {
+        if (!(await page.getByRole('dialog').isVisible())) await menuButton.click();
+        await expect(page.getByRole('dialog')).toBeVisible({ timeout: 1000 });
+      }).toPass();
+    }
+
     // The 7 nav items introduced by the restructure
     const navLabels = [
       'Dashboard',
@@ -196,18 +205,24 @@ test.describe('Network page sub-tabs', () => {
     await page.goto('/network');
     await page.waitForLoadState('domcontentloaded');
     const peersTab = page.getByRole('tab', { name: /peers/i });
-    await peersTab.click();
     const panel = page.getByRole('tabpanel', { name: /peers/i }).first();
-    await expect(panel).toBeVisible();
+    // A click before hydration is dropped, so retry until the panel opens.
+    await expect(async () => {
+      await peersTab.click();
+      await expect(panel).toBeVisible({ timeout: 1000 });
+    }).toPass();
   });
 
   test('switching to Node tab renders node panel', async ({ page }) => {
     await page.goto('/network');
     await page.waitForLoadState('domcontentloaded');
     const nodeTab = page.getByRole('tab', { name: /node/i });
-    await nodeTab.click();
     const panel = page.getByRole('tabpanel', { name: /node/i }).first();
-    await expect(panel).toBeVisible();
+    // A click before hydration is dropped, so retry until the panel opens.
+    await expect(async () => {
+      await nodeTab.click();
+      await expect(panel).toBeVisible({ timeout: 1000 });
+    }).toPass();
   });
 });
 
@@ -217,7 +232,7 @@ test.describe('Address page', () => {
   test('shows a search input or prompt', async ({ page }) => {
     await page.goto('/address');
     await page.waitForLoadState('domcontentloaded');
-    const input = page.locator('input[type="text"], input[placeholder]').first();
+    const input = page.locator('main input').filter({ visible: true }).first();
     await expect(input).toBeVisible();
   });
 });

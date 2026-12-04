@@ -5,22 +5,23 @@ import {
   Droplets,
   Gauge,
   LayoutDashboard,
-  type LucideIcon,
   Menu,
   Moon,
   Network,
   Receipt,
   Sun,
   Wallet,
-  X,
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useRouteLoaderData } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { createPageUrl } from '@/utils';
-import { LanguageProvider, useLanguage } from './components/contexts/LanguageContext';
+import { useLanguage } from './components/contexts/LanguageContext';
 import LanguageSwitcher from './components/shared/LanguageSwitcher';
+// A whole-line type import: the inline form keeps a runtime import and defeats the split.
+// biome-ignore lint/style/useImportType: see above
+import type { NavigationItem } from './components/shared/MobileNavDialog';
 import SearchBar from './components/shared/SearchBar';
 import { type loader as rootLoader } from './root';
 
@@ -57,16 +58,50 @@ function NetworkBadge() {
   );
 }
 
-interface NavigationItem {
-  title: string;
-  url: string;
-  icon: LucideIcon;
+// Loaded on first use: the dialog and its focus management would otherwise count
+// against the initial script budget of every page (PERF-04).
+const MobileNavDialog = lazy(() => import('./components/shared/MobileNavDialog'));
+
+function MobileNav({ items }: { items: NavigationItem[] }) {
+  const [open, setOpen] = useState(false);
+  const [requested, setRequested] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const { t } = useLanguage();
+
+  return (
+    <>
+      <Button
+        ref={buttonRef}
+        variant="ghost"
+        size="icon"
+        className="lg:hidden"
+        aria-label={t('uiToggleNavigationMenu')}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={() => {
+          setRequested(true);
+          setOpen(true);
+        }}
+      >
+        <Menu className="w-5 h-5" aria-hidden="true" />
+      </Button>
+      {requested && (
+        <Suspense fallback={null}>
+          <MobileNavDialog
+            items={items}
+            open={open}
+            onOpenChange={setOpen}
+            onClosed={() => buttonRef.current?.focus()}
+          />
+        </Suspense>
+      )}
+    </>
+  );
 }
 
 function LayoutContent() {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { language, changeLanguage, t } = useLanguage();
   const { theme, setTheme } = useTheme();
   const rootConfig = useRouteLoaderData<typeof rootLoader>('root');
@@ -79,9 +114,9 @@ function LayoutContent() {
     { icon: Wallet, title: t('address'), url: createPageUrl('Address') },
     { icon: Coins, title: t('assets'), url: createPageUrl('Asset') },
     { icon: ArrowUpDown, title: t('dexPairs'), url: createPageUrl('DexPairs') },
-    { icon: Network, title: 'Network', url: createPageUrl('Network') },
-    { icon: Gauge, title: 'Stress', url: createPageUrl('Stress') },
-    ...(isTestnet ? [{ icon: Droplets, title: 'Faucet', url: '/faucet' }] : []),
+    { icon: Network, title: t('uiNetwork'), url: createPageUrl('Network') },
+    { icon: Gauge, title: t('uiStress'), url: createPageUrl('Stress') },
+    ...(isTestnet ? [{ icon: Droplets, title: t('uiFaucet'), url: '/faucet' }] : []),
   ];
 
   useEffect(() => {
@@ -98,7 +133,7 @@ function LayoutContent() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:p-4 focus:bg-background focus:text-foreground"
       >
-        Skip to main content
+        {t('uiSkipToMainContent')}
       </a>
       {/* Analytics Tracker - invisible component that tracks page views */}
       <AnalyticsTracker />
@@ -119,7 +154,7 @@ function LayoutContent() {
               <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow overflow-hidden flex-shrink-0">
                 <img
                   src="/favicon.png?v=2"
-                  alt="DecentralChain logo"
+                  alt={t('uiDecentralchainLogo')}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -147,22 +182,17 @@ function LayoutContent() {
               >
                 <Sun className="w-5 h-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
                 <Moon className="absolute w-5 h-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                <span className="sr-only">Toggle theme</span>
+                <span className="sr-only">{t('uiToggleTheme')}</span>
               </Button>
 
               {/* Language Switcher */}
-              <LanguageSwitcher language={language} onChange={changeLanguage} />
+              <LanguageSwitcher
+                label={t('uiChangeLanguage')}
+                language={language}
+                onChange={changeLanguage}
+              />
 
-              <Button
-                variant="ghost"
-                size="icon"
-                className="lg:hidden"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label="Toggle navigation menu"
-                aria-expanded={mobileMenuOpen}
-              >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </Button>
+              <MobileNav items={navigationItems} />
             </div>
           </div>
 
@@ -176,7 +206,7 @@ function LayoutContent() {
         <div className="hidden lg:block border-t bg-background/50">
           <div className="container mx-auto px-4">
             <nav
-              aria-label="Main navigation"
+              aria-label={t('uiMainNavigation')}
               className="flex items-center gap-1 overflow-x-auto py-2"
             >
               {navigationItems.map((item) => (
@@ -196,32 +226,6 @@ function LayoutContent() {
             </nav>
           </div>
         </div>
-
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden border-t bg-background">
-            <nav
-              aria-label="Mobile navigation"
-              className="container mx-auto px-4 py-4 grid grid-cols-2 gap-2"
-            >
-              {navigationItems.map((item) => (
-                <Link
-                  key={item.title}
-                  to={item.url}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                    location.pathname === item.url
-                      ? 'bg-accent text-accent-foreground'
-                      : 'text-muted-foreground hover:bg-accent'
-                  }`}
-                >
-                  <item.icon className="w-4 h-4" />
-                  <span>{item.title}</span>
-                </Link>
-              ))}
-            </nav>
-          </div>
-        )}
       </header>
 
       {/* Main Content */}
@@ -234,12 +238,14 @@ function LayoutContent() {
         <div className="container mx-auto px-4 py-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <img src="/favicon.png?v=2" alt="DecentralChain" className="w-5 h-5 rounded" />
+              <img src="/favicon.png?v=2" alt="" className="w-5 h-5 rounded" />
               <span className="font-semibold">
                 Decentral<span className="text-[#392CB7]">Scan</span>
               </span>
             </div>
-            <p className="text-sm text-muted-foreground">Powered by DecentralChain Public API</p>
+            <p className="text-sm text-muted-foreground">
+              {t('uiPoweredByDecentralchainPublicApi')}
+            </p>
           </div>
         </div>
       </footer>
@@ -248,9 +254,5 @@ function LayoutContent() {
 }
 
 export default function Layout() {
-  return (
-    <LanguageProvider>
-      <LayoutContent />
-    </LanguageProvider>
-  );
+  return <LayoutContent />;
 }

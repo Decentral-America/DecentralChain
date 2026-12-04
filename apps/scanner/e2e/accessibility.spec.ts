@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { seriousA11yViolations } from './helpers/a11y';
+import { pageRoutes } from './helpers/routes';
 
 const pages = ['/', '/blocks', '/transaction', '/address', '/asset', '/dexpairs', '/network'];
 
@@ -27,3 +29,25 @@ test('navigation links have accessible text', async ({ page }) => {
     }
   }
 });
+
+test('route list covers every page route', () => {
+  expect(pageRoutes).toHaveLength(22);
+});
+
+for (const language of ['en', 'es']) {
+  for (const path of pageRoutes) {
+    test(`${path} has no serious or critical axe violations (${language})`, async ({ page }) => {
+      await page.addInitScript((value) => localStorage.setItem('language', value), language);
+      await page.goto(path);
+      // The language switches after hydration, so this also waits for the app to be interactive.
+      await expect(page.locator('html')).toHaveAttribute('lang', language, { timeout: 15_000 });
+      await expect(page.locator('main h1, main h2, main input').first()).toBeVisible({
+        timeout: 15_000,
+      });
+      expect(await seriousA11yViolations(page)).toEqual([]);
+      await expect(
+        page.locator('svg.lucide:not([aria-hidden="true"]):not([aria-label])'),
+      ).toHaveCount(0);
+    });
+  }
+}
