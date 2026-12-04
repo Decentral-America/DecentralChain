@@ -10,7 +10,9 @@ as verified was re-checked for this revision; nothing else should be read as pas
 
 ## CI evidence
 
-Run results are not quoted here. Check the latest run on `main` of these workflows:
+- [CI run with coverage thresholds enforced (PR #164, 2026-12-02)](https://github.com/Decentral-America/DecentralChain/actions/runs/47001048761/job/143893469673)
+
+For current results, check the latest run on `main` of these workflows:
 
 | Gate | Workflow | Step |
 |------|----------|------|
