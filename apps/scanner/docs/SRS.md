@@ -718,10 +718,10 @@ This module uses an internal **4-tab** layout.
 
 | ID | Priority | Requirement | Status |
 |---|---|---|---|
-| PERF-01 | P0 | Time to Interactive (TTI) SHALL be ≤ **3 seconds** on a 4G connection with cold cache. | **Unmet** — Lighthouse mobile TTI medians were 2.6s to 4.8s; only testnet Transaction was within 3s in any median (see 7.7). |
+| PERF-01 | P0 | Time to Interactive (TTI) SHALL be ≤ **3 seconds** on a 4G connection with cold cache. | **Met** — Lighthouse mobile TTI medians 2.5s to 2.7s on a local build of 2026-12-04; testnet not yet re-measured (see 7.7). |
 | PERF-02 | P0 | Page code SHALL be split at the route level so a visit loads only the routes it needs. | **Met** — React Router splits each route module (`splitRouteModules`); `React.lazy` is used only for the map. |
 | PERF-03 | P0 | Vendor libraries (React, Recharts, Leaflet, Cytoscape, TanStack Query) SHALL be split into separate chunks to maximize CDN cache efficiency. | **Unmet** — No explicit vendor chunking is configured; chunks follow the bundler defaults. |
-| PERF-04 | P1 | The total initial JS bundle (excluding lazy chunks) SHALL be ≤ **200 KB** gzipped. | **Unmet** — Measured 229-240 KB on testnet and 247-257 KB on a local build (see 7.7). |
+| PERF-04 | P1 | The total initial JS bundle (excluding lazy chunks) SHALL be ≤ **200 KB** gzipped. | **Met** — 194.7-196.1 KB on a local build of 2026-12-04; testnet not yet re-measured (see 7.7). |
 | PERF-05 | P0 | Polling intervals SHALL be no more frequent than: 5s (mempool), 15s (Dashboard), block-time-adaptive (BlockFeed). | **Unmet** — Dashboard polls height and latest block every 5s; Block Feed uses a fixed 5s. |
 
 ### 7.2 Reliability
@@ -781,7 +781,17 @@ Lighthouse 12.6.1 through `@lhci/cli` 0.15.1, mobile preset, median of 3 runs. "
 | testnet.decentralscan.com | Address | 72 | 239 KB (239,479 B) | 4.0s |
 | testnet.decentralscan.com | Transaction | 95 | 234 KB (234,024 B) | 2.6s |
 
-Budgets gated by `.github/workflows/lighthouse-scanner.yml`: performance at least 85 and script at most 204,800 bytes (errors); TTI at most 3s and console errors (warnings). The current build does **not** meet the two error budgets. No relaxed budget has been approved by the Owner, so the gate keeps the original values.
+#### After bundle reduction (2026-12-04)
+
+| Target | Page | Performance | Script | TTI |
+|---|---|---|---|---|
+| Local build | Dashboard | 95 | 195 KB | 2.5s |
+| Local build | Address | 94 | 196 KB | 2.5s |
+| Local build | Transaction | 94 | 196 KB | 2.6s |
+
+The reduction replaced the language menu, copy tooltip and address type filter with lighter controls, and merged small script files that the budgeted pages share. A DSN in `VITE_SENTRY_DSN` would add the Sentry SDK to this figure; no deployment sets one today.
+
+Budgets gated by `.github/workflows/lighthouse-scanner.yml`: performance at least 85 and script at most 204,800 bytes (errors); TTI at most 3s and console errors (warnings). The 2026-12-02 builds in the first table did **not** meet the error budgets; the build of 2026-12-04 meets them. The gate keeps the original values.
 
 Without the ECO-124 CSP change, a local `react-router-serve` build does not hydrate, so its Lighthouse numbers are not meaningful.
 
