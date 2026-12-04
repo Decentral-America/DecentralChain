@@ -229,7 +229,7 @@ export default function Address() {
           </div>
 
           {/* Native DCC Balance Summary */}
-          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-4 gap-4">
             {(['regular', 'available', 'generating', 'effective'] as const).map((field) => {
               const labels: Record<string, string> = {
                 available: 'Available',
