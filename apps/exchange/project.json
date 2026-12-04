@@ -5,10 +5,12 @@
   "sourceRoot": "apps/exchange/src",
   "tags": ["scope:app", "layer:5"],
   "targets": {
-    "test:e2e": {
-      "executor": "@nx/playwright:playwright",
+    "e2e": {
+      "dependsOn": ["^build"],
+      "executor": "nx:run-commands",
       "options": {
-        "config": "apps/exchange/playwright.config.ts"
+        "command": "playwright test",
+        "cwd": "apps/exchange"
       }
     },
     "verify-headers": {

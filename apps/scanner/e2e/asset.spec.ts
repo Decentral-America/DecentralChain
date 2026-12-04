@@ -10,7 +10,7 @@ test.describe('Asset page', () => {
   test('asset search input is visible', async ({ page }) => {
     await page.goto('/asset');
     await page.waitForLoadState('domcontentloaded');
-    const input = page.locator('input').first();
+    const input = page.locator('main input').filter({ visible: true }).first();
     await expect(input).toBeVisible({ timeout: 5000 });
   });
 

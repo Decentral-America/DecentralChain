@@ -88,6 +88,7 @@ export default function TransactionMap() {
 
   const cyRef = useRef<Core | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const [touchGraph, setTouchGraph] = useState(false);
   const visitedRef = useRef<{ addresses: Set<string>; txIds: Set<string> }>({
     addresses: new Set<string>(),
     txIds: new Set<string>(),
@@ -440,7 +441,9 @@ export default function TransactionMap() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-bold text-foreground mb-2">{t('transactionMapTitle')}</h1>
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
+          {t('transactionMapTitle')}
+        </h1>
         <p className="text-muted-foreground">{t('visualizeTransactionFlow')}</p>
       </div>
 
@@ -598,20 +601,30 @@ export default function TransactionMap() {
       {/* Graph Visualization */}
       <Card className="border-none shadow-lg">
         <CardHeader>
-          <div className="flex justify-between items-center">
+          <div className="flex flex-wrap justify-between items-center gap-2">
             <CardTitle>{t('transactionGraphTitle')}</CardTitle>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Badge variant="outline">{t('nodeIsAddress')}</Badge>
               <Badge variant="outline">{t('edgeIsTransfer')}</Badge>
             </div>
           </div>
         </CardHeader>
         <CardContent className="p-4">
+          {/* The graph captures touches, so on touch screens it stays inert until asked for. */}
+          <Button
+            variant="outline"
+            className="mb-3 hidden w-full pointer-coarse:inline-flex"
+            aria-pressed={touchGraph}
+            onClick={() => setTouchGraph(!touchGraph)}
+          >
+            {touchGraph ? t('graphTouchDisable') : t('graphTouchEnable')}
+          </Button>
           <div
             ref={containerRef}
             id="tx-graph"
-            className="w-full bg-muted rounded-lg border"
-            style={{ height: '70vh', minHeight: '500px' }}
+            className={`w-full bg-muted rounded-lg border h-[60svh] min-h-[320px] sm:h-[70vh] sm:min-h-[500px] ${
+              touchGraph ? '' : 'pointer-coarse:pointer-events-none'
+            }`}
           />
         </CardContent>
       </Card>

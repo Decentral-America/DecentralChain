@@ -130,13 +130,15 @@ export default function BlockDetail() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         <Button variant="ghost" onClick={() => navigate(-1)} className="gap-2">
           <ArrowLeft className="w-4 h-4" />
           Back
         </Button>
         <div>
-          <h1 className="text-4xl font-bold text-foreground">Block Details</h1>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground">
+            Block Details
+          </h1>
           {block && (
             <p className="text-muted-foreground mt-1">
               Height: <ClientNumber value={block.height} fallback="N/A" />
@@ -232,7 +234,7 @@ export default function BlockDetail() {
                   {block.generator ? (
                     <Link
                       to={createPageUrl('Address', `?addr=${block.generator}`)}
-                      className="text-link hover:text-link-hover font-mono text-sm"
+                      className="text-link hover:text-link-hover font-mono text-sm break-all"
                     >
                       {block.generator}
                     </Link>
@@ -245,7 +247,7 @@ export default function BlockDetail() {
                     <p className="text-sm text-muted-foreground mb-2">Parent Block</p>
                     <Link
                       to={createPageUrl('BlockDetail', `?id=${block.reference}`)}
-                      className="text-link hover:text-link-hover font-mono text-sm"
+                      className="text-link hover:text-link-hover font-mono text-sm break-all"
                     >
                       {truncate(block.reference, 20)}
                     </Link>
@@ -266,12 +268,12 @@ export default function BlockDetail() {
                   {block.transactions.map((tx, index) => (
                     <div
                       key={tx.id || index}
-                      className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted transition-colors"
+                      className="flex flex-wrap items-center justify-between gap-2 p-4 border rounded-lg hover:bg-muted transition-colors"
                     >
-                      <div className="flex-1">
+                      <div className="min-w-0 flex-1">
                         <Link
                           to={createPageUrl('Transaction', `?id=${tx.id}`)}
-                          className="text-link hover:text-link-hover font-mono text-sm"
+                          className="text-link hover:text-link-hover font-mono text-sm break-all"
                         >
                           {truncate(tx.id, 16)}
                         </Link>
