@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Coins } from 'lucide-react';
 import { AssetLogoRequest } from '@/api/entities';
+import { useT } from '@/components/contexts/LanguageContext';
 import { type AssetLogoRequestRecord, type EntityRecord } from '@/types';
 
 interface AssetLogoProps {
@@ -20,6 +21,7 @@ export default function AssetLogo({
   size = 'md',
   className = '',
 }: AssetLogoProps): React.ReactElement {
+  const t = useT();
   const sizeClasses = {
     lg: 'w-16 h-16',
     md: 'w-12 h-12',
@@ -57,7 +59,7 @@ export default function AssetLogo({
     return (
       <img
         src={DCC_TOKEN_LOGO}
-        alt="DCC Token"
+        alt={t('uiDccToken')}
         className={`${sizeClass} rounded-full object-cover ${className}`}
         onError={(e) => {
           const target = e.currentTarget;
@@ -74,7 +76,7 @@ export default function AssetLogo({
     return (
       <img
         src={CR_COIN_LOGO}
-        alt="CR Coin"
+        alt={t('uiCrCoin')}
         className={`${sizeClass} rounded-full object-cover ${className}`}
         onError={(e) => {
           const target = e.currentTarget;
@@ -93,7 +95,7 @@ export default function AssetLogo({
       <>
         <img
           src={typeof approvedLogo.logo_url === 'string' ? approvedLogo.logo_url : ''}
-          alt={typeof approvedLogo.asset_name === 'string' ? approvedLogo.asset_name : 'Asset'}
+          alt={typeof approvedLogo.asset_name === 'string' ? approvedLogo.asset_name : t('asset')}
           className={`${sizeClass} rounded-full object-cover ${className}`}
           onError={(e) => {
             const target = e.currentTarget;

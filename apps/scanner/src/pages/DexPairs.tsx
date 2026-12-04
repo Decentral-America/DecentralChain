@@ -1,5 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
-import { Activity, ArrowUpDown, RefreshCw, Search, TrendingDown, TrendingUp } from 'lucide-react';
+import {
+  Activity,
+  ArrowUpDown,
+  Loader2,
+  RefreshCw,
+  Search,
+  TrendingDown,
+  TrendingUp,
+} from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -99,10 +107,10 @@ export default function DexPairs() {
         for (const { market, data } of marketPairInfo) {
           const amountAssetName = DCC_IDS.has(market.amountAsset)
             ? 'DCC'
-            : assetMap.get(market.amountAsset)?.name || 'Unknown';
+            : assetMap.get(market.amountAsset)?.name || t('uiUnknown');
           const priceAssetName = DCC_IDS.has(market.priceAsset)
             ? 'DCC'
-            : assetMap.get(market.priceAsset)?.name || 'Unknown';
+            : assetMap.get(market.priceAsset)?.name || t('uiUnknown');
 
           const change24h =
             data.firstPrice > 0 ? ((data.lastPrice - data.firstPrice) / data.firstPrice) * 100 : 0;
@@ -134,7 +142,7 @@ export default function DexPairs() {
     };
 
     void fetchPairsData();
-  }, [orderbook]);
+  }, [orderbook, t]);
 
   const handleSort = (key: DexSortKey): void => {
     setSortConfig((prev) => ({
@@ -181,7 +189,9 @@ export default function DexPairs() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-4xl font-bold text-foreground mb-2">{t('dexTradingPairs')}</h1>
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
+          {t('dexTradingPairs')}
+        </h1>
         <p className="text-muted-foreground">{t('exploreDexPairs')}</p>
       </div>
 
@@ -247,7 +257,13 @@ export default function DexPairs() {
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
               </div>
-              <Button variant="outline" size="icon" onClick={handleRefresh} disabled={loading}>
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={handleRefresh}
+                disabled={loading}
+                aria-label={t('uiRefresh')}
+              >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
               </Button>
             </div>
@@ -256,10 +272,9 @@ export default function DexPairs() {
         <CardContent>
           {loading ? (
             <div className="flex items-center justify-center py-16">
-              <img
-                src="https://i.imgur.com/MsLURjt.gif"
-                alt="Loading..."
-                className="w-32 h-32 object-contain"
+              <Loader2
+                className="w-12 h-12 animate-spin text-muted-foreground"
+                aria-label={t('loadingHeight')}
               />
             </div>
           ) : filteredAndSortedPairs.length === 0 ? (

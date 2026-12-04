@@ -93,7 +93,7 @@
   --chart-5: oklch(0.769 0.188 70.08);
   --link: oklch(0.546 0.245 262.881);
   --link-hover: oklch(0.488 0.243 264.376);
-  --success: oklch(0.623 0.169 149.178);
+  --success: oklch(0.5 0.14 149.178);
   --success-foreground: oklch(0.984 0.016 155.552);
   --warning: oklch(0.77 0.165 70.606);
   --warning-foreground: oklch(0.962 0.057 95.609);

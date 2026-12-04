@@ -1,6 +1,7 @@
 import { Droplets, ExternalLink, Send } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
+import { useT } from '@/components/contexts/LanguageContext';
 import CopyButton from '@/components/shared/CopyButton';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -23,6 +24,7 @@ const CONTACT_EMAIL = 'info@decentralchain.io';
 export const meta = () => pageMeta('Testnet Faucet');
 
 export default function Faucet() {
+  const t = useT();
   const [address, setAddress] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
@@ -59,18 +61,18 @@ export default function Faucet() {
 
       if (!res.ok || !data.success) {
         setStatus('error');
-        setMessage(data.error ?? 'Request failed. Please try again.');
+        setMessage(data.error ?? t('uiRequestFailedPleaseTryAgain'));
         return;
       }
 
       setStatus('success');
       setTxId(data.txId ?? '');
-      setMessage(`Successfully sent ${data.amount} DCC to your address.`);
+      setMessage(t('uiFaucetSent', { amount: data.amount ?? 0 }));
       addEntry({ address: address.trim(), amount: data.amount ?? 0, txId: data.txId ?? '' });
       setAddress('');
     } catch {
       setStatus('error');
-      setMessage('Network error. Please try again.');
+      setMessage(t('uiNetworkErrorPleaseTryAgain'));
     }
   };
 
@@ -82,17 +84,15 @@ export default function Faucet() {
           <Droplets className="w-6 h-6 text-yellow-500" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold">DCC Testnet Faucet</h1>
-          <p className="text-sm text-muted-foreground">
-            Request free DCC to test on the DecentralChain testnet
-          </p>
+          <h1 className="text-2xl font-bold">{t('uiDccTestnetFaucet')}</h1>
+          <p className="text-sm text-muted-foreground">{t('uiRequestFreeDccToTest')}</p>
         </div>
       </div>
 
       {/* Request Card */}
       <Card className="border-none shadow-lg">
         <CardHeader className="pb-4">
-          <CardTitle className="text-base font-medium">Testnet Address</CardTitle>
+          <CardTitle className="text-base font-medium">{t('uiTestnetAddress')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <form className="flex gap-3" onSubmit={handleSubmit}>
@@ -100,7 +100,7 @@ export default function Faucet() {
               ref={inputRef}
               className="font-mono text-sm flex-1"
               disabled={status === 'loading'}
-              placeholder="Enter your DCC testnet address (starts with 3)"
+              placeholder={t('uiEnterYourDccTestnetAddress')}
               value={address}
               onChange={(e) => {
                 setAddress(e.target.value);
@@ -118,12 +118,12 @@ export default function Faucet() {
               {status === 'loading' ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  Sending…
+                  {t('uiSending')}
                 </>
               ) : (
                 <>
                   <Send className="w-4 h-4" />
-                  Request DCC
+                  {t('uiRequestDcc')}
                 </>
               )}
             </Button>
@@ -135,7 +135,7 @@ export default function Faucet() {
               <p className="text-sm font-medium text-green-600 dark:text-green-400">{message}</p>
               {txId && (
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <span>TX:</span>
+                  <span>{t('uiTx')}</span>
                   <Link
                     className="font-mono hover:underline text-primary flex items-center gap-1"
                     to={`/transaction?id=${txId}`}
@@ -156,7 +156,7 @@ export default function Faucet() {
           )}
 
           <p className="text-xs text-muted-foreground">
-            If you experience any problems with the faucet, please contact us at{' '}
+            {t('uiIfYouExperienceAnyProblems')}{' '}
             <a className="underline hover:text-foreground" href={`mailto:${CONTACT_EMAIL}`}>
               {CONTACT_EMAIL}
             </a>
@@ -167,22 +167,22 @@ export default function Faucet() {
       {/* Recent transactions */}
       <Card className="border-none shadow-lg">
         <CardHeader className="pb-3">
-          <CardTitle className="text-base font-medium">Recent Faucet Transactions</CardTitle>
+          <CardTitle className="text-base font-medium">{t('uiRecentFaucetTransactions')}</CardTitle>
         </CardHeader>
         <CardContent>
           {historyLoading ? (
-            <div className="text-sm text-muted-foreground py-4 text-center">Loading…</div>
+            <div className="text-sm text-muted-foreground py-4 text-center">{t('uiLoading')}</div>
           ) : history.length === 0 ? (
             <div className="text-sm text-muted-foreground py-8 text-center">
-              No transactions yet. Be the first to request testnet DCC!
+              {t('uiNoTransactionsYetBeThe')}
             </div>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>TX ID</TableHead>
-                  <TableHead>To</TableHead>
-                  <TableHead className="text-right">Amount</TableHead>
+                  <TableHead>{t('uiTxId')}</TableHead>
+                  <TableHead>{t('to')}</TableHead>
+                  <TableHead className="text-right">{t('amount')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

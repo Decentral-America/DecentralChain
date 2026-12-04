@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/table';
 import { fetchUnconfirmedTransactions } from '@/lib/api';
 import { pageMeta } from '@/lib/page-meta';
-import { txTypeName } from '@/lib/transactionTypes';
+import { txTypeLabel } from '@/lib/transactionTypes';
 import { createPageUrl } from '@/utils';
 import { useLanguage } from '../components/contexts/LanguageContext';
 import CopyButton from '../components/shared/CopyButton';
@@ -56,9 +56,9 @@ export default function UnconfirmedTransactions() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-4">
         <div>
-          <h1 className="text-4xl font-bold text-foreground mb-2">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
             {t('unconfirmedTransactions')}
           </h1>
           <p className="text-muted-foreground">{t('transactionsWaitingBlocks')}</p>
@@ -144,7 +144,7 @@ export default function UnconfirmedTransactions() {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge variant="secondary">{txTypeName(tx.type)}</Badge>
+                        <Badge variant="secondary">{txTypeLabel(t, tx.type)}</Badge>
                       </TableCell>
                       <TableCell>
                         {tx.sender ? (
