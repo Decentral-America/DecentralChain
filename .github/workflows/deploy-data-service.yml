@@ -3,9 +3,13 @@ name: Deploy Data Service
 on:
   # Tag-based release trigger: deploy fires only when you explicitly push a
   # versioned tag — never on branch merges. Ship when you're ready.
-  # Usage: git tag data-service/v1.2.3 && git push origin data-service/v1.2.3
+  # Usage: git tag data-service/<network>/v1.2.3 && git push origin data-service/<network>/v1.2.3
   push:
     tags:
+      - 'data-service/testnet/v*.*.*'
+      - 'data-service/stagenet/v*.*.*'
+      - 'data-service/mainnet/v*.*.*'
+      # No network in the tag: matched only so that the run fails with the reason.
       - 'data-service/v*.*.*'
 
   # Manual trigger: deploy to any network on demand.
@@ -14,15 +18,15 @@ on:
       network:
         description: 'Network to deploy'
         required: true
-        default: 'mainnet'
+        default: 'testnet'
         type: choice
         options:
-          - mainnet
-          - stagenet
           - testnet
+          - stagenet
+          - mainnet
 
 concurrency:
-  group: ci-deploy-data-service-${{ github.event_name == 'workflow_dispatch' && inputs.network || 'mainnet' }}
+  group: ci-deploy-data-service-${{ inputs.network || (startsWith(github.ref_name, 'data-service/testnet/') && 'testnet') || (startsWith(github.ref_name, 'data-service/stagenet/') && 'stagenet') || (startsWith(github.ref_name, 'data-service/mainnet/') && 'mainnet') || 'refused' }}
   # Never cancel an in-flight deploy — killing an SSH session mid-restart leaves
   # the service in a broken state. Queue the new run instead.
   cancel-in-progress: false
@@ -53,6 +57,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Resolve the target network (refuses a tag that names none)
+        env:
+          INPUT_NETWORK: ${{ inputs.network }}
+        run: ./scripts/resolve-deploy-network.sh data-service
 
       - name: Require the deployed commit to be on main
         run: |
@@ -170,17 +179,20 @@ jobs:
     outputs:
       network: ${{ steps.network.outputs.network }}
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       - name: Determine target network
         id: network
         env:
           INPUT_NETWORK: ${{ inputs.network }}
         run: |
           set -euo pipefail
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            echo "network=${INPUT_NETWORK}" >> "$GITHUB_OUTPUT"
-          else
-            echo "network=mainnet" >> "$GITHUB_OUTPUT"
-          fi
+          NETWORK=$(./scripts/resolve-deploy-network.sh data-service)
+          echo "network=$NETWORK" >> "$GITHUB_OUTPUT"
+
 
   # ── Deploy via infra reusable workflow ───────────────────────────────────────
   call-deploy:

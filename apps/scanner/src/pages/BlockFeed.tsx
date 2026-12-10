@@ -123,9 +123,11 @@ export default function BlockFeed() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-4">
         <div>
-          <h1 className="text-4xl font-bold text-foreground mb-2">{t('liveBlockFeed')}</h1>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
+            {t('liveBlockFeed')}
+          </h1>
           <p className="text-muted-foreground">{t('realtimeBlockUpdates')}</p>
         </div>
         <Button
@@ -167,8 +169,8 @@ export default function BlockFeed() {
               <div key={block.height}>
                 <Card className="border-none shadow-lg hover:shadow-xl transition-shadow">
                   <CardHeader className="bg-gradient-to-r from-info/10 to-accent">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-4">
                         <div className="bg-primary text-primary-foreground rounded-lg px-4 py-2">
                           <p className="text-xs font-medium">{t('height')}</p>
                           <p className="text-2xl font-bold">{block.height.toLocaleString()}</p>
@@ -192,7 +194,7 @@ export default function BlockFeed() {
                       <div>
                         <p className="text-sm text-muted-foreground mb-1">{t('blockId')}</p>
                         <div className="flex items-center gap-2">
-                          <code className="text-xs bg-muted px-2 py-1 rounded">
+                          <code className="min-w-0 break-all text-xs bg-muted px-2 py-1 rounded">
                             {truncate(block.id, 16)}
                           </code>
                           <CopyButton text={block.id} label="Copy block ID" />

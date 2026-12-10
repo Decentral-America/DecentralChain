@@ -126,7 +126,7 @@ export default function Sustainability() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-4xl font-bold text-foreground mb-2 flex items-center gap-3">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2 flex items-center gap-3">
           <Leaf className="w-10 h-10 text-success" />
           Network Sustainability
         </h1>

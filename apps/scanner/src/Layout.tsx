@@ -4,7 +4,6 @@ import {
   Coins,
   Droplets,
   Gauge,
-  Languages,
   LayoutDashboard,
   type LucideIcon,
   Menu,
@@ -19,14 +18,9 @@ import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useRouteLoaderData } from 'react-router';
 import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { createPageUrl } from '@/utils';
 import { LanguageProvider, useLanguage } from './components/contexts/LanguageContext';
+import LanguageSwitcher from './components/shared/LanguageSwitcher';
 import SearchBar from './components/shared/SearchBar';
 import { type loader as rootLoader } from './root';
 
@@ -157,28 +151,7 @@ function LayoutContent() {
               </Button>
 
               {/* Language Switcher */}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon">
-                    <Languages className="w-5 h-5" />
-                    <span className="sr-only">Change language</span>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem
-                    onClick={() => changeLanguage('en')}
-                    className={language === 'en' ? 'bg-accent' : ''}
-                  >
-                    🇺🇸 English
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onClick={() => changeLanguage('es')}
-                    className={language === 'es' ? 'bg-accent' : ''}
-                  >
-                    🇪🇸 Español
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <LanguageSwitcher language={language} onChange={changeLanguage} />
 
               <Button
                 variant="ghost"

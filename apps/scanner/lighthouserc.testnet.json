@@ -1,0 +1,42 @@
+{
+  "ci": {
+    "assert": {
+      "assertions": {
+        "categories:performance": [
+          "error",
+          {
+            "minScore": 0.85
+          }
+        ],
+        "errors-in-console": "warn",
+        "interactive": [
+          "warn",
+          {
+            "maxNumericValue": 3000
+          }
+        ],
+        "resource-summary:script:size": [
+          "error",
+          {
+            "maxNumericValue": 204800
+          }
+        ]
+      }
+    },
+    "collect": {
+      "numberOfRuns": 3,
+      "settings": {
+        "formFactor": "mobile"
+      },
+      "url": [
+        "https://testnet.decentralscan.com/",
+        "https://testnet.decentralscan.com/address?addr=31LAqgqVTLySNCPuYqgLAYhcgS76wvBaLr9",
+        "https://testnet.decentralscan.com/transaction?id=HPuU1JPJArgAXAXj2DgPNdfeXGDw4hgTB4YfvRmFEYXn"
+      ]
+    },
+    "upload": {
+      "outputDir": "lighthouse-reports",
+      "target": "filesystem"
+    }
+  }
+}

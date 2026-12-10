@@ -208,7 +208,9 @@ export default function Transaction() {
                   {t('back')}
                 </Button>
                 <div>
-                  <h1 className="text-4xl font-bold text-foreground">{t('transactionDetails')}</h1>
+                  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground">
+                    {t('transactionDetails')}
+                  </h1>
                   {displayTx && (
                     <div className="flex items-center gap-2 mt-2">
                       <Badge variant={isConfirmed ? 'default' : 'secondary'}>
@@ -326,7 +328,7 @@ export default function Transaction() {
                             <p className="text-sm text-muted-foreground mb-2">{t('sender')}</p>
                             <Link
                               to={createPageUrl('Address', `?addr=${displayTx.sender}`)}
-                              className="text-link hover:text-link-hover font-mono text-sm"
+                              className="text-link hover:text-link-hover font-mono text-sm break-all"
                             >
                               {displayTx.sender}
                             </Link>
@@ -337,7 +339,7 @@ export default function Transaction() {
                             <p className="text-sm text-muted-foreground mb-2">{t('recipient')}</p>
                             <Link
                               to={createPageUrl('Address', `?addr=${displayTx.recipient}`)}
-                              className="text-link hover:text-link-hover font-mono text-sm"
+                              className="text-link hover:text-link-hover font-mono text-sm break-all"
                             >
                               {displayTx.recipient}
                             </Link>
@@ -360,7 +362,7 @@ export default function Transaction() {
                             <p className="text-sm text-muted-foreground mb-2">{t('asset')}</p>
                             <Link
                               to={createPageUrl('Asset', `?id=${displayTx.assetId}`)}
-                              className="text-link hover:text-link-hover font-mono text-sm"
+                              className="text-link hover:text-link-hover font-mono text-sm break-all"
                             >
                               {assets[displayTx.assetId]?.name ?? truncate(displayTx.assetId, 16)}
                             </Link>
@@ -399,11 +401,11 @@ export default function Transaction() {
               <h2 className="text-2xl font-bold">{t('unconfirmedTransactions')}</h2>
               <p className="text-sm text-muted-foreground">{t('transactionsWaitingBlocks')}</p>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="relative">
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="relative w-full sm:w-auto">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
-                  className="pl-10 w-64"
+                  className="pl-10 w-full sm:w-64"
                   placeholder="Filter by ID, sender, recipient…"
                   value={mempoolSearch}
                   onChange={(e) => setMempoolSearch(e.target.value)}
