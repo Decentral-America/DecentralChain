@@ -71,7 +71,6 @@ jobs:
         run: |
           set +e
           (cd apps/scanner && pnpm exec playwright test e2e/accessibility.spec.ts e2e/mobile-nav.spec.ts --workers=1)
-          (cd apps/exchange && pnpm exec playwright test e2e/specs/smoke.spec.ts --workers=1)
           true
 
       - name: Upload recordings
@@ -80,4 +79,3 @@ jobs:
           name: recordings
           path: |
             apps/scanner/e2e/fixtures/network.json
-            apps/exchange/e2e/fixtures/data/network.json

@@ -3,7 +3,7 @@
  * sends a signed-out visitor to the landing page.
  */
 
-import { type Page } from '../fixtures/network.fixture';
+import { type Page } from '@playwright/test';
 import { expect, test } from '../fixtures/network.fixture';
 
 const heading = (name: RegExp) => (page: Page) => page.getByRole('heading', { name }).first();
