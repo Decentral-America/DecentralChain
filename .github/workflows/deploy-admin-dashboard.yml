@@ -3,6 +3,10 @@ name: Deploy Admin Dashboard
 on:
   push:
     tags:
+      - 'admin-dashboard/testnet/v*.*.*'
+      - 'admin-dashboard/stagenet/v*.*.*'
+      - 'admin-dashboard/mainnet/v*.*.*'
+      # No network in the tag: matched only so that the run fails with the reason.
       - 'admin-dashboard/v*.*.*'
 
   workflow_dispatch:
@@ -14,10 +18,11 @@ on:
         type: choice
         options:
           - testnet
+          - stagenet
           - mainnet
 
 concurrency:
-  group: ci-deploy-admin-dashboard-${{ github.event_name == 'workflow_dispatch' && inputs.network || 'testnet' }}
+  group: ci-deploy-admin-dashboard-${{ inputs.network || (startsWith(github.ref_name, 'admin-dashboard/testnet/') && 'testnet') || (startsWith(github.ref_name, 'admin-dashboard/stagenet/') && 'stagenet') || (startsWith(github.ref_name, 'admin-dashboard/mainnet/') && 'mainnet') || 'refused' }}
   cancel-in-progress: false
 
 permissions:
@@ -44,6 +49,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Resolve the target network (refuses a tag that names none)
+        env:
+          INPUT_NETWORK: ${{ inputs.network }}
+        run: ./scripts/resolve-deploy-network.sh admin-dashboard
 
       - name: Require the deployed commit to be on main
         run: |
@@ -74,26 +84,18 @@ jobs:
       network: ${{ steps.params.outputs.network }}
 
     steps:
-      - name: Compute network
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Determine target network
         id: params
         env:
           INPUT_NETWORK: ${{ inputs.network }}
         run: |
           set -euo pipefail
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            NETWORK="${INPUT_NETWORK}"
-          else
-            NETWORK="testnet"
-          fi
-
-          case "$NETWORK" in
-            mainnet|testnet) ;;
-            *)
-              echo "::error::Unknown network: $NETWORK"
-              exit 1
-              ;;
-          esac
-
+          NETWORK=$(./scripts/resolve-deploy-network.sh admin-dashboard)
           echo "network=$NETWORK" >> "$GITHUB_OUTPUT"
 
           echo "### Build parameters" >> "$GITHUB_STEP_SUMMARY"

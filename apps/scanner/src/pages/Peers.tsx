@@ -249,7 +249,9 @@ export default function Peers() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-bold text-foreground mb-2">{t('networkPeers')}</h1>
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
+          {t('networkPeers')}
+        </h1>
         <p className="text-muted-foreground">{t('viewPeerConnections')}</p>
       </div>
 
@@ -331,7 +333,7 @@ export default function Peers() {
         <CardContent className="p-0">
           <Tabs defaultValue="connected">
             <div className="px-6 pt-6">
-              <TabsList className="grid w-full grid-cols-4">
+              <TabsList className="grid h-auto w-full grid-cols-2 sm:grid-cols-4">
                 <TabsTrigger value="connected">
                   <CheckCircle className="w-4 h-4 mr-2" />
                   {t('connected')}

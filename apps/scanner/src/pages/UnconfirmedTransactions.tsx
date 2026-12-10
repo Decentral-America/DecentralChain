@@ -56,9 +56,9 @@ export default function UnconfirmedTransactions() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-4">
         <div>
-          <h1 className="text-4xl font-bold text-foreground mb-2">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
             {t('unconfirmedTransactions')}
           </h1>
           <p className="text-muted-foreground">{t('transactionsWaitingBlocks')}</p>

@@ -68,7 +68,9 @@ export default function Blocks() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-bold text-foreground mb-2">{t('blocks')}</h1>
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
+          {t('blocks')}
+        </h1>
         <p className="text-muted-foreground">{t('blockExplorer')}</p>
       </div>
 
@@ -166,7 +168,7 @@ export default function Blocks() {
           </div>
 
           {/* Pagination */}
-          <div className="border-t p-4 flex items-center justify-between">
+          <div className="border-t p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex gap-2">
               <Button
                 variant="outline"

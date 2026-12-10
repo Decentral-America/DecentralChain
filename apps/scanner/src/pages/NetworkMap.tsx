@@ -74,7 +74,9 @@ export default function NetworkMap() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-bold text-foreground mb-2">{t('networkMapTitle')}</h1>
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
+          {t('networkMapTitle')}
+        </h1>
         <p className="text-muted-foreground">{t('geographicalDistribution')}</p>
       </div>
 
@@ -126,10 +128,12 @@ export default function NetworkMap() {
         </CardHeader>
         <CardContent className="p-0">
           {isLoading ? (
-            <Skeleton className="h-[600px] w-full" />
+            <Skeleton className="h-[50svh] min-h-[280px] md:h-[600px] w-full" />
           ) : (
-            <div className="h-[600px] w-full">
-              <Suspense fallback={<Skeleton className="h-[600px] w-full" />}>
+            <div className="h-[50svh] min-h-[280px] md:h-[600px] w-full">
+              <Suspense
+                fallback={<Skeleton className="h-[50svh] min-h-[280px] md:h-[600px] w-full" />}
+              >
                 <NetworkMapContent
                   geolocatedPeers={geolocatedPeers}
                   unknownNodeLabel={t('unknownNode')}
