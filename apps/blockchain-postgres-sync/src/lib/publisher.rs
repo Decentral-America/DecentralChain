@@ -257,7 +257,9 @@ mod tests {
             let (read, mut write) = socket.into_split();
             let mut lines = BufReader::new(read).lines();
             while let Ok(Some(header)) = lines.next_line().await {
-                let Some(args) = header.strip_prefix('*').and_then(|n| n.parse::<usize>().ok())
+                let Some(args) = header
+                    .strip_prefix('*')
+                    .and_then(|n| n.parse::<usize>().ok())
                 else {
                     return;
                 };
