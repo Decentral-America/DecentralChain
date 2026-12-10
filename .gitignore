@@ -16,6 +16,9 @@ node_modules/
 dist/
 *.tsbuildinfo
 
+# Generated TypeScript API reference (pnpm docs:api)
+docs-api/
+
 # Rust/Wasm (crypto)
 Cargo.lock
 !packages/jvm/groth16/Cargo.lock
