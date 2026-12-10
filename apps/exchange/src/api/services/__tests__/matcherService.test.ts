@@ -13,7 +13,12 @@ vi.mock('data-service', () => ({}));
 
 describe('useMatcherSettings', () => {
   it('reads the settings endpoint', async () => {
-    vi.mocked(matcherClient.get).mockResolvedValue({ data: { networkByte: 33 } });
+    vi.mocked(matcherClient.get).mockResolvedValue({
+      data: { networkByte: 33 },
+      headers: new Headers(),
+      status: 200,
+      statusText: 'OK',
+    });
     const client = new QueryClient();
 
     const { result } = renderHook(() => useMatcherSettings(), {
