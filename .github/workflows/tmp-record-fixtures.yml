@@ -1,0 +1,83 @@
+name: Record fixtures (temporary)
+on:
+  push:
+    branches: [eco-121-guard]
+permissions:
+  contents: read
+jobs:
+  record:
+    name: Record fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          cache: pnpm
+          node-version-file: .node-version
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # ── Rust / WASM toolchain (required by packages/sdk/crypto wasm-pack build) ──────
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
+        with:
+          toolchain: stable
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: packages/sdk/crypto
+          cache-on-failure: true
+
+      - name: Install wasm-pack v0.15.0
+        run: |
+          set -euo pipefail
+          curl -fsSL \
+            https://github.com/wasm-bindgen/wasm-pack/releases/download/v0.15.0/wasm-pack-v0.15.0-x86_64-unknown-linux-musl.tar.gz \
+            -o /tmp/wasm-pack.tar.gz
+          echo "c09f971ecaed9a2efc80fdcea7a00ef6b53c7fadc8c57d1f61b53a6aa66b668a  /tmp/wasm-pack.tar.gz" | sha256sum --check
+          tar -xzf /tmp/wasm-pack.tar.gz -C /tmp
+          mv /tmp/wasm-pack-v0.15.0-x86_64-unknown-linux-musl/wasm-pack /usr/local/bin/wasm-pack
+          wasm-pack --version
+      # ─────────────────────────────────────────────────────────────────────────────
+
+      - name: Build workspace packages
+        # e2e's webServer starts exchange via a raw `pnpm --filter exchange dev`,
+        # bypassing Nx's dependency graph — so every package exchange imports at
+        # runtime must be pre-built here, not just node-api. List derived from
+        # `pnpm nx graph` on the exchange project (its real deps, not a guess).
+        run: pnpm nx run-many -t build --projects=@decentralchain/amm,@decentralchain/assets-pairs-order,@decentralchain/bignumber,@decentralchain/browser-bus,@decentralchain/data-entities,@decentralchain/data-service-client,@decentralchain/node-api,@decentralchain/oracle-data,@decentralchain/signature-adapter,@decentralchain/transactions,@decentralchain/ts-lib-crypto
+
+      - name: Install Playwright browsers
+        run: pnpm --filter e2e exec playwright install --with-deps chromium
+
+      - name: Record
+        env:
+          CI: 'true'
+          E2E_RECORD: '1'
+          E2E_BROWSERS: chromium
+        run: |
+          set +e
+          (cd apps/scanner && pnpm exec playwright test e2e/accessibility.spec.ts e2e/mobile-nav.spec.ts --workers=1)
+          (cd apps/exchange && pnpm exec playwright test e2e/specs/smoke.spec.ts --workers=1)
+          true
+
+      - name: Upload recordings
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: recordings
+          path: |
+            apps/scanner/e2e/fixtures/network.json
+            apps/exchange/e2e/fixtures/data/network.json

@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page, test } from './fixtures/network.fixture';
 
 test.use({ viewport: { height: 740, width: 375 } });
 
