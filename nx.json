@@ -1,5 +1,8 @@
 {
   "$schema": "https://cdn.jsdelivr.net/npm/nx@23.0.1/schemas/nx-schema.json",
+  "affected": {
+    "legacy": true
+  },
   "analytics": false,
   "defaultBase": "main",
   "generators": {
