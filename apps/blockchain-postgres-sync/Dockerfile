@@ -48,6 +48,7 @@ RUN echo "OS package epoch: ${OS_PKG_EPOCH}" && \
     apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
         ca-certificates \
+        curl \
         libpq5 && \
     rm -rf /var/lib/apt/lists/*
 
@@ -57,7 +58,7 @@ RUN useradd --system --no-create-home --uid 1001 --shell /bin/false app
 COPY --from=builder /app/target/release/consumer ./consumer
 COPY --from=builder /app/target/release/migration ./migration
 COPY --from=builder /app/migrations ./migrations/
-# Healthcheck helper (bash /dev/tcp): the image no longer ships curl.
+# Healthcheck helper (bash /dev/tcp). curl stays for one release: the infra compose healthchecks still use it.
 COPY --chmod=0755 scripts/healthcheck.sh /usr/local/bin/bps-healthcheck
 
 USER app
