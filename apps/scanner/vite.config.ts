@@ -131,7 +131,7 @@ export default defineConfig({
                   // Only the small modules that the three budgeted pages need anyway.
                   name: 'shell',
                   priority: 1,
-                  test: /node_modules[\\/](@tanstack|@radix-ui|radix-ui|tailwind-merge|clsx|class-variance-authority|next-themes)[\\/]|src[\\/](hooks|lib[\\/](utils|query-client|error-logger|nonce|asset-amount|assetAmount|transactionTypes)|components[\\/](ClientNumber|ClientTimeAgo|RouteError|ui[\\/](alert|badge|button|card|input|label|skeleton|switch|table|tabs|toast|toaster|use-toast)|shared[\\/](AssetLogo|CopyButton|LanguageSwitcher|SearchBar)|utils[\\/]formatters))/,
+                  test: /node_modules[\\/](@tanstack|@radix-ui[\\/]react-(slot|switch|tabs|label|primitive|context|compose-refs|presence|roving-focus|collection|direction|id|use-[a-z-]+)|tailwind-merge|clsx|class-variance-authority|next-themes)[\\/]|src[\\/](Layout\.tsx|hooks|lib[\\/](utils|query-client|error-logger|nonce|asset-amount|assetAmount|transactionTypes)|components[\\/](ClientNumber|ClientTimeAgo|RouteError|ui[\\/](alert|badge|button|card|input|label|skeleton|switch|table|tabs|toast|toaster|use-toast)|shared[\\/](AssetLogo|CopyButton|LanguageSwitcher|SearchBar)|utils[\\/]formatters))/,
                 },
               ],
             },

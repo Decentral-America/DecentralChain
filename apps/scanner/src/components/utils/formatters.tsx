@@ -80,15 +80,19 @@ export function copyToClipboard(text: string): void {
   );
 }
 
-export function timeAgo(timestamp: number | null | undefined): string {
+export function timeAgo(
+  timestamp: number | null | undefined,
+  language: 'en' | 'es' = 'en',
+): string {
+  const ago = (span: string) => (language === 'es' ? `hace ${span}` : `${span} ago`);
   if (typeof timestamp !== 'number' || !Number.isFinite(timestamp) || timestamp <= 0) {
     return 'N/A';
   }
   const seconds = Math.floor((Date.now() - timestamp) / 1000);
 
   if (seconds < 0) return 'in the future';
-  if (seconds < 60) return `${seconds}s ago`;
-  if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
-  if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
-  return `${Math.floor(seconds / 86400)}d ago`;
+  if (seconds < 60) return ago(`${seconds}s`);
+  if (seconds < 3600) return ago(`${Math.floor(seconds / 60)}m`);
+  if (seconds < 86400) return ago(`${Math.floor(seconds / 3600)}h`);
+  return ago(`${Math.floor(seconds / 86400)}d`);
 }

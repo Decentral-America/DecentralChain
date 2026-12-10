@@ -71,10 +71,7 @@ export async function loader({ request }: { request: Request }): Promise<LoaderD
 
 export function ErrorBoundary() {
   return (
-    <RouteError
-      notFoundTitle="Asset Not Found"
-      notFoundDescription="No asset with that ID exists on DecentralChain. Please check the asset ID and try again."
-    />
+    <RouteError notFoundTitle="uiAssetNotFoundTitle" notFoundDescription="uiAssetNotFoundText" />
   );
 }
 
@@ -215,7 +212,7 @@ export default function Asset() {
                     <div className="md:col-span-2">
                       <p className="text-sm text-muted-foreground mb-2">{t('assetId')}</p>
                       <div className="flex items-center gap-2">
-                        <code className="text-sm bg-muted p-2 rounded flex-1 overflow-x-auto">
+                        <code className="min-w-0 flex-1 break-all rounded bg-muted p-2 text-sm">
                           {displayAsset.assetId}
                         </code>
                         <CopyButton text={displayAsset.assetId} label={t('copyAssetId')} />
@@ -275,7 +272,8 @@ export default function Asset() {
                   <CardTitle>{t('rawAssetData')}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <pre className="bg-muted p-4 rounded-lg overflow-x-auto text-xs">
+                  {/* biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable regions must be reachable by keyboard */}
+                  <pre className="bg-muted p-4 rounded-lg overflow-x-auto text-xs" tabIndex={0}>
                     {JSON.stringify(displayAsset, null, 2)}
                   </pre>
                 </CardContent>
@@ -422,7 +420,7 @@ function AssetActivityWidget() {
           <div className="flex items-center justify-center py-16">
             <Loader2
               className="w-12 h-12 animate-spin text-muted-foreground"
-              aria-label="Loading..."
+              aria-label={t('loadingHeight')}
             />
           </div>
         </CardContent>

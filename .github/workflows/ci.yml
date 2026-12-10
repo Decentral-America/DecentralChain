@@ -193,6 +193,9 @@ jobs:
           files: '**/coverage/lcov.info'
           fail_ci_if_error: false
 
+      - name: Scanner has no hard-coded English UI text
+        run: node apps/scanner/scripts/find-hardcoded-text.mjs
+
       - name: Verify package exports (affected)
         run: pnpm nx affected -t check:exports --exclude=cubensis-connect,exchange,scanner
 
