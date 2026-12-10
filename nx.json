@@ -64,11 +64,6 @@
     }
   },
   "targetDefaults": {
-    "test:coverage": {
-      "cache": true,
-      "inputs": ["default", "^production"],
-      "outputs": ["{projectRoot}/coverage"]
-    },
     "biome-fix": {
       "cache": false
     },
@@ -131,6 +126,11 @@
       "cache": true,
       "inputs": ["default", "^production"],
       "outputs": ["{projectRoot}/coverage", "{projectRoot}/test-results"]
+    },
+    "test:coverage": {
+      "cache": true,
+      "inputs": ["default", "^production"],
+      "outputs": ["{projectRoot}/coverage"]
     },
     "typecheck": {
       "cache": true,

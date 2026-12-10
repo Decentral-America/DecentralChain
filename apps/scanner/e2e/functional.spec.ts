@@ -54,7 +54,10 @@ test.describe('Dashboard functional', () => {
     }
   });
 
-  test('address search accepts input', async ({ page }) => {
+  test('address search accepts input', {
+    annotation: { description: 'ECO-20', type: 'issue' },
+    tag: '@mobile-known',
+  }, async ({ page }) => {
     await page.goto('/address');
     const input = page.locator('input[type="text"], input[type="search"], input').first();
     await expect(input).toBeVisible({ timeout: 5000 });
