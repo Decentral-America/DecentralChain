@@ -3,9 +3,13 @@ name: Deploy Exchange
 on:
   # Tag-based release trigger: deploy fires only when you explicitly push a
   # versioned tag — never on branch merges. Ship when you're ready.
-  # Usage: git tag exchange/v1.2.3 && git push origin exchange/v1.2.3
+  # Usage: git tag exchange/<network>/v1.2.3 && git push origin exchange/<network>/v1.2.3
   push:
     tags:
+      - 'exchange/testnet/v*.*.*'
+      - 'exchange/stagenet/v*.*.*'
+      - 'exchange/mainnet/v*.*.*'
+      # No network in the tag: matched only so that the run fails with the reason.
       - 'exchange/v*.*.*'
 
   # Manual trigger: build and deploy any network on demand.
@@ -15,17 +19,17 @@ on:
       network:
         description: 'Network to deploy'
         required: true
-        default: 'mainnet'
+        default: 'testnet'
         type: choice
         options:
-          - mainnet
-          - stagenet
           - testnet
+          - stagenet
+          - mainnet
 
 concurrency:
   # One deploy per network at a time. New runs queue behind in-flight deploys
   # for the same network rather than cancelling them.
-  group: deploy-exchange-${{ github.event_name == 'workflow_dispatch' && inputs.network || 'mainnet' }}
+  group: deploy-exchange-${{ inputs.network || (startsWith(github.ref_name, 'exchange/testnet/') && 'testnet') || (startsWith(github.ref_name, 'exchange/stagenet/') && 'stagenet') || (startsWith(github.ref_name, 'exchange/mainnet/') && 'mainnet') || 'refused' }}
   # Never cancel an in-flight deploy — Cloudflare Pages deploys are atomic but
   # interrupting mid-upload leaves an inconsistent deployment slot.
   cancel-in-progress: false
@@ -49,6 +53,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Resolve the target network (refuses a tag that names none)
+        env:
+          INPUT_NETWORK: ${{ inputs.network }}
+        run: ./scripts/resolve-deploy-network.sh exchange
 
       - name: Require the deployed commit to be on main
         run: |
@@ -84,17 +93,18 @@ jobs:
       cf_project: ${{ steps.params.outputs.cf_project }}
 
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       - name: Compute network, build mode, and CF project name
         id: params
         env:
           INPUT_NETWORK: ${{ inputs.network }}
         run: |
           set -euo pipefail
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            NETWORK="${INPUT_NETWORK}"
-          else
-            NETWORK="mainnet"
-          fi
+          NETWORK=$(./scripts/resolve-deploy-network.sh exchange)
 
           case "$NETWORK" in
             mainnet)
@@ -142,11 +152,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     needs: resolve
-    # Only auto-deploy mainnet; stagenet and testnet require manual dispatch.
-    if: >-
-      needs.resolve.outputs.network == 'mainnet' ||
-      github.event_name == 'workflow_dispatch'
-
     environment:
       name: ${{ needs.resolve.outputs.network }}
       url: ${{ needs.resolve.outputs.network == 'mainnet' && 'https://decentral.exchange' || format('https://{0}.decentral.exchange', needs.resolve.outputs.network) }}
@@ -198,11 +203,12 @@ jobs:
         run: pnpm --filter './packages/**' run build
 
       # ── Test the exchange ─────────────────────────────────────────────────
-      # Run the full test suite with coverage before building. This gates manual
+      # Run the full test suite with coverage (thresholds in apps/exchange/vitest.config.ts
+      # fail the step) before building. This gates manual
       # deploys (workflow_dispatch) the same way CI gates PR merges — no broken
       # code can reach any environment, including testnet.
       - name: Test exchange
-        run: pnpm nx run exchange:test
+        run: pnpm nx run exchange:test:coverage
 
       # The DEX must open on markets that exist: configured asset ids are checked
       # against the network's node; matcher-sourced networks warn if nothing is listed.

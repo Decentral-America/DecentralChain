@@ -1,5 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
-import { Activity, ArrowUpDown, RefreshCw, Search, TrendingDown, TrendingUp } from 'lucide-react';
+import {
+  Activity,
+  ArrowUpDown,
+  Loader2,
+  RefreshCw,
+  Search,
+  TrendingDown,
+  TrendingUp,
+} from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -181,7 +189,9 @@ export default function DexPairs() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-4xl font-bold text-foreground mb-2">{t('dexTradingPairs')}</h1>
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
+          {t('dexTradingPairs')}
+        </h1>
         <p className="text-muted-foreground">{t('exploreDexPairs')}</p>
       </div>
 
@@ -256,10 +266,9 @@ export default function DexPairs() {
         <CardContent>
           {loading ? (
             <div className="flex items-center justify-center py-16">
-              <img
-                src="https://i.imgur.com/MsLURjt.gif"
-                alt="Loading..."
-                className="w-32 h-32 object-contain"
+              <Loader2
+                className="w-12 h-12 animate-spin text-muted-foreground"
+                aria-label="Loading..."
               />
             </div>
           ) : filteredAndSortedPairs.length === 0 ? (
