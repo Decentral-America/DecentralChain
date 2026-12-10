@@ -84,8 +84,9 @@ FROM base AS runtime
 # Remove once upstream node:24-alpine ships openssl ≥ 3.5.7-r0.
 # Cache-bust: the registry build cache would otherwise replay an old OS-package upgrade.
 # CI passes a value that changes every run, so this layer (and the cheap ones after it) is rebuilt.
+# busybox, ssl_client, musl and zlib: CVE-2026-140044, CVE-2026-107891, CVE-2026-85091 (fixed in Alpine 3.24).
 ARG OS_PKG_EPOCH=unset
-RUN echo "OS package epoch: ${OS_PKG_EPOCH}" && apk upgrade --no-cache libcrypto3 libssl3
+RUN echo "OS package epoch: ${OS_PKG_EPOCH}" && apk upgrade --no-cache libcrypto3 libssl3 busybox ssl_client musl musl-utils zlib
 
 # Security: run as non-root
 RUN addgroup -S scanner && adduser -S -G scanner scanner
