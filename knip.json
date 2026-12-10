@@ -19,6 +19,8 @@
     "scripts/integration-test.mjs"
   ],
   "ignoreDependencies": [
+    // tools/typedoc: typedoc is run by the root `docs:api` script, not imported
+    "typedoc",
     "undici-types",
     "@bufbuild/protoc-gen-es",
     // admin-dashboard: server-only workspace packages referenced as raw strings in

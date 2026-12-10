@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Activity, Clock, Radio, Users, Wifi } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { useT } from '@/components/contexts/LanguageContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { fetchConnectedPeers, type IAllConnectedResponse } from '@/lib/api';
@@ -8,14 +9,16 @@ import { useChainPulse } from '../hooks/useChainPulse';
 import { useMempoolSize } from '../hooks/useMempoolSize';
 
 function SecondsBadge({ seconds }: { seconds: number }) {
-  let color = 'text-green-500';
-  if (seconds >= 30) color = 'text-red-500';
-  else if (seconds >= 10) color = 'text-yellow-500';
+  const t = useT();
+  let color = 'text-green-700 dark:text-green-500';
+  if (seconds >= 30) color = 'text-red-700 dark:text-red-500';
+  else if (seconds >= 10) color = 'text-yellow-800 dark:text-yellow-500';
 
-  return <span className={`font-bold text-2xl ${color}`}>{seconds}s ago</span>;
+  return <span className={`font-bold text-2xl ${color}`}>{t('uiSecondsAgo', { seconds })}</span>;
 }
 
 export function ChainPulse() {
+  const t = useT();
   const { data: pulse, isLoading: pulseLoading } = useChainPulse();
   const { data: mempool, isLoading: mempoolLoading } = useMempoolSize();
   const { data: peers } = useQuery<IAllConnectedResponse>({
@@ -44,7 +47,7 @@ export function ChainPulse() {
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
           <Radio className="w-4 h-4 text-green-500 animate-pulse" />
-          Chain Pulse
+          {t('uiChainPulse')}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-5">
@@ -52,14 +55,14 @@ export function ChainPulse() {
         <div className="space-y-1">
           <p className="text-xs text-muted-foreground uppercase tracking-wide flex items-center gap-1">
             <Activity className="w-3 h-3" />
-            Block Height
+            {t('uiBlockHeight')}
           </p>
           {pulseLoading && pulse.height === 0 ? (
             <Skeleton className="h-10 w-32" />
           ) : (
             <p
               className={`text-4xl font-bold tabular-nums transition-colors duration-300 ${
-                flash ? 'text-green-500' : 'text-foreground'
+                flash ? 'text-green-700 dark:text-green-500' : 'text-foreground'
               }`}
             >
               {pulse.height.toLocaleString()}
@@ -71,7 +74,7 @@ export function ChainPulse() {
         <div className="space-y-1">
           <p className="text-xs text-muted-foreground uppercase tracking-wide flex items-center gap-1">
             <Wifi className="w-3 h-3" />
-            Blocks / Minute
+            {t('uiBlocksMinute')}
           </p>
           {pulseLoading && pulse.blocksPerMinute === 0 ? (
             <Skeleton className="h-7 w-20" />
@@ -86,7 +89,7 @@ export function ChainPulse() {
         <div className="space-y-1">
           <p className="text-xs text-muted-foreground uppercase tracking-wide flex items-center gap-1">
             <Activity className="w-3 h-3" />
-            Mempool (unconfirmed)
+            {t('uiMempoolUnconfirmed')}
           </p>
           {mempoolLoading ? (
             <Skeleton className="h-7 w-16" />
@@ -99,7 +102,7 @@ export function ChainPulse() {
         <div className="space-y-1">
           <p className="text-xs text-muted-foreground uppercase tracking-wide flex items-center gap-1">
             <Users className="w-3 h-3" />
-            Connected Peers
+            {t('uiConnectedPeers')}
           </p>
           <p className="text-2xl font-semibold tabular-nums">{peerCount}</p>
         </div>
@@ -108,7 +111,7 @@ export function ChainPulse() {
         <div className="space-y-1">
           <p className="text-xs text-muted-foreground uppercase tracking-wide flex items-center gap-1">
             <Clock className="w-3 h-3" />
-            Last Block
+            {t('uiLastBlock')}
           </p>
           {pulseLoading && pulse.secondsSinceLastBlock === 0 ? (
             <Skeleton className="h-7 w-24" />

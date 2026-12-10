@@ -1,0 +1,77 @@
+{
+  "compilerOptions": {
+    "erasableSyntaxOnly": false,
+    "lib": ["ESNext", "DOM"],
+    "noEmit": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "paths": {
+      "@decentralchain/amm": ["./packages/sdk/amm/src/index.ts"],
+      "@decentralchain/assets-pairs-order": ["./packages/sdk/assets-pairs-order/src/index.ts"],
+      "@decentralchain/bignumber": ["./packages/sdk/bignumber/src/index.ts"],
+      "@decentralchain/browser-bus": ["./packages/sdk/browser-bus/src/index.ts"],
+      "@decentralchain/crypto": ["./packages/sdk/crypto/src/index.ts"],
+      "@decentralchain/cubensis-connect-provider": [
+        "./packages/sdk/cubensis-connect-provider/src/index.ts"
+      ],
+      "@decentralchain/cubensis-connect-types": [
+        "./packages/sdk/cubensis-connect-types/src/index.ts"
+      ],
+      "@decentralchain/data-entities": ["./packages/sdk/data-entities/src/index.ts"],
+      "@decentralchain/data-service-client": ["./packages/sdk/data-service-client/src/index.ts"],
+      "@decentralchain/ledger": ["./packages/sdk/ledger/src/index.ts"],
+      "@decentralchain/marshall": ["./packages/sdk/marshall/src/index.ts"],
+      "@decentralchain/money-like-to-node": ["./packages/sdk/money-like-to-node/src/index.ts"],
+      "@decentralchain/node-api": ["./packages/sdk/node-api/src/index.ts"],
+      "@decentralchain/node-api-grpc": ["./packages/sdk/node-api-grpc/src/index.ts"],
+      "@decentralchain/node-api/api-node/addresses": [
+        "./packages/sdk/node-api/src/api-node/addresses/index.ts"
+      ],
+      "@decentralchain/node-api/api-node/alias": [
+        "./packages/sdk/node-api/src/api-node/alias/index.ts"
+      ],
+      "@decentralchain/node-api/api-node/assets": [
+        "./packages/sdk/node-api/src/api-node/assets/index.ts"
+      ],
+      "@decentralchain/node-api/api-node/blocks": [
+        "./packages/sdk/node-api/src/api-node/blocks/index.ts"
+      ],
+      "@decentralchain/node-api/api-node/debug": [
+        "./packages/sdk/node-api/src/api-node/debug/index.ts"
+      ],
+      "@decentralchain/node-api/api-node/eth": [
+        "./packages/sdk/node-api/src/api-node/eth/index.ts"
+      ],
+      "@decentralchain/node-api/api-node/leasing": [
+        "./packages/sdk/node-api/src/api-node/leasing/index.ts"
+      ],
+      "@decentralchain/node-api/api-node/node": [
+        "./packages/sdk/node-api/src/api-node/node/index.ts"
+      ],
+      "@decentralchain/node-api/api-node/peers": [
+        "./packages/sdk/node-api/src/api-node/peers/index.ts"
+      ],
+      "@decentralchain/node-api/api-node/rewards": [
+        "./packages/sdk/node-api/src/api-node/rewards/index.ts"
+      ],
+      "@decentralchain/node-api/api-node/transactions": [
+        "./packages/sdk/node-api/src/api-node/transactions/index.ts"
+      ],
+      "@decentralchain/oracle-data": ["./packages/sdk/oracle-data/src/index.ts"],
+      "@decentralchain/parse-json-bignumber": ["./packages/sdk/parse-json-bignumber/src/index.ts"],
+      "@decentralchain/protobuf-schemas": ["./packages/sdk/protobuf-schemas/src/index.ts"],
+      "@decentralchain/protobuf-schemas/grpc": ["./packages/sdk/protobuf-schemas/src/grpc.ts"],
+      "@decentralchain/signature-adapter": ["./packages/sdk/signature-adapter/src/index.ts"],
+      "@decentralchain/signer": ["./packages/sdk/signer/src/index.ts"],
+      "@decentralchain/transactions": ["./packages/sdk/transactions/src/index.ts"],
+      "@decentralchain/ts-lib-crypto": ["./packages/sdk/ts-lib-crypto/src/index.ts"],
+      "@decentralchain/ts-lib-crypto/bytes": ["./packages/sdk/ts-lib-crypto/src/bytes.ts"],
+      "@decentralchain/ts-lib-crypto/rsa": ["./packages/sdk/ts-lib-crypto/src/rsa.ts"],
+      "@decentralchain/types": ["./packages/sdk/types/src/index.ts"]
+    },
+    "typeRoots": ["./tools/typedoc/node_modules/@types"],
+    "types": ["node"]
+  },
+  "extends": "./tsconfig.base.json",
+  "include": ["packages/sdk/*/src/index.ts"]
+}

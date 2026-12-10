@@ -119,7 +119,7 @@ docker run -d \
 | `GET` | `/matchers/{address}/tickers` | Tickers for a specific matcher |
 | `GET` | `/rates` | Asset exchange rates |
 
-Full OpenAPI specification: see `docs/swagger.json` or run the service and visit `/docs`.
+Full OpenAPI specification: [`docs/openapi.json`](docs/openapi.json). The service does not serve an interactive `/docs` page; `GET /` returns the `DOCS_URL` value if you set one.
 
 ## Architecture
 

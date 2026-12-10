@@ -1,0 +1,14 @@
+{
+  "description": "Generates the TypeScript API reference for packages/sdk/* (typedoc). Isolated here because typedoc needs the TypeScript 6 JS API while the rest of the workspace is on TypeScript 7.",
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "minimatch": "11.0.12",
+    "typedoc": "catalog:",
+    "typescript": "6.0.3"
+  },
+  "license": "MIT",
+  "name": "@decentralchain/typedoc-api",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0"
+}

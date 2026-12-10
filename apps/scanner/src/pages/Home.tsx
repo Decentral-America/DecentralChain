@@ -9,40 +9,40 @@ import SearchBar from '../components/shared/SearchBar';
 
 const features = [
   {
-    desc: 'Browse blocks, transactions, and addresses on the DecentralChain network.',
+    descKey: 'uiBrowseBlocksTransactionsAndAddresses',
     icon: Box,
     link: 'Blocks',
-    title: 'Block Explorer',
+    titleKey: 'uiBlockExplorer',
   },
   {
-    desc: 'Watch new blocks being forged in real time with auto-refresh.',
+    descKey: 'uiWatchNewBlocksBeingForged',
     icon: Activity,
     link: 'BlockFeed',
-    title: 'Live Block Feed',
+    titleKey: 'uiLiveBlockFeed',
   },
   {
-    desc: 'Explore tokens, NFTs, and asset distributions across the network.',
+    descKey: 'uiExploreTokensNftsAndAsset',
     icon: Coins,
     link: 'Asset',
-    title: 'Asset Explorer',
+    titleKey: 'uiAssetExplorer',
   },
   {
-    desc: 'Detailed charts on block times, transactions, and network health.',
+    descKey: 'uiDetailedChartsOnBlockTimes',
     icon: BarChart3,
     link: 'NetworkStatistics',
-    title: 'Network Statistics',
+    titleKey: 'uiNetworkStatistics',
   },
   {
-    desc: 'Visualize the global distribution of DecentralChain nodes.',
+    descKey: 'uiVisualizeTheGlobalDistributionOf',
     icon: Globe,
     link: 'NetworkMap',
-    title: 'Network Map',
+    titleKey: 'uiNetworkMap',
   },
   {
-    desc: 'Analyze token holder distribution with whale/shrimp breakdowns.',
+    descKey: 'uiAnalyzeTokenHolderDistributionWith',
     icon: Search,
     link: 'DistributionTool',
-    title: 'Distribution Tool',
+    titleKey: 'uiDistributionTool',
   },
 ];
 
@@ -59,8 +59,7 @@ export default function Home() {
           {t('appName')}
         </h1>
         <p className="text-lg text-muted-foreground dark:text-muted-foreground max-w-2xl mx-auto">
-          {t('appSubtitle')} — Search blocks, transactions, addresses, and assets on the
-          DecentralChain network.
+          {t('appSubtitle')} {t('uiSearchBlocksTransactionsAddressesAnd')}
         </p>
         <div className="max-w-xl mx-auto">
           <SearchBar />
@@ -68,7 +67,7 @@ export default function Home() {
         <div className="flex gap-3 justify-center pt-2">
           <Button asChild size="lg">
             <Link to={createPageUrl('Dashboard')}>
-              Open Dashboard
+              {t('uiOpenDashboard')}
               <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
             </Link>
           </Button>
@@ -77,7 +76,7 @@ export default function Home() {
 
       {/* Features grid */}
       <section className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-        <h2 className="sr-only">Features</h2>
+        <h2 className="sr-only">{t('uiFeatures')}</h2>
         {features.map((f) => (
           <Link key={f.link} to={createPageUrl(f.link)} className="group">
             <Card className="h-full hover:shadow-lg transition-shadow">
@@ -86,9 +85,11 @@ export default function Home() {
                   <f.icon className="w-5 h-5 text-info" aria-hidden="true" />
                 </div>
                 <h3 className="font-semibold text-foreground group-hover:text-info transition-colors">
-                  {f.title}
+                  {t(f.titleKey)}
                 </h3>
-                <p className="text-sm text-muted-foreground dark:text-muted-foreground">{f.desc}</p>
+                <p className="text-sm text-muted-foreground dark:text-muted-foreground">
+                  {t(f.descKey)}
+                </p>
               </CardContent>
             </Card>
           </Link>
