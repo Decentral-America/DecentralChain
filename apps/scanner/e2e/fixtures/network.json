@@ -1,9 +1,4 @@
 {
-  "GET testnet-data-service.decentralchain.io/v0/pairs/28TE22aSiLospcMdswSrGemyJiYhXX7G8HDrkfNWLtSQ/DCC": {
-    "body": "{\"message\":\"Not Found\"}",
-    "contentType": "application/json; charset=utf-8",
-    "status": 404
-  },
   "GET testnet-data-service.decentralchain.io/v0/pairs/2WLpCrXNB3JMk6pAPQ5zKWdW3q5vuKAo4Fj7uWcuZyFZ/DCC": {
     "body": "{\"message\":\"Not Found\"}",
     "contentType": "application/json; charset=utf-8",
@@ -35,6 +30,11 @@
     "status": 404
   },
   "GET testnet-data-service.decentralchain.io/v0/pairs/9P2QmU7sGFLKTpECnBkfaZgXp6pGJ6hQvLvQ8fBRb6LF/DCC": {
+    "body": "{\"message\":\"Not Found\"}",
+    "contentType": "application/json; charset=utf-8",
+    "status": 404
+  },
+  "GET testnet-data-service.decentralchain.io/v0/pairs/28TE22aSiLospcMdswSrGemyJiYhXX7G8HDrkfNWLtSQ/DCC": {
     "body": "{\"message\":\"Not Found\"}",
     "contentType": "application/json; charset=utf-8",
     "status": 404

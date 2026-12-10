@@ -81,12 +81,12 @@ async function allowLocalOrigin(context: BrowserContext): Promise<void> {
       const origin = (await route.request().headerValue('origin')) ?? '*';
       const response = await route.fetch();
       await route.fulfill({
-        response,
         headers: {
           ...response.headers(),
           'access-control-allow-credentials': 'true',
           'access-control-allow-origin': origin,
         },
+        response,
       });
     },
   );
