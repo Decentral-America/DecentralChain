@@ -34,3 +34,7 @@ docker run -e PGHOST=*** -e PGDATABASE=*** -e PGUSER=*** -e PGPASSWORD=*** -it g
 |`PAIRS_UPDATE_TIMEOUT`|`20000`|NO|If the update time is exceeded, the daemon terminates|
 
 `PGPOOLSIZE` is used by the `pg-pool` library to determine Postgres connection pool size per NodeJS process instance. A good value depends on your server and db configuration and can be found empirically. You can leave it at the default value to start with.
+
+## Health
+
+After every successful rebuild the daemon rewrites a marker file (`PAIRS_HEALTH_FILE`, default `/tmp/pairs-daemon.ok`, see `health.ts`). The container healthcheck in infra `compose/data-service.yml` fails when the marker is older than 5 minutes, so a daemon that is alive but no longer updating the `pairs` table is reported unhealthy.
