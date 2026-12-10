@@ -232,6 +232,10 @@ jobs:
           # public bundle, so restrict the key by domain. Non-mainnet builds keep the
           # value from their .env file.
           SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+          # ECO-129: set EXCHANGE_CSP_MODE=report-only on a GitHub environment to trial
+          # the policy; unset, the CSP ships enforcing.
+          VITE_CSP_MODE: ${{ vars.EXCHANGE_CSP_MODE }}
+          VITE_CSP_REPORT_URI: ${{ vars.EXCHANGE_CSP_REPORT_URI }}
         run: |
           set -euo pipefail
           if [[ "${{ needs.resolve.outputs.network }}" == "mainnet" ]]; then
