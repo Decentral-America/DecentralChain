@@ -67,7 +67,7 @@ test.describe('funded testnet account', { tag: '@live' }, () => {
     await visit(page, '/desktop/wallet/portfolio');
     await page.getByRole('main').getByRole('button', { exact: true, name: 'Send' }).click();
     const dialog = page.getByRole('dialog');
-    await dialog.getByRole('textbox', { name: 'Amount' }).fill('0.001');
+    await dialog.getByRole('spinbutton', { name: 'Amount' }).fill('0.001');
     await dialog.getByRole('textbox', { name: 'To' }).fill(recipient);
     const broadcast = page.waitForResponse(
       (r) => r.request().method() === 'POST' && r.url().endsWith('/transactions/broadcast'),
