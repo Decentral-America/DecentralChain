@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { AlertCircle, BarChart3, Coins, Search, TrendingUp, Users } from 'lucide-react';
+import { AlertCircle, BarChart3, Coins, Loader2, Search, TrendingUp, Users } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { data, Link, useLoaderData, useNavigate, useSearchParams } from 'react-router';
 import {
@@ -159,7 +159,9 @@ export default function Asset() {
           <div className="flex items-start gap-4">
             {displayAsset && <AssetLogo assetId={displayAsset.assetId} size="xl" />}
             <div className="flex-1">
-              <h1 className="text-4xl font-bold text-foreground mb-2">{t('assetDetails')}</h1>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
+                {t('assetDetails')}
+              </h1>
               {displayAsset && (
                 <p className="text-muted-foreground mt-1">
                   {displayAsset.name || t('unnamedAsset')}
@@ -235,7 +237,7 @@ export default function Asset() {
                       <p className="text-sm text-muted-foreground mb-2">{t('issuer')}</p>
                       <Link
                         to={createPageUrl('Address', `?addr=${displayAsset.issuer}`)}
-                        className="text-link hover:text-link-hover font-mono text-sm"
+                        className="text-link hover:text-link-hover font-mono text-sm break-all"
                       >
                         {displayAsset.issuer}
                       </Link>
@@ -418,10 +420,9 @@ function AssetActivityWidget() {
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-center py-16">
-            <img
-              src="https://i.imgur.com/MsLURjt.gif"
-              alt="Loading..."
-              className="w-32 h-32 object-contain"
+            <Loader2
+              className="w-12 h-12 animate-spin text-muted-foreground"
+              aria-label="Loading..."
             />
           </div>
         </CardContent>

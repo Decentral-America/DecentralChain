@@ -84,7 +84,10 @@ test.describe('Create Account flow', () => {
     await expect(auth.createWalletBtn).toBeEnabled({ timeout: 5_000 });
   });
 
-  test('stepping back from the password step keeps what was typed', async ({ page }) => {
+  test('stepping back from the password step keeps what was typed', {
+    annotation: { description: 'ECO-21', type: 'issue' },
+    tag: '@mobile-known',
+  }, async ({ page }) => {
     const auth = new AuthPage(page);
     await auth.gotoCreateAccount();
     await auth.reachPasswordStep();
@@ -139,7 +142,10 @@ test.describe('Import Account flow', () => {
 });
 
 test.describe('Save Seed page', () => {
-  test('/save-seed page renders', async ({ page }) => {
+  test('/save-seed page renders', {
+    annotation: { description: 'ECO-21', type: 'issue' },
+    tag: '@mobile-known',
+  }, async ({ page }) => {
     await page.goto('/save-seed');
     await page.waitForLoadState('domcontentloaded');
     await expect(page.locator('body')).not.toBeEmpty();
