@@ -13,7 +13,8 @@ for (const path of ['/', '/welcome', '/create-account', '/import-account', '/sig
     await page.goto(path);
     await expect(page.getByRole('heading').filter({ visible: true }).first()).toBeVisible();
     await page.waitForTimeout(1500);
-    expect(await seriousWcagViolations(page)).toEqual([]);
+    // Entrance transitions can outlast the pause on a busy runner; a real violation persists.
+    await expect.poll(() => seriousWcagViolations(page)).toEqual([]);
   });
 }
 
