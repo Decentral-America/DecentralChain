@@ -6,13 +6,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Table,
@@ -31,7 +24,7 @@ import {
 } from '@/hooks/useAddress';
 import { useAddressTransactions } from '@/hooks/useTransactions';
 import { fetchAssetsBalance, type TAssetsBalance } from '@/lib/api';
-import { txTypeName } from '@/lib/transactionTypes';
+import { txTypeLabel } from '@/lib/transactionTypes';
 import { type Transaction } from '@/types';
 import { createPageUrl } from '@/utils';
 import { useLanguage } from '../components/contexts/LanguageContext';
@@ -69,8 +62,8 @@ export async function loader({ request }: { request: Request }): Promise<LoaderD
 export function ErrorBoundary() {
   return (
     <RouteError
-      notFoundTitle="Address Not Found"
-      notFoundDescription="No wallet address with that ID exists on DecentralChain. Please check the address and try again."
+      notFoundTitle="uiAddressNotFoundTitle"
+      notFoundDescription="uiAddressNotFoundText"
     />
   );
 }
@@ -216,22 +209,26 @@ export default function Address() {
         <>
           {/* Header */}
           <div>
-            <h1 className="text-4xl font-bold text-foreground mb-2">{t('addressDetails')}</h1>
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
+              {t('addressDetails')}
+            </h1>
             <div className="flex items-center gap-2 mt-4">
               <Wallet className="w-5 h-5 text-muted-foreground" />
-              <code className="text-sm bg-muted px-3 py-2 rounded">{address}</code>
+              <code className="min-w-0 break-all text-sm bg-muted px-3 py-2 rounded">
+                {address}
+              </code>
               <CopyButton text={address} label={t('copyAddress')} />
             </div>
           </div>
 
           {/* Native DCC Balance Summary */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-4 gap-4">
             {(['regular', 'available', 'generating', 'effective'] as const).map((field) => {
               const labels: Record<string, string> = {
-                available: 'Available',
-                effective: 'Effective',
-                generating: 'Generating',
-                regular: 'Balance',
+                available: t('uiAvailable'),
+                effective: t('uiEffective'),
+                generating: t('uiGenerating'),
+                regular: t('uiBalance'),
               };
               const raw = nativeBalance?.[field];
               const value = raw != null ? Number(raw) / 1e8 : null;
@@ -244,7 +241,7 @@ export default function Address() {
                     {nativeLoading ? (
                       <Skeleton className="h-7 w-24" />
                     ) : (
-                      <p className="text-2xl font-bold">
+                      <p className="break-all text-xl font-bold sm:text-2xl">
                         {value != null
                           ? value.toLocaleString('en-US', { maximumFractionDigits: 8 })
                           : '—'}
@@ -258,7 +255,7 @@ export default function Address() {
           </div>
 
           <Tabs defaultValue="balances" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-4 lg:w-auto lg:inline-grid">
+            <TabsList className="grid h-auto w-full grid-cols-2 sm:grid-cols-4 lg:w-auto lg:inline-grid">
               <TabsTrigger value="balances">
                 <Coins className="w-4 h-4 mr-2" />
                 {t('balances')}
@@ -298,9 +295,9 @@ export default function Address() {
                         <Link
                           key={balance.assetId}
                           to={createPageUrl('Asset', `?id=${balance.assetId}`)}
-                          className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted transition-colors"
+                          className="flex flex-wrap items-center justify-between gap-2 p-4 border rounded-lg hover:bg-muted transition-colors"
                         >
-                          <div className="flex items-center gap-3">
+                          <div className="flex min-w-0 items-center gap-3">
                             <AssetLogo assetId={balance.assetId} size="sm" />
                             <div>
                               <p className="font-medium">
@@ -311,7 +308,7 @@ export default function Address() {
                               </p>
                             </div>
                           </div>
-                          <div className="text-right">
+                          <div className="ml-auto min-w-0 break-all text-right">
                             <p className="font-semibold">
                               {formatAmount(
                                 Number(balance.balance),
@@ -348,19 +345,20 @@ export default function Address() {
                           onChange={(e) => setTxSearchTerm(e.target.value)}
                         />
                       </div>
-                      <Select value={txTypeFilter} onValueChange={setTxTypeFilter}>
-                        <SelectTrigger className="w-32">
-                          <SelectValue placeholder={t('type')} />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">{t('allTypes')}</SelectItem>
-                          {transactionTypes.map((type) => (
-                            <SelectItem key={type} value={type}>
-                              {type}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      {/* Native select: a popup library would double this page's own script (PERF-04). */}
+                      <select
+                        aria-label={t('type')}
+                        className="h-9 w-40 rounded-md border border-input bg-background px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                        value={txTypeFilter}
+                        onChange={(e) => setTxTypeFilter(e.target.value)}
+                      >
+                        <option value="all">{t('allTypes')}</option>
+                        {transactionTypes.map((type) => (
+                          <option key={type} value={type}>
+                            {type}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                   </div>
                 </CardHeader>
@@ -434,7 +432,7 @@ export default function Address() {
                               </Link>
                             </TableCell>
                             <TableCell>
-                              <Badge variant="secondary">{txTypeName(tx.type)}</Badge>
+                              <Badge variant="secondary">{txTypeLabel(t, tx.type)}</Badge>
                             </TableCell>
                             <TableCell className="text-sm text-muted-foreground">
                               {fromUnix(tx.timestamp)}
@@ -465,7 +463,7 @@ export default function Address() {
                 </CardHeader>
                 <CardContent>
                   {nftsLoading ? (
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                       {['nft-1', 'nft-2', 'nft-3', 'nft-4', 'nft-5', 'nft-6', 'nft-7', 'nft-8'].map(
                         (key) => (
                           <Skeleton key={key} className="h-32 w-full" />
@@ -473,7 +471,7 @@ export default function Address() {
                       )}
                     </div>
                   ) : addressNfts.length > 0 ? (
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                       {addressNfts.map((nft) => (
                         <Link
                           key={nft.assetId}

@@ -10,6 +10,7 @@ import {
   ScrollRestoration,
   useRouteLoaderData,
 } from 'react-router';
+import { LanguageProvider, useT } from '@/components/contexts/LanguageContext';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { Toaster } from '@/components/ui/toaster';
@@ -92,14 +93,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
         )}
       </head>
       <body className="min-h-screen bg-background font-sans antialiased" suppressHydrationWarning>
-        <ErrorBoundary>
-          <ThemeProvider attribute="class" defaultTheme="light" enableSystem nonce={nonce}>
-            <QueryClientProvider client={queryClientInstance}>
-              {children}
-              <Toaster />
-            </QueryClientProvider>
-          </ThemeProvider>
-        </ErrorBoundary>
+        <LanguageProvider>
+          <ErrorBoundary>
+            <ThemeProvider attribute="class" defaultTheme="light" enableSystem nonce={nonce}>
+              <QueryClientProvider client={queryClientInstance}>
+                {children}
+                <Toaster />
+              </QueryClientProvider>
+            </ThemeProvider>
+          </ErrorBoundary>
+        </LanguageProvider>
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
       </body>
@@ -117,20 +120,20 @@ export default function App() {
 export { ErrorBoundaryRoute as ErrorBoundary };
 
 export function ErrorBoundaryRoute({ error }: Route.ErrorBoundaryProps) {
+  const t = useT();
   useEffect(() => {
     if (error instanceof Error) {
       logError(error, { type: 'route_error' });
     }
   }, [error]);
 
-  let message = 'Oops!';
-  let details = 'An unexpected error occurred.';
+  let message = t('uiOops');
+  let details = t('uiAnUnexpectedErrorOccurred');
   let stack: string | undefined;
 
   if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? '404' : 'Error';
-    details =
-      error.status === 404 ? 'The requested page could not be found.' : error.statusText || details;
+    message = error.status === 404 ? '404' : t('uiError');
+    details = error.status === 404 ? t('uiPageNotFound') : error.statusText || details;
   } else if (import.meta.env.DEV && error instanceof Error) {
     details = error.message;
     stack = error.stack;
@@ -138,7 +141,7 @@ export function ErrorBoundaryRoute({ error }: Route.ErrorBoundaryProps) {
 
   return (
     <main className="flex flex-col items-center justify-center min-h-screen p-6 text-center">
-      <h1 className="text-4xl font-bold mb-4">{message}</h1>
+      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4">{message}</h1>
       <p className="text-muted-foreground mb-6">{details}</p>
       {stack && (
         <pre className="text-left text-sm bg-muted p-4 rounded-md overflow-auto max-w-2xl w-full">

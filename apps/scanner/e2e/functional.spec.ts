@@ -54,12 +54,9 @@ test.describe('Dashboard functional', () => {
     }
   });
 
-  test('address search accepts input', {
-    annotation: { description: 'ECO-20', type: 'issue' },
-    tag: '@mobile-known',
-  }, async ({ page }) => {
+  test('address search accepts input', async ({ page }) => {
     await page.goto('/address');
-    const input = page.locator('input[type="text"], input[type="search"], input').first();
+    const input = page.locator('main input').filter({ visible: true }).first();
     await expect(input).toBeVisible({ timeout: 5000 });
     await input.fill('3MNXvMCn9FxPPjc4oe9oRGUSMDBXoQvUAdr');
     expect(await input.inputValue()).toBe('3MNXvMCn9FxPPjc4oe9oRGUSMDBXoQvUAdr');
