@@ -19,7 +19,8 @@ test.describe('Bridge page', () => {
   });
 
   test('deposit/withdraw options visible when authenticated', async ({ page }) => {
-    test.skip(!process.env.TEST_SEED, 'Full bridge UI requires authenticated session');
+    // Bridge transfers exist on mainnet only, and the suite builds for testnet.
+    test.skip(process.env.E2E_NETWORK !== 'mainnet', 'Bridge transfers are mainnet-only');
     await page.goto('/desktop/bridge');
     await page.waitForLoadState('domcontentloaded');
     const depositWithdraw = page

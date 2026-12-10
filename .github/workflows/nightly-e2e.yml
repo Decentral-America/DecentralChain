@@ -95,6 +95,8 @@ jobs:
     name: E2E (live testnet)
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # Holds TEST_SEED, the funded testnet e2e account (ECO-130).
+    environment: e2e-testnet
 
     steps:
       - name: Checkout
@@ -162,3 +164,14 @@ jobs:
           name: playwright-report-live-testnet
           path: '**/playwright-report/'
           retention-days: 7
+
+      # The repository is public: this step writes no report, trace, video or screenshot.
+      - name: Run signed-in flows with the testnet e2e account
+        if: success() || failure()
+        working-directory: apps/exchange
+        run: pnpm exec playwright test --reporter=list
+        env:
+          CI: 'true'
+          E2E_LIVE: '1'
+          E2E_ACCOUNT: '1'
+          TEST_SEED: ${{ secrets.TEST_SEED }}
