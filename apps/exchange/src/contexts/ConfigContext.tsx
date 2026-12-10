@@ -1,42 +1,16 @@
-import { createContext, type ReactNode, useCallback, useContext, useMemo, useState } from 'react';
+import networkConfig from 'virtual:network-config';
+import { createContext, type ReactNode, useContext, useMemo } from 'react';
 import { config } from '@/config';
-import { logger } from '@/lib/logger';
 import { type ConfigContextType, type NetworkType } from '@/types/config';
-
-// Import network configurations
-import mainnetConfig from '../configs/mainnet.json';
-import stagenetConfig from '../configs/stagenet.json';
-import testnetConfig from '../configs/testnet.json';
 
 const ConfigContext = createContext<ConfigContextType | undefined>(undefined);
 
 /**
- * Network configuration map
- */
-const networkConfigs = {
-  mainnet: mainnetConfig,
-  stagenet: stagenetConfig,
-  testnet: testnetConfig,
-} as const;
-
-/**
  * ConfigProvider component
- * Provides network configuration from configs/mainnet.json merged with environment config
- * Supports dynamic network switching
+ * Provides this build's network configuration merged with environment config.
+ * There is one build per network, so the network cannot be switched at runtime.
  */
 export const ConfigProvider = ({ children }: { children: ReactNode }) => {
-  const [currentNetwork, setCurrentNetwork] = useState<NetworkType>(
-    (config.network as NetworkType) || 'testnet',
-  );
-
-  const networkConfig = networkConfigs[currentNetwork];
-
-  const handleSetNetwork = useCallback((network: NetworkType) => {
-    setCurrentNetwork(network);
-    // In a real app, you might want to reload the page or update API clients
-    logger.debug(`Network switched to: ${network}`);
-  }, []);
-
   const configValue: ConfigContextType = useMemo(() => {
     // Compute networkByte dynamically from current network code
     const networkByte = networkConfig.code.charCodeAt(0);
@@ -66,7 +40,7 @@ export const ConfigProvider = ({ children }: { children: ReactNode }) => {
       matcherUrl: networkConfig.matcher,
 
       // Network configuration
-      network: currentNetwork,
+      network: config.network as NetworkType,
       networkByte,
       networkCode: networkConfig.code,
       nodeListUrl: networkConfig.nodeList,
@@ -76,9 +50,6 @@ export const ConfigProvider = ({ children }: { children: ReactNode }) => {
       oracles: networkConfig.oracles,
       privacyUrl: networkConfig.privacyPolicy,
 
-      // Network switching function
-      setNetwork: handleSetNetwork,
-
       // Application URLs from network config
       supportUrl: networkConfig.support,
       termsUrl: networkConfig.termsAndConditions,
@@ -87,7 +58,7 @@ export const ConfigProvider = ({ children }: { children: ReactNode }) => {
       // Trading pairs from network config
       tradingPairs: (networkConfig.tradingPairs || []) as [string, string][],
     };
-  }, [currentNetwork, networkConfig, handleSetNetwork]);
+  }, []);
 
   return <ConfigContext.Provider value={configValue}>{children}</ConfigContext.Provider>;
 };
