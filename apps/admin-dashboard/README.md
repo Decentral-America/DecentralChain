@@ -395,8 +395,8 @@ The admin dashboard server needs a SEPARATE Sentry token in SOPS (read-only issu
 git add .
 git commit -m "feat(admin-dashboard): ..."
 git push origin main
-git tag admin-dashboard/v1.x.x
-git push origin admin-dashboard/v1.x.x
+git tag admin-dashboard/testnet/v1.x.x   # or stagenet / mainnet; a tag without a network is refused
+git push origin admin-dashboard/testnet/v1.x.x
 # → GitHub Actions: lint → typecheck → build Docker → Trivy scan → deploy to Newark
 # Takes ~10 min
 

@@ -91,6 +91,7 @@ async fn main() -> Result<()> {
                 "/metrics",
                 get(|State(height): State<Arc<AtomicU32>>| async move {
                     let height = height.load(Ordering::Relaxed);
+                    let redis_errors = publisher::error_metrics();
                     (
                         [("content-type", "text/plain; version=0.0.4")],
                         format!(
@@ -99,7 +100,8 @@ async fn main() -> Result<()> {
                              bps_up 1\n\
                              # HELP bps_last_synced_height Last blockchain height committed to Postgres.\n\
                              # TYPE bps_last_synced_height gauge\n\
-                             bps_last_synced_height {height}\n"
+                             bps_last_synced_height {height}\n\
+                             {redis_errors}"
                         ),
                     )
                 }),

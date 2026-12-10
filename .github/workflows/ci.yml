@@ -101,6 +101,9 @@ jobs:
           # Secret scanning is fast and does not benefit from DB caching.
           cache: 'false'
 
+      - name: Check the deploy network mapping
+        run: bash scripts/resolve-deploy-network.test.sh
+
       - name: Check module boundaries
         run: node scripts/check-boundaries.mjs
 
@@ -148,6 +151,10 @@ jobs:
         # it reaches npm. Packages not rebuilt in this run have no dist/ and are skipped.
         run: node scripts/check-dist-imports.mjs
 
+      - name: Check exchange _headers has a Content-Security-Policy (affected)
+        # ECO-129: fails when public/_headers loses its CSP. No build needed.
+        run: pnpm nx affected -t check-csp
+
       - name: Verify exchange security headers in the built output (affected)
         # Checks dist/_headers -- the file Cloudflare Pages actually serves -- not a source copy.
         run: pnpm nx affected -t verify-headers
@@ -163,7 +170,12 @@ jobs:
       - name: Test (affected)
         # ride:test runs sbt test (needs Java/sbt — tested by ride.yml)
         # @decentralchain/ride:test requires Scala.js fullLinkJS output (produced by ride.yml)
-        run: pnpm nx affected -t test --exclude=blockchain-postgres-sync,blst,crypto,curve25519,groth16,java-sdk,@decentralchain/ride,ride,transactions,e2e-blockchain
+        run: pnpm nx affected -t test --exclude=exchange,blockchain-postgres-sync,blst,crypto,curve25519,groth16,java-sdk,@decentralchain/ride,ride,transactions,e2e-blockchain
+
+      - name: Exchange unit tests with coverage (affected)
+        # ECO-139: vitest enforces coverage.thresholds only when coverage runs, so
+        # exchange is excluded from the plain test step and run here instead.
+        run: pnpm nx affected -t test:coverage --exclude='*,!exchange'
 
       - name: HTTP-level tests (affected)
         # data-service *.http.spec.ts drive the real router (vitest.http.config.ts);
@@ -280,21 +292,22 @@ jobs:
         # bypassing Nx's dependency graph — so every package exchange imports at
         # runtime must be pre-built here, not just node-api. List derived from
         # `pnpm nx graph` on the exchange project (its real deps, not a guess).
-        run: pnpm nx run-many -t build --projects=@decentralchain/assets-pairs-order,@decentralchain/bignumber,@decentralchain/browser-bus,@decentralchain/data-entities,@decentralchain/data-service-client,@decentralchain/node-api,@decentralchain/oracle-data,@decentralchain/signature-adapter,@decentralchain/transactions,@decentralchain/ts-lib-crypto
+        run: pnpm nx run-many -t build --projects=@decentralchain/amm,@decentralchain/assets-pairs-order,@decentralchain/bignumber,@decentralchain/browser-bus,@decentralchain/data-entities,@decentralchain/data-service-client,@decentralchain/node-api,@decentralchain/oracle-data,@decentralchain/signature-adapter,@decentralchain/transactions,@decentralchain/ts-lib-crypto
 
       - name: Install Playwright browsers
         run: |
           set -euo pipefail
           pnpm --filter e2e exec playwright install --with-deps chromium
-          pnpm --filter scanner exec playwright install --with-deps chromium
 
       - name: Derive NX SHAs
         uses: nrwl/nx-set-shas@afb73a62d26e41464e9254689e1fd6122ee683c1 # v5.0.1
 
       - name: Run E2E tests (affected)
-        run: pnpm nx affected -t e2e
+        # --parallel=1: the root smoke and the exchange suite both start a dev server on :3333.
+        run: pnpm nx affected -t e2e --parallel=1
         env:
           CI: 'true'
+          E2E_BROWSERS: chromium
 
       - name: Upload Playwright report
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

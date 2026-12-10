@@ -21,6 +21,25 @@ use base64::{Engine, engine::general_purpose::STANDARD as BASE64};
 use fred::clients::Pipeline;
 use fred::interfaces::{ClientLike, KeysInterface, PubsubInterface, SetsInterface};
 use fred::prelude::*;
+use std::sync::atomic::{AtomicU64, Ordering};
+
+/// Redis commands that failed (or could not be queued) since process start.
+static PUBLISH_ERRORS: AtomicU64 = AtomicU64::new(0);
+
+fn count_error() {
+    PUBLISH_ERRORS.fetch_add(1, Ordering::Relaxed);
+}
+
+/// Prometheus exposition of `bps_redis_publish_errors_total` (alert `BpsRedisPublishErrors`).
+#[must_use]
+pub fn error_metrics() -> String {
+    let errors = PUBLISH_ERRORS.load(Ordering::Relaxed);
+    format!(
+        "# HELP bps_redis_publish_errors_total Redis commands BPS failed to execute.\n\
+         # TYPE bps_redis_publish_errors_total counter\n\
+         bps_redis_publish_errors_total {errors}\n"
+    )
+}
 
 /// Prefix of a concrete state channel/key: `topic://state/{address}/{key}`.
 const STATE_PREFIX: &str = "topic://state/";
@@ -110,6 +129,7 @@ impl Publisher {
             let ops = match Self::queue_state_event(&pipeline, event).await {
                 Ok(ops) => ops,
                 Err(e) => {
+                    count_error();
                     tracing::warn!(channel = %event.channel, error = %e, "Redis pipeline build failed; continuing");
                     continue;
                 }
@@ -117,6 +137,7 @@ impl Publisher {
             let results = pipeline.try_all::<fred::types::Value>().await;
             for (op, result) in ops.iter().zip(results) {
                 if let Err(e) = result {
+                    count_error();
                     tracing::warn!(channel = %event.channel, op, error = %e, "Redis command failed; continuing");
                 }
             }
@@ -159,6 +180,7 @@ impl Publisher {
                     .publish::<i64, _, _>(channel, &event.value)
                     .await
                 {
+                    count_error();
                     tracing::warn!(channel = %channel, error = %e, "Redis tx PUBLISH failed; continuing");
                 }
             }
@@ -194,6 +216,14 @@ mod tests {
     use super::*;
 
     // ── value_to_json — happy-path and edge cases ─────────────────────────────
+
+    #[test]
+    fn error_metrics_exposes_the_counter() {
+        count_error();
+        let text = error_metrics();
+        assert!(text.contains("# TYPE bps_redis_publish_errors_total counter\n"));
+        assert!(text.contains("\nbps_redis_publish_errors_total 1\n"));
+    }
 
     // ── state_index_key ──────────────────────────────────────────────────────
 

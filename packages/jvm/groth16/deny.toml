@@ -55,6 +55,11 @@ ignore = [
   # RUSTSEC-2025-0055: owo-colors ANSI injection in logging.
   # Risk: owo-colors is NOT in production runtime; test tooling only.
   { id = "RUSTSEC-2025-0055", reason = "owo-colors not in production dependency tree; test tooling only" },
+
+  # No reachable fix: fastcrypto (latest 0.1.12) pins curve25519-dalek ^4.1.3 and elliptic-curve 0.13
+  # (crypto-bigint 0.5); the patched releases are curve25519-dalek 5.1.0 and crypto-bigint 0.7.6. Review by 2027-03-01.
+  { id = "RUSTSEC-2026-0387", reason = "timing side channel on secret integers; groth16 verification handles only public inputs" },
+  { id = "RUSTSEC-2026-0620", reason = "AVX-512 backend only, which curve25519-dalek 4.x enables solely on nightly; this library is built with stable" },
 ]
 
 [licenses]
