@@ -203,11 +203,12 @@ jobs:
         run: pnpm --filter './packages/**' run build
 
       # ── Test the exchange ─────────────────────────────────────────────────
-      # Run the full test suite with coverage before building. This gates manual
+      # Run the full test suite with coverage (thresholds in apps/exchange/vitest.config.ts
+      # fail the step) before building. This gates manual
       # deploys (workflow_dispatch) the same way CI gates PR merges — no broken
       # code can reach any environment, including testnet.
       - name: Test exchange
-        run: pnpm nx run exchange:test
+        run: pnpm nx run exchange:test:coverage
 
       # The DEX must open on markets that exist: configured asset ids are checked
       # against the network's node; matcher-sourced networks warn if nothing is listed.

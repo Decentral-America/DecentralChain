@@ -64,6 +64,11 @@
     }
   },
   "targetDefaults": {
+    "test:coverage": {
+      "cache": true,
+      "inputs": ["default", "^production"],
+      "outputs": ["{projectRoot}/coverage"]
+    },
     "biome-fix": {
       "cache": false
     },
