@@ -4,7 +4,7 @@
  * Every request to a chain host is answered from `<fixtures>/network.json`. A request with
  * no recording is aborted and fails the test, so a mocked project never reaches the network.
  * Re-record with `E2E_RECORD=1 playwright test --project=chromium --workers=1`.
- * The `live-testnet` project bypasses all of this.
+ * The `live-testnet` project bypasses all of this; it only adds the CORS header below.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { type BrowserContext, type Request, type Route, type TestInfo } from '@playwright/test';
@@ -69,6 +69,29 @@ async function capture(
   return hit;
 }
 
+/**
+ * The testnet node and matcher send CORS headers only to the deployed sites, so a suite
+ * served from localhost reads their answers as "Failed to fetch". Requests still go to
+ * testnet; only the response header the browser checks is added.
+ */
+async function allowLocalOrigin(context: BrowserContext): Promise<void> {
+  await context.route(
+    (url) => CHAIN_HOST.test(url.hostname),
+    async (route) => {
+      const origin = (await route.request().headerValue('origin')) ?? '*';
+      const response = await route.fetch();
+      await route.fulfill({
+        response,
+        headers: {
+          ...response.headers(),
+          'access-control-allow-credentials': 'true',
+          'access-control-allow-origin': origin,
+        },
+      });
+    },
+  );
+}
+
 export async function mockNetwork(
   context: BrowserContext,
   fixtureFile: string,
@@ -78,7 +101,9 @@ export async function mockNetwork(
   const overrides: Array<[RegExp, unknown]> = [];
   const mock: NetworkMock = { override: (pattern, json) => overrides.unshift([pattern, json]) };
   if (testInfo.project.name === LIVE_PROJECT) {
+    await allowLocalOrigin(context);
     await use(mock);
+    await context.unrouteAll({ behavior: 'ignoreErrors' });
     return;
   }
 
