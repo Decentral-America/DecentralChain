@@ -8,3 +8,7 @@
 # react-native's metro bundler CLI (metro-file-map -> micromatch), which the web apps never run. Remove when fixed. Review/expiry: 2027-03-01.
 GHSA-vfj7-8cjw-p6xm
 CVE-2026-93687
+
+# rsa 0.9.10 Marvin timing side channel (RUSTSEC-2023-0071, already waived in packages/jvm/groth16/deny.toml): fixed only in
+# 0.10.0, and fastcrypto pins rsa ^0.9.10. groth16 verification never performs RSA decryption. Review/expiry: 2027-03-01.
+CVE-2023-49092
