@@ -1,7 +1,7 @@
 /**
  * Tests for CopyButton component.
  *
- * Covers: default render, copy action, tooltip states, custom label.
+ * Covers: default render, copy action, hover text states, custom label.
  */
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { createElement } from 'react';
@@ -26,6 +26,11 @@ describe('CopyButton', () => {
     render(createElement(CopyButton, { label: 'Copy address', text: 'abc' }));
     const btn = screen.getByRole('button', { name: 'Copy address' });
     expect(btn).toBeDefined();
+  });
+
+  it('shows the label as hover text', () => {
+    render(createElement(CopyButton, { label: 'Copy address', text: 'abc' }));
+    expect(screen.getByRole('button').getAttribute('title')).toBe('Copy address');
   });
 
   it('changes aria-label to Copied after click', () => {

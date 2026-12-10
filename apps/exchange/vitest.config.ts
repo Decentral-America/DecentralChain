@@ -29,13 +29,16 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'json-summary', 'lcov'],
       thresholds: {
-        // Ratchet: raise after each sprint's new test coverage lands.
-        // Current baseline includes WsApiContext, useTransactionStream, useStateSubscription.
-        // Target: 70% per BULLETPROOF.md — increment per sprint, never decrease.
-        branches: 5,
-        functions: 4,
-        lines: 3,
-        statements: 5,
+        // Ratchet (ECO-139): global floors are the measured values rounded down.
+        // Raise them when coverage rises; never lower them.
+        branches: 22,
+        functions: 22,
+        lines: 25,
+        // Floors for the modules that move money. src/lib excludes data-service (above).
+        'src/features/swap/**': { lines: 30 },
+        'src/lib/**': { lines: 30 },
+        'src/services/**': { lines: 30 },
+        statements: 24,
       },
     },
     /**

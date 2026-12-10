@@ -38,3 +38,5 @@ ENTERPRISE_REFACTOR_COMPLETE.md
 # docs/ is intentionally NOT excluded here
 
 .env
+.lighthouseci/
+lighthouse-reports/
