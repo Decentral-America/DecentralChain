@@ -1866,6 +1866,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.3
+      minimatch:
+        specifier: '>=11.0.8 <12'
+        version: 11.0.12
       typedoc:
         specifier: 'catalog:'
         version: 0.28.20(typescript@6.0.3)
