@@ -372,8 +372,9 @@ describe('ECO-129 CSP hardening', () => {
     parseCsp(headersForPattern(parseHeadersFile(text), '/*').get('content-security-policy') ?? '');
 
   it('ships an enforcing CSP without unsafe-eval, unsafe-inline scripts, TradingView or TradingView hosts', () => {
-    expect(HEADERS).not.toMatch(/unsafe-eval|tradingview/);
-    expect(cspOf(HEADERS).get('script-src')).toEqual(["'self'", 'blob:']);
+    expect(HEADERS).not.toMatch(/'unsafe-eval'|tradingview/);
+    // 'wasm-unsafe-eval' lets the wallet crypto compile its WebAssembly; it does not allow eval().
+    expect(cspOf(HEADERS).get('script-src')).toEqual(["'self'", 'blob:', "'wasm-unsafe-eval'"]);
   });
 
   it('rejects a CSP that re-adds unsafe-eval', () => {
