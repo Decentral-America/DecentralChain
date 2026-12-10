@@ -8,5 +8,10 @@
     "body": "{\"success\":true,\"status\":\"SimpleResponse\",\"matcherPublicKey\":\"BEtB5b2kX8Yge4sb5RRbTUqd5Va8Ah8PhphowcW31z6Y\",\"matcherVersion\":\"0.0.0-112531217078236c49adbdfe9d969f8f89f14359\",\"priceAssets\":[],\"rates\":{\"DCC\":1},\"orderFee\":{\"dynamic\":{\"baseFee\":300000}},\"orderVersions\":[1,2,3],\"networkByte\":33}",
     "contentType": "application/json",
     "status": 200
+  },
+  "GET testnet-node.decentralchain.io/utils/time": {
+    "body": "{\"system\":1796256838464,\"NTP\":1796256838470}",
+    "contentType": "application/json",
+    "status": 200
   }
 }

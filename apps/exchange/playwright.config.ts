@@ -72,7 +72,7 @@ export default defineConfig({
   timeout: 30_000,
 
   use: {
-    /* All requests go through the dev server — port fixed in vite.config.ts */
+    /* All requests go to the preview server on the port fixed in vite.config.ts */
     baseURL: 'http://localhost:3333',
 
     headless: true,
@@ -90,12 +90,13 @@ export default defineConfig({
     video: 'retain-on-failure',
   },
 
-  /* Spin up the Vite dev server automatically */
+  // A production build (testnet config from .env.development): the dev server reloads pages when it
+  // optimizes dependencies mid-run, which fails tests at random with no retries (ECO-121).
   webServer: {
-    command: 'pnpm dev',
+    command: 'pnpm run e2e:serve',
     port: 3333,
     /* In CI always start fresh; locally reuse a running server */
     reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
+    timeout: 300_000,
   },
 });

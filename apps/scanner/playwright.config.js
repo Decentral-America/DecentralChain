@@ -42,15 +42,17 @@ export default defineConfig({
   webServer: externalBaseURL
     ? undefined
     : {
-        command: 'pnpm run dev --port 5173',
+        // Production build: the dev server reloads pages when it optimizes dependencies mid-run.
+        command: 'pnpm run build && pnpm run start',
         // The root loader defaults to mainnet; the suite runs against testnet URLs.
         env: {
           DCC_DATA_SERVICE_URL: 'https://testnet-data-service.decentralchain.io/v0',
           DCC_MATCHER_URL: 'https://testnet-matcher.decentralchain.io',
           DCC_NODE_URL: 'https://testnet-node.decentralchain.io',
+          PORT: '5173',
         },
         port: 5173,
         reuseExistingServer: !process.env.CI,
-        timeout: 60_000,
+        timeout: 300_000,
       },
 });

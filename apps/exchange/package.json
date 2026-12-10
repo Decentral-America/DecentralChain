@@ -111,6 +111,7 @@
     "bulletproof": "pnpm run lint:fix && pnpm run typecheck && pnpm run test",
     "bulletproof:check": "pnpm run lint:check && pnpm run typecheck && pnpm run test",
     "dev": "vite",
+    "e2e:serve": "vite build --mode development && vite preview --mode development --port 3333 --strictPort",
     "lint": "biome check .",
     "lint:check": "biome check .",
     "lint:fix": "biome check --write .",
