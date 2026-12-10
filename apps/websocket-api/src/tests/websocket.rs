@@ -736,11 +736,17 @@ async fn server_closes_connections_that_exceed_the_message_cap() {
     let padding = " ".repeat(MAX_WS_MESSAGE_BYTES - subscribe.len());
     let at_cap = subscribe + &padding;
     socket.send(Message::text(at_cap)).await.unwrap();
-    let reply = tokio::time::timeout(Duration::from_secs(5), socket.next())
-        .await
-        .unwrap()
-        .unwrap()
-        .unwrap();
+    // The server's first ping can arrive before the reply, so skip pings.
+    let reply = tokio::time::timeout(Duration::from_secs(5), async {
+        loop {
+            let message = socket.next().await.unwrap().unwrap();
+            if !message.to_text().unwrap().contains(r#""type":"ping""#) {
+                break message;
+            }
+        }
+    })
+    .await
+    .unwrap();
     assert!(reply.to_text().unwrap().contains("subscribed"), "{reply:?}");
 
     // One byte more closes the connection. The send itself may already see the reset.
