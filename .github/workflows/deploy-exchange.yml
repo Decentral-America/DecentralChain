@@ -395,10 +395,14 @@ jobs:
 
       - name: Verify live security headers
         if: needs.resolve.outputs.network == 'testnet'
+        env:
+          CSP_MODE: ${{ vars.EXCHANGE_CSP_MODE }}
         run: |
           set -euo pipefail
+          CSP_HEADER=content-security-policy
+          if [ "$CSP_MODE" = "report-only" ]; then CSP_HEADER=content-security-policy-report-only; fi
           HDRS=$(curl -sI --max-time 15 -H "Cache-Control: no-cache" "https://testnet.decentral.exchange/?cachebust=$(date +%s)")
-          for h in content-security-policy strict-transport-security x-frame-options x-robots-tag; do
+          for h in "$CSP_HEADER" strict-transport-security x-frame-options x-robots-tag; do
             if ! grep -qi "^${h}:" <<<"$HDRS"; then
               echo "::error::live response is missing ${h}"
               exit 1
@@ -408,10 +412,14 @@ jobs:
 
       - name: Verify live security headers (mainnet)
         if: needs.resolve.outputs.network == 'mainnet'
+        env:
+          CSP_MODE: ${{ vars.EXCHANGE_CSP_MODE }}
         run: |
           set -euo pipefail
+          CSP_HEADER=content-security-policy
+          if [ "$CSP_MODE" = "report-only" ]; then CSP_HEADER=content-security-policy-report-only; fi
           HDRS=$(curl -sI --max-time 15 -H "Cache-Control: no-cache" "https://decentral.exchange/?cachebust=$(date +%s)")
-          for h in content-security-policy strict-transport-security x-frame-options cross-origin-opener-policy; do
+          for h in "$CSP_HEADER" strict-transport-security x-frame-options cross-origin-opener-policy; do
             if ! grep -qi "^${h}:" <<<"$HDRS"; then
               echo "::error::live response is missing ${h}"
               exit 1
