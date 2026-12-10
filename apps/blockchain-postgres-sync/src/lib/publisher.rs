@@ -15,6 +15,8 @@
 //!     ws-api's `psubscribe("topic://*")` picks these up with no code changes.
 //!
 //! All Redis operations are fire-and-forget: failures are logged at WARN and skipped.
+//! Each command is bounded by a timeout and the client reconnects on its own, so a
+//! Redis outage costs the events published during it, never the indexing loop.
 
 use crate::proto::dcc::data_entry::Value;
 use base64::{Engine, engine::general_purpose::STANDARD as BASE64};
@@ -22,6 +24,13 @@ use fred::clients::Pipeline;
 use fred::interfaces::{ClientLike, KeysInterface, PubsubInterface, SetsInterface};
 use fred::prelude::*;
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::Duration;
+
+/// How long one Redis command may take before it is counted as failed.
+const COMMAND_TIMEOUT: Duration = Duration::from_secs(5);
+
+/// Upper bound of the exponential backoff between reconnection attempts.
+const MAX_RECONNECT_DELAY_MS: u32 = 5_000;
 
 /// Redis commands that failed (or could not be queued) since process start.
 static PUBLISH_ERRORS: AtomicU64 = AtomicU64::new(0);
@@ -107,7 +116,19 @@ impl Publisher {
             password: parsed.password,
             ..Config::default()
         };
-        let client = Builder::from_config(config).build()?;
+        // fred's defaults neither reconnect nor time commands out, so a publish issued after a
+        // lost connection stays pending forever and stalls the caller, the indexing loop.
+        let client = Builder::from_config(config)
+            .set_policy(ReconnectPolicy::new_exponential(
+                0, // retry without limit
+                100,
+                MAX_RECONNECT_DELAY_MS,
+                2,
+            ))
+            .with_performance_config(|performance| {
+                performance.default_command_timeout = COMMAND_TIMEOUT;
+            })
+            .build()?;
         client.init().await?;
         tracing::info!("Redis publisher connected");
         Ok(Self { client })
@@ -216,7 +237,6 @@ mod tests {
     use super::*;
     use std::sync::Arc;
     use std::sync::atomic::{AtomicBool, AtomicUsize};
-    use std::time::Duration;
     use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
     use tokio::net::{TcpListener, TcpStream};
 
