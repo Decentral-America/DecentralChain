@@ -1,4 +1,5 @@
 import { CheckCircle, Clock, ExternalLink } from 'lucide-react';
+import { useT } from '@/components/contexts/LanguageContext';
 import CopyButton from '@/components/shared/CopyButton';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -30,6 +31,7 @@ function formatTs(ms: number): string {
 }
 
 export function MassTransferFeed() {
+  const t = useT();
   const { data: txs, isLoading } = useMassTransferFeed();
 
   return (
@@ -37,7 +39,7 @@ export function MassTransferFeed() {
       <CardHeader className="pb-3 flex-shrink-0">
         <CardTitle className="flex items-center gap-2 text-base">
           <Clock className="w-4 h-4 text-blue-500" />
-          Mass Transfer Feed
+          {t('uiMassTransferFeed')}
           {txs && (
             <Badge variant="secondary" className="ml-auto">
               {txs.length}
@@ -49,11 +51,11 @@ export function MassTransferFeed() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="text-xs">Tx Hash</TableHead>
-              <TableHead className="text-xs">Time</TableHead>
-              <TableHead className="text-xs">Sender</TableHead>
-              <TableHead className="text-xs text-right">Recipients</TableHead>
-              <TableHead className="text-xs text-right">Total</TableHead>
+              <TableHead className="text-xs">{t('uiTxHash')}</TableHead>
+              <TableHead className="text-xs">{t('uiTime')}</TableHead>
+              <TableHead className="text-xs">{t('sender')}</TableHead>
+              <TableHead className="text-xs text-right">{t('uiRecipients')}</TableHead>
+              <TableHead className="text-xs text-right">{t('uiTotal')}</TableHead>
               <TableHead className="text-xs w-8"></TableHead>
             </TableRow>
           </TableHeader>
@@ -71,7 +73,7 @@ export function MassTransferFeed() {
             ) : !txs || txs.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={6} className="text-center text-muted-foreground py-12 text-sm">
-                  No mass transfers found. Polling every 5s…
+                  {t('uiNoMassTransfersFoundPolling')}
                 </TableCell>
               </TableRow>
             ) : (
@@ -84,7 +86,7 @@ export function MassTransferFeed() {
                   <TableCell>
                     <div className="flex items-center gap-1">
                       <code className="text-xs font-mono">{truncate(tx.id, 6)}</code>
-                      <CopyButton text={tx.id} label="Copy tx ID" />
+                      <CopyButton text={tx.id} label={t('uiCopyTxId2')} />
                     </div>
                   </TableCell>
                   <TableCell className="text-xs text-muted-foreground whitespace-nowrap">

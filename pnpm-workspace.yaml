@@ -7,6 +7,7 @@ packages:
   - 'packages/e2e-blockchain'
   - 'apps/*'
   - 'e2e'
+  - 'tools/typedoc'
 
 catalog:
   '@arethetypeswrong/cli': 0.18.5
@@ -34,6 +35,7 @@ catalog:
   publint: 0.3.24
   size-limit: 14.1.0
   tsdown: 0.23.0
+  typedoc: 0.28.20
   vitest: 4.1.12
 
 # pnpm v11: non-auth .npmrc settings are ignored; declare them here instead.

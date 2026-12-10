@@ -1,7 +1,7 @@
 /**
  * Exchange — settings spec.
  */
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/network.fixture';
 import { SettingsPage } from '../page-objects/SettingsPage';
 
 test.describe('Settings page', () => {

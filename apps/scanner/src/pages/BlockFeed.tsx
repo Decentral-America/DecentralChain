@@ -10,7 +10,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { fetchBlockAt, fetchBlockHeadersSeq, type IBlock, type IBlockHeader } from '@/lib/api';
 import { logError, logWarn } from '@/lib/error-logger';
 import { pageMeta } from '@/lib/page-meta';
-import { txTypeName } from '@/lib/transactionTypes';
+import { txTypeLabel } from '@/lib/transactionTypes';
 import { createPageUrl } from '@/utils';
 import { useLanguage } from '../components/contexts/LanguageContext'; // Added import
 import CopyButton from '../components/shared/CopyButton';
@@ -197,7 +197,7 @@ export default function BlockFeed() {
                           <code className="min-w-0 break-all text-xs bg-muted px-2 py-1 rounded">
                             {truncate(block.id, 16)}
                           </code>
-                          <CopyButton text={block.id} label="Copy block ID" />
+                          <CopyButton text={block.id} label={t('uiCopyBlockId')} />
                         </div>
                       </div>
                       <div>
@@ -290,7 +290,7 @@ function TransactionList({ blockHeight }: { blockHeight: number }): ReactElement
             <div className="flex-1 min-w-0">
               <code className="text-xs font-mono truncate block">{truncate(tx.id, 20)}</code>
               <p className="text-xs text-muted-foreground mt-1">
-                {t('type')}: {txTypeName(tx.type)}
+                {t('type')}: {txTypeLabel(t, tx.type)}
               </p>
             </div>
             {tx.fee && (

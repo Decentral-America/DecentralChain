@@ -144,7 +144,8 @@ export default function Node() {
           {statusLoading ? (
             <Skeleton className="h-96 w-full" />
           ) : (
-            <pre className="bg-muted p-4 rounded-lg overflow-x-auto text-xs">
+            // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable regions must be reachable by keyboard
+            <pre className="bg-muted p-4 rounded-lg overflow-x-auto text-xs" tabIndex={0}>
               {JSON.stringify({ status, version }, null, 2)}
             </pre>
           )}

@@ -10,11 +10,13 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { useT } from '@/components/contexts/LanguageContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useBlockTimings } from '../hooks/useBlockTimings';
 
 export function PerformanceCharts() {
+  const t = useT();
   const { data: timings, isLoading } = useBlockTimings();
 
   const tpsData = timings.map((t) => ({
@@ -34,7 +36,7 @@ export function PerformanceCharts() {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-base">
             <Zap className="w-4 h-4 text-purple-500" />
-            TPS (tx / block time) — last 20 blocks
+            {t('uiTpsTxBlockTimeLast')}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -66,7 +68,7 @@ export function PerformanceCharts() {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-base">
             <BarChart3 className="w-4 h-4 text-orange-500" />
-            Block Time (ms) — last 20 blocks
+            {t('uiBlockTimeMsLast20')}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -78,8 +80,13 @@ export function PerformanceCharts() {
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="height" tick={{ fontSize: 10 }} tickFormatter={(v) => `${v}`} />
                 <YAxis tick={{ fontSize: 10 }} unit="ms" />
-                <Tooltip formatter={(v) => [`${v} ms`, 'Block time']} />
-                <Bar dataKey="blockTimeMs" fill="#f97316" name="Block time" radius={[2, 2, 0, 0]} />
+                <Tooltip formatter={(v) => [`${v} ms`, t('uiBlockTime')]} />
+                <Bar
+                  dataKey="blockTimeMs"
+                  fill="#f97316"
+                  name={t('uiBlockTime')}
+                  radius={[2, 2, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           )}

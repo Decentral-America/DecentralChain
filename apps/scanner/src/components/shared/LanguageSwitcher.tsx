@@ -4,13 +4,15 @@ import { Button } from '@/components/ui/button';
 import { type Language } from '@/types';
 
 interface LanguageSwitcherProps {
+  /** Accessible name of the trigger, already translated. */
+  label?: string;
   language: Language;
   onChange: (language: Language) => void;
 }
 
-const OPTIONS: { code: Language; label: string }[] = [
-  { code: 'en', label: '🇺🇸 English' },
-  { code: 'es', label: '🇪🇸 Español' },
+const OPTIONS: { code: Language; flag: string; name: string }[] = [
+  { code: 'en', flag: '🇺🇸', name: 'English' },
+  { code: 'es', flag: '🇪🇸', name: 'Español' },
 ];
 
 /**
@@ -18,6 +20,7 @@ const OPTIONS: { code: Language; label: string }[] = [
  * libraries out of the initial bundle (PERF-04).
  */
 export default function LanguageSwitcher({
+  label = 'Change language',
   language,
   onChange,
 }: LanguageSwitcherProps): React.ReactElement {
@@ -46,7 +49,7 @@ export default function LanguageSwitcher({
     <div ref={rootRef} className="relative">
       <Button variant="ghost" size="icon" aria-expanded={open} onClick={() => setOpen(!open)}>
         <Languages className="w-5 h-5" aria-hidden="true" />
-        <span className="sr-only">Change language</span>
+        <span className="sr-only">{label}</span>
       </Button>
       {open && (
         <div className="absolute right-0 top-full z-50 mt-1 min-w-32 rounded-md border bg-popover p-1 text-popover-foreground shadow-md">
@@ -63,7 +66,7 @@ export default function LanguageSwitcher({
                 setOpen(false);
               }}
             >
-              {option.label}
+              <span aria-hidden="true">{option.flag}</span> {option.name}
             </button>
           ))}
         </div>

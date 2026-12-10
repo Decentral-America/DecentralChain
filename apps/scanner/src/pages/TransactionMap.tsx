@@ -534,7 +534,7 @@ export default function TransactionMap() {
             <Label htmlFor="treatAsNative">{t('treatAsNativeLabel')}</Label>
           </div>
 
-          <div className="flex gap-3 pt-4">
+          <div className="flex flex-wrap gap-3 pt-4">
             <Button
               onClick={buildGraph}
               disabled={ui.loading || !form.rootAddress.trim()}

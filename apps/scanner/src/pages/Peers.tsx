@@ -140,7 +140,7 @@ export default function Peers() {
               <TableHead>{t('declaredAddress')}</TableHead>
               <TableHead>{t('nodeName')}</TableHead>
               <TableHead>{t('country')}</TableHead>
-              <TableHead>Green Host</TableHead>
+              <TableHead>{t('uiGreenHost')}</TableHead>
               <TableHead>{t('lastSeen')}</TableHead>
             </TableRow>
           </TableHeader>
@@ -214,11 +214,11 @@ export default function Peers() {
                         green.green ? (
                           <Badge className="bg-success/10 text-success gap-1">
                             <Leaf className="w-3 h-3" />
-                            Green
+                            {t('uiGreen')}
                           </Badge>
                         ) : (
                           <Badge variant="secondary" className="gap-1">
-                            Standard
+                            {t('uiStandard')}
                           </Badge>
                         )
                       ) : peerGeo?.isLoading ? (

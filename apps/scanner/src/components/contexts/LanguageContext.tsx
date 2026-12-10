@@ -1,9 +1,26 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { logWarn } from '@/lib/error-logger';
 import { type Language, type LanguageContextValue } from '@/types';
 import { translations } from '../utils/translations';
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
+
+type Translate = LanguageContextValue['t'];
+
+function translate(
+  language: Language,
+  key: string,
+  params?: Record<string, string | number>,
+): string {
+  const message = translations[language]?.[key] || translations.en[key] || key;
+  if (!params) return message;
+
+  return Object.entries(params).reduce((acc, [paramKey, value]) => {
+    return acc.replaceAll(`{${paramKey}}`, String(value));
+  }, message);
+}
+
+const englishT: Translate = (key, params) => translate('en', key, params);
 
 export const LanguageProvider = ({
   children,
@@ -38,14 +55,12 @@ export const LanguageProvider = ({
     }
   };
 
-  const t = (key: string, params?: Record<string, string | number>): string => {
-    const message = translations[language]?.[key] || key;
-    if (!params) return message;
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
-    return Object.entries(params).reduce((acc, [paramKey, value]) => {
-      return acc.replaceAll(`{${paramKey}}`, String(value));
-    }, message);
-  };
+  // Stable per language, so it is safe in hook dependency lists.
+  const t = useCallback<Translate>((key, params) => translate(language, key, params), [language]);
 
   return (
     <LanguageContext.Provider value={{ changeLanguage, language, t }}>
@@ -61,3 +76,11 @@ export const useLanguage = (): LanguageContextValue => {
   }
   return context;
 };
+
+/**
+ * Translator for shared components that may render outside the provider (error screens,
+ * isolated tests): falls back to English there instead of throwing like useLanguage.
+ */
+export const useT = (): Translate => useContext(LanguageContext)?.t ?? englishT;
+
+export const useLanguageCode = (): Language => useContext(LanguageContext)?.language ?? 'en';

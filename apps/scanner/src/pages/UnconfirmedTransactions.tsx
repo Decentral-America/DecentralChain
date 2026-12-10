@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/table';
 import { fetchUnconfirmedTransactions } from '@/lib/api';
 import { pageMeta } from '@/lib/page-meta';
-import { txTypeName } from '@/lib/transactionTypes';
+import { txTypeLabel } from '@/lib/transactionTypes';
 import { createPageUrl } from '@/utils';
 import { useLanguage } from '../components/contexts/LanguageContext';
 import CopyButton from '../components/shared/CopyButton';
@@ -144,7 +144,7 @@ export default function UnconfirmedTransactions() {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge variant="secondary">{txTypeName(tx.type)}</Badge>
+                        <Badge variant="secondary">{txTypeLabel(t, tx.type)}</Badge>
                       </TableCell>
                       <TableCell>
                         {tx.sender ? (
