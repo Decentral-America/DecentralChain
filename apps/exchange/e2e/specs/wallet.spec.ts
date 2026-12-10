@@ -1,7 +1,7 @@
 /**
  * Exchange — wallet spec.
  */
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/network.fixture';
 import { WalletPage } from '../page-objects/WalletPage';
 
 async function expectWalletRouteResponds(

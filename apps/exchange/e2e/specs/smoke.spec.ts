@@ -4,7 +4,7 @@
  * Validates that every route returns <500, renders a non-empty body,
  * and that the landing page has no unhandled JS errors.
  */
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/network.fixture';
 
 async function expectPageLoads(page: import('@playwright/test').Page, path: string): Promise<void> {
   const response = await page.goto(path);

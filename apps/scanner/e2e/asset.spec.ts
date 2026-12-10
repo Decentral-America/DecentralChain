@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/network.fixture';
 
 test.describe('Asset page', () => {
   test('asset page loads without crash', async ({ page }) => {

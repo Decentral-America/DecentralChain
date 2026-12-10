@@ -1,7 +1,7 @@
 /**
  * Exchange — landing page spec.
  */
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/network.fixture';
 import { LandingPage } from '../page-objects/LandingPage';
 
 test.describe('Landing page', () => {

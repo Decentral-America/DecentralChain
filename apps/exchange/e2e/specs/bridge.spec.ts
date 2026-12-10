@@ -1,7 +1,7 @@
 /**
  * Exchange — bridge spec.
  */
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/network.fixture';
 
 test.describe('Bridge page', () => {
   test('/desktop/bridge responds without server error', async ({ page }) => {

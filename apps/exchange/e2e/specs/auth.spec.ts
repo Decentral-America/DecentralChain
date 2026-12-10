@@ -1,7 +1,7 @@
 /**
  * Exchange — auth flow spec.
  */
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/network.fixture';
 import { AuthPage, PHRASE_LENGTH, WIZARD_STEPS } from '../page-objects/AuthPage';
 
 /**

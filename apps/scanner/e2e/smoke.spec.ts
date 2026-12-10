@@ -11,7 +11,7 @@
  * (loading states, table headers, tab buttons) rather than live chain
  * values, so tests pass in CI without a real node connection.
  */
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/network.fixture';
 
 // ── helpers ────────────────────────────────────────────────────────────────
 

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/network.fixture';
 import { criticalA11yViolations } from './helpers/a11y';
 import { expectNoHorizontalScroll } from './helpers/layout';
 import { pageRoutes } from './helpers/routes';
