@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { AlertCircle, BarChart3, Coins, Search, TrendingUp, Users } from 'lucide-react';
+import { AlertCircle, BarChart3, Coins, Loader2, Search, TrendingUp, Users } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { data, Link, useLoaderData, useNavigate, useSearchParams } from 'react-router';
 import {
@@ -418,10 +418,9 @@ function AssetActivityWidget() {
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-center py-16">
-            <img
-              src="https://i.imgur.com/MsLURjt.gif"
-              alt="Loading..."
-              className="w-32 h-32 object-contain"
+            <Loader2
+              className="w-12 h-12 animate-spin text-muted-foreground"
+              aria-label="Loading..."
             />
           </div>
         </CardContent>
