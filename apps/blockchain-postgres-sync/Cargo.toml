@@ -153,7 +153,7 @@ significant_drop_tightening = "warn"
 # Property testing
 proptest = "1.11.0"
 # Tokio test runtime
-tokio = { version = "1.53.1", features = ["macros", "rt-multi-thread", "test-util"] }
+tokio = { version = "1.53.1", features = ["macros", "rt-multi-thread", "test-util", "net", "io-util"] }
 # Integration-test helpers: spin up a real PostgreSQL container for each test
 # HELD at 0.27: testcontainers-modules 0.15.0 (latest) requires testcontainers ^0.27;
 # 0.28 would pull two incompatible copies (the Postgres image impls the 0.27 Image trait).

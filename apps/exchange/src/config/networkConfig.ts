@@ -1,17 +1,14 @@
 /**
  * NetworkConfig Service
  *
- * Build-time network-aware configuration singleton. Reads from the correct
- * per-network JSON (mainnet/testnet/stagenet) based on the VITE_NETWORK env var,
- * which is statically replaced by Vite at build time. Dead branches are tree-shaken.
+ * Build-time network-aware configuration singleton. Reads the one per-network
+ * JSON (mainnet/testnet/stagenet) selected by VITE_NETWORK at build time.
  *
  * All accessors are read-only. Use this for non-React code (token filters, data-service
- * init, etc.). React components should use ConfigContext for runtime network switching.
+ * init, etc.). React components should use ConfigContext.
  */
 
-import mainnetConfigJson from '../configs/mainnet.json';
-import stagenetConfigJson from '../configs/stagenet.json';
-import testnetConfigJson from '../configs/testnet.json';
+import rawJson from 'virtual:network-config';
 import {
   type GatewayAssetConfig,
   type MainnetConfig,
@@ -21,18 +18,9 @@ import {
   type TradingPair,
 } from './types';
 
-// Select config at build time from VITE_NETWORK (statically replaced by Vite).
+// The build carries only its own network's config (scripts/networkConfigPlugin.js).
 // Testnet and stagenet have a subset of mainnet fields — cast gateway to the
-// typed map shape since those networks use a placeholder string URL at build time.
-const VITE_NETWORK = import.meta.env.VITE_NETWORK ?? 'testnet';
-
-const rawJson =
-  VITE_NETWORK === 'testnet'
-    ? testnetConfigJson
-    : VITE_NETWORK === 'stagenet'
-      ? stagenetConfigJson
-      : mainnetConfigJson;
-
+// typed map shape since those networks use a placeholder string URL.
 const _config = {
   ...rawJson,
   assets: rawJson.assets as Record<string, string>,
