@@ -6,13 +6,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Table,
@@ -348,19 +341,20 @@ export default function Address() {
                           onChange={(e) => setTxSearchTerm(e.target.value)}
                         />
                       </div>
-                      <Select value={txTypeFilter} onValueChange={setTxTypeFilter}>
-                        <SelectTrigger className="w-32">
-                          <SelectValue placeholder={t('type')} />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">{t('allTypes')}</SelectItem>
-                          {transactionTypes.map((type) => (
-                            <SelectItem key={type} value={type}>
-                              {type}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      {/* Native select: a popup library would double this page's own script (PERF-04). */}
+                      <select
+                        aria-label={t('type')}
+                        className="h-9 w-40 rounded-md border border-input bg-background px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                        value={txTypeFilter}
+                        onChange={(e) => setTxTypeFilter(e.target.value)}
+                      >
+                        <option value="all">{t('allTypes')}</option>
+                        {transactionTypes.map((type) => (
+                          <option key={type} value={type}>
+                            {type}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                   </div>
                 </CardHeader>
