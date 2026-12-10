@@ -19,6 +19,8 @@ const mobileGrepInvert = [...grepInvert, ...(process.env.CI ? [/@mobile-known/] 
  * only on failure to keep CI artifacts small.
  */
 export default defineConfig({
+  /* Routes are lazy chunks, slow to arrive on a busy runner */
+  expect: { timeout: 20_000 },
   /* Fail the build on CI if a test is accidentally left in .only mode */
   forbidOnly: !!process.env.CI,
 
@@ -68,8 +70,8 @@ export default defineConfig({
   /* Directory containing all spec files */
   testDir: './e2e',
 
-  /* Per-test timeout */
-  timeout: 30_000,
+  /* Per-test timeout: signed-in tests walk the whole wallet wizard */
+  timeout: 90_000,
 
   use: {
     /* All requests go to the preview server on the port fixed in vite.config.ts */
