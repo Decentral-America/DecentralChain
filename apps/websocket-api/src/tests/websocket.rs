@@ -681,3 +681,83 @@ async fn multitopic_subscribes_are_rate_limited_per_connection() {
     .await;
     assert_eq!(v["type"], "subscribed", "got: {v}");
 }
+
+/// The real server route (`server::start`) caps inbound messages: one at the cap is answered, one
+/// byte over closes the connection.
+#[tokio::test]
+async fn server_closes_connections_that_exceed_the_message_cap() {
+    use crate::server::{self, MAX_WS_MESSAGE_BYTES, ServerOptions};
+    use futures::{SinkExt, StreamExt};
+    use tokio_tungstenite::tungstenite::Message;
+
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let (shutdown_tx, _shutdown_rx) = mpsc::channel::<()>(1);
+    let (stop_tx, server_fut) = server::start(
+        port,
+        Arc::new(MockRepo::default()),
+        Arc::new(Sharded::new(4)),
+        Arc::new(Topics::default()),
+        ServerOptions {
+            client_ping_interval: Duration::from_secs(3600),
+            client_ping_failures_threshold: 3,
+            max_connections: 10,
+            max_connections_per_ip: 10,
+            max_subscriptions_per_client: 100,
+            max_indirect_subtopics_per_client: 100,
+            multitopic_resolve_concurrency: 1,
+        },
+        shutdown_tx,
+    );
+    let server = tokio::spawn(server_fut);
+
+    let url = format!("ws://127.0.0.1:{port}/ws");
+    let mut attempts = 0;
+    let mut socket = loop {
+        match tokio_tungstenite::connect_async(url.as_str()).await {
+            Ok((socket, _)) => break socket,
+            Err(e) => {
+                attempts += 1;
+                assert!(attempts < 200, "server did not start: {e}");
+                tokio::time::sleep(Duration::from_millis(10)).await;
+            }
+        }
+    };
+
+    // A valid subscribe padded with whitespace to exactly the cap is still served.
+    let subscribe = json!({
+        "type": "subscribe",
+        "topic": "topic://state/3MNXvMCn9FxPPjc4oe9oRGUSMDBXoQvUAdr/test_key"
+    })
+    .to_string();
+    let padding = " ".repeat(MAX_WS_MESSAGE_BYTES - subscribe.len());
+    let at_cap = subscribe + &padding;
+    socket.send(Message::text(at_cap)).await.unwrap();
+    let reply = tokio::time::timeout(Duration::from_secs(5), socket.next())
+        .await
+        .unwrap()
+        .unwrap()
+        .unwrap();
+    assert!(reply.to_text().unwrap().contains("subscribed"), "{reply:?}");
+
+    // One byte more closes the connection. The send itself may already see the reset.
+    let _ = socket
+        .send(Message::text("x".repeat(MAX_WS_MESSAGE_BYTES + 1)))
+        .await;
+    let closed = tokio::time::timeout(Duration::from_secs(5), async {
+        loop {
+            match socket.next().await {
+                None | Some(Err(_)) | Some(Ok(Message::Close(_))) => break,
+                Some(Ok(_)) => {}
+            }
+        }
+    })
+    .await;
+    assert!(closed.is_ok(), "an oversized message must close the connection");
+
+    let _ = stop_tx.send(());
+    server.abort();
+}
