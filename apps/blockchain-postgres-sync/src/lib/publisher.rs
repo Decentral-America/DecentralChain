@@ -15,6 +15,8 @@
 //!     ws-api's `psubscribe("topic://*")` picks these up with no code changes.
 //!
 //! All Redis operations are fire-and-forget: failures are logged at WARN and skipped.
+//! Each command is bounded by a timeout and the client reconnects on its own, so a
+//! Redis outage costs the events published during it, never the indexing loop.
 
 use crate::proto::dcc::data_entry::Value;
 use base64::{Engine, engine::general_purpose::STANDARD as BASE64};
@@ -22,6 +24,13 @@ use fred::clients::Pipeline;
 use fred::interfaces::{ClientLike, KeysInterface, PubsubInterface, SetsInterface};
 use fred::prelude::*;
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::Duration;
+
+/// How long one Redis command may take before it is counted as failed.
+const COMMAND_TIMEOUT: Duration = Duration::from_secs(5);
+
+/// Upper bound of the exponential backoff between reconnection attempts.
+const MAX_RECONNECT_DELAY_MS: u32 = 5_000;
 
 /// Redis commands that failed (or could not be queued) since process start.
 static PUBLISH_ERRORS: AtomicU64 = AtomicU64::new(0);
@@ -107,7 +116,19 @@ impl Publisher {
             password: parsed.password,
             ..Config::default()
         };
-        let client = Builder::from_config(config).build()?;
+        // fred's defaults neither reconnect nor time commands out, so a publish issued after a
+        // lost connection stays pending forever and stalls the caller, the indexing loop.
+        let client = Builder::from_config(config)
+            .set_policy(ReconnectPolicy::new_exponential(
+                0, // retry without limit
+                100,
+                MAX_RECONNECT_DELAY_MS,
+                2,
+            ))
+            .with_performance_config(|performance| {
+                performance.default_command_timeout = COMMAND_TIMEOUT;
+            })
+            .build()?;
         client.init().await?;
         tracing::info!("Redis publisher connected");
         Ok(Self { client })
@@ -214,6 +235,139 @@ pub fn value_to_json(value: Option<&Value>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::Arc;
+    use std::sync::atomic::{AtomicBool, AtomicUsize};
+    use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
+    use tokio::net::{TcpListener, TcpStream};
+
+    // ── Redis outages ─────────────────────────────────────────────────────────
+    // A publish must never block the consumer loop: on testnet, 2026-12-10, a Redis
+    // restart left the next PUBLISH pending forever and indexing stopped for 12 h.
+
+    /// Minimal RESP server: answers every command, or none while `mute` is set.
+    struct FakeRedis {
+        publishes: Arc<AtomicUsize>,
+        mute: Arc<AtomicBool>,
+        accept: tokio::task::JoinHandle<()>,
+    }
+
+    impl FakeRedis {
+        async fn start(port: u16) -> (Self, u16) {
+            let listener = TcpListener::bind(("127.0.0.1", port)).await.expect("bind");
+            let port = listener.local_addr().expect("local addr").port();
+            let publishes = Arc::new(AtomicUsize::new(0));
+            let mute = Arc::new(AtomicBool::new(false));
+            let (seen, muted) = (publishes.clone(), mute.clone());
+            let accept = tokio::spawn(async move {
+                // Dropped with this task, which closes every open connection.
+                let mut connections = tokio::task::JoinSet::new();
+                while let Ok((socket, _)) = listener.accept().await {
+                    connections.spawn(Self::serve(socket, seen.clone(), muted.clone()));
+                }
+            });
+            let server = Self {
+                publishes,
+                mute,
+                accept,
+            };
+            (server, port)
+        }
+
+        async fn serve(socket: TcpStream, publishes: Arc<AtomicUsize>, mute: Arc<AtomicBool>) {
+            let (read, mut write) = socket.into_split();
+            let mut lines = BufReader::new(read).lines();
+            while let Ok(Some(header)) = lines.next_line().await {
+                let Some(args) = header
+                    .strip_prefix('*')
+                    .and_then(|n| n.parse::<usize>().ok())
+                else {
+                    return;
+                };
+                let mut command = Vec::with_capacity(args);
+                for _ in 0..args {
+                    let _length = lines.next_line().await;
+                    let Ok(Some(arg)) = lines.next_line().await else {
+                        return;
+                    };
+                    command.push(arg.to_ascii_uppercase());
+                }
+                if mute.load(Ordering::SeqCst) {
+                    continue;
+                }
+                let reply: &[u8] = match command.first().map(String::as_str) {
+                    Some("PING") => b"+PONG\r\n",
+                    Some("PUBLISH") => {
+                        publishes.fetch_add(1, Ordering::SeqCst);
+                        b":0\r\n"
+                    }
+                    Some("SADD") => b":1\r\n",
+                    _ => b"+OK\r\n",
+                };
+                if write.write_all(reply).await.is_err() {
+                    return;
+                }
+            }
+        }
+
+        async fn stop(self) {
+            self.accept.abort();
+            let _ = self.accept.await;
+        }
+    }
+
+    fn one_tx() -> Vec<TxEvent> {
+        vec![TxEvent {
+            channels: vec!["topic://transactions?type=all&address=3MA".to_owned()],
+            value: "{}".to_owned(),
+        }]
+    }
+
+    async fn publisher_for(port: u16) -> Publisher {
+        Publisher::new(&format!("redis://127.0.0.1:{port}"))
+            .await
+            .expect("connect to the fake server")
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn publish_returns_and_recovers_after_redis_restarts() {
+        let (server, port) = FakeRedis::start(0).await;
+        let publisher = publisher_for(port).await;
+        publisher.publish_tx_batch(&one_tx()).await;
+        assert_eq!(server.publishes.load(Ordering::SeqCst), 1);
+
+        server.stop().await;
+        tokio::time::timeout(
+            Duration::from_secs(15),
+            publisher.publish_tx_batch(&one_tx()),
+        )
+        .await
+        .expect("a publish during an outage must return");
+
+        let (restarted, _) = FakeRedis::start(port).await;
+        tokio::time::timeout(Duration::from_secs(30), async {
+            while restarted.publishes.load(Ordering::SeqCst) == 0 {
+                publisher.publish_tx_batch(&one_tx()).await;
+                tokio::time::sleep(Duration::from_millis(200)).await;
+            }
+        })
+        .await
+        .expect("publishing must resume once Redis is back");
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn publish_returns_when_redis_stops_replying() {
+        let (server, port) = FakeRedis::start(0).await;
+        let publisher = publisher_for(port).await;
+        server.mute.store(true, Ordering::SeqCst);
+
+        let events = vec![DataEntryEvent {
+            channel: "topic://state/3MA/key".to_owned(),
+            value: "1".to_owned(),
+        }];
+        tokio::time::timeout(Duration::from_secs(15), publisher.publish_batch(&events))
+            .await
+            .expect("a publish to a stalled Redis must return");
+    }
 
     // ── value_to_json — happy-path and edge cases ─────────────────────────────
 
