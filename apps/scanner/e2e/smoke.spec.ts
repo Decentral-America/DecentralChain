@@ -34,8 +34,8 @@ test.describe('Navigation', () => {
     const menuButton = page.getByRole('button', { name: 'Toggle navigation menu' });
     if (await menuButton.isVisible()) {
       await expect(async () => {
-        if ((await menuButton.getAttribute('aria-expanded')) !== 'true') await menuButton.click();
-        await expect(menuButton).toHaveAttribute('aria-expanded', 'true', { timeout: 1000 });
+        if (!(await page.getByRole('dialog').isVisible())) await menuButton.click();
+        await expect(page.getByRole('dialog')).toBeVisible({ timeout: 1000 });
       }).toPass();
     }
 

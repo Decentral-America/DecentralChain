@@ -8,6 +8,7 @@
  * and refreshes every 30 seconds.
  */
 import { useEffect, useState } from 'react';
+import { useLanguageCode } from '@/components/contexts/LanguageContext';
 import { fromUnix, timeAgo } from '@/components/utils/formatters';
 
 interface ClientTimeAgoProps {
@@ -16,14 +17,15 @@ interface ClientTimeAgoProps {
 }
 
 export function ClientTimeAgo({ timestamp, className }: ClientTimeAgoProps) {
+  const language = useLanguageCode();
   const [relative, setRelative] = useState<string | null>(null);
 
   useEffect(() => {
     if (!timestamp) return;
-    setRelative(timeAgo(timestamp));
-    const id = setInterval(() => setRelative(timeAgo(timestamp)), 30_000);
+    setRelative(timeAgo(timestamp, language));
+    const id = setInterval(() => setRelative(timeAgo(timestamp, language)), 30_000);
     return () => clearInterval(id);
-  }, [timestamp]);
+  }, [timestamp, language]);
 
   // Before hydration: render absolute time so server HTML matches.
   // After hydration: render relative time.
