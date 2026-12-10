@@ -261,6 +261,9 @@ jobs:
       # The network is passed explicitly so an unset VITE_NETWORK cannot ship
       # headers (or indexing policy) for the wrong network.
       - name: Verify security headers in dist/_headers
+        env:
+          # Must match the build, or a Report-Only dist/_headers is rejected.
+          VITE_CSP_MODE: ${{ vars.EXCHANGE_CSP_MODE }}
         run: node apps/exchange/scripts/verifyHeaders.js apps/exchange/dist/_headers "${{ needs.resolve.outputs.network }}"
 
       # ── Deploy to Cloudflare Pages ────────────────────────────────────────
