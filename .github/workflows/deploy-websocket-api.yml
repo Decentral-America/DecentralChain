@@ -2,25 +2,30 @@ name: Deploy WebSocket API
 
 on:
   # Tag-based release trigger: deploy fires only when you explicitly push a
-  # versioned tag. Usage: git tag websocket-api/v1.0.0 && git push origin websocket-api/v1.0.0
+  # versioned tag. Usage: git tag websocket-api/<network>/v1.0.0 && git push origin websocket-api/<network>/v1.0.0
   push:
     tags:
+      - 'websocket-api/testnet/v*.*.*'
+      - 'websocket-api/stagenet/v*.*.*'
+      - 'websocket-api/mainnet/v*.*.*'
+      # No network in the tag: matched only so that the run fails with the reason.
       - 'websocket-api/v*.*.*'
 
-  # Manual dispatch: deploy to stagenet or testnet on demand.
+  # Manual dispatch: deploy to any network on demand.
   workflow_dispatch:
     inputs:
       network:
-        description: 'Network to deploy (stagenet or testnet)'
+        description: 'Network to deploy'
         required: true
         default: 'testnet'
         type: choice
         options:
-          - stagenet
           - testnet
+          - stagenet
+          - mainnet
 
 concurrency:
-  group: ci-deploy-websocket-api-${{ github.event_name == 'workflow_dispatch' && inputs.network || 'mainnet' }}
+  group: ci-deploy-websocket-api-${{ inputs.network || (startsWith(github.ref_name, 'websocket-api/testnet/') && 'testnet') || (startsWith(github.ref_name, 'websocket-api/stagenet/') && 'stagenet') || (startsWith(github.ref_name, 'websocket-api/mainnet/') && 'mainnet') || 'refused' }}
   cancel-in-progress: false
 
 permissions:
@@ -47,6 +52,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Resolve the target network (refuses a tag that names none)
+        env:
+          INPUT_NETWORK: ${{ inputs.network }}
+        run: ./scripts/resolve-deploy-network.sh websocket-api
 
       - name: Require the deployed commit to be on main
         run: |
@@ -167,17 +177,20 @@ jobs:
     outputs:
       network: ${{ steps.network.outputs.network }}
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       - name: Determine target network
         id: network
         env:
           INPUT_NETWORK: ${{ inputs.network }}
         run: |
           set -euo pipefail
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            echo "network=${INPUT_NETWORK}" >> "$GITHUB_OUTPUT"
-          else
-            echo "network=mainnet" >> "$GITHUB_OUTPUT"
-          fi
+          NETWORK=$(./scripts/resolve-deploy-network.sh websocket-api)
+          echo "network=$NETWORK" >> "$GITHUB_OUTPUT"
+
 
   # ── Deploy via infra reusable workflow (Trivy gate, compose up --wait, auto-rollback) ──
   call-deploy:

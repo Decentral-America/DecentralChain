@@ -101,6 +101,9 @@ jobs:
           # Secret scanning is fast and does not benefit from DB caching.
           cache: 'false'
 
+      - name: Check the deploy network mapping
+        run: bash scripts/resolve-deploy-network.test.sh
+
       - name: Check module boundaries
         run: node scripts/check-boundaries.mjs
 
