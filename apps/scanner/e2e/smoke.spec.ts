@@ -26,12 +26,18 @@ async function expectPageLoads(page: import('@playwright/test').Page, path: stri
 // ── Navigation chrome ──────────────────────────────────────────────────────
 
 test.describe('Navigation', () => {
-  test('global nav renders all 7 tabs', {
-    annotation: { description: 'ECO-20', type: 'issue' },
-    tag: '@mobile-known',
-  }, async ({ page }) => {
+  test('global nav renders all 7 tabs', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('domcontentloaded');
+
+    // Below lg the nav lives behind the menu button. Retry: the click can precede hydration.
+    const menuButton = page.getByRole('button', { name: 'Toggle navigation menu' });
+    if (await menuButton.isVisible()) {
+      await expect(async () => {
+        if ((await menuButton.getAttribute('aria-expanded')) !== 'true') await menuButton.click();
+        await expect(menuButton).toHaveAttribute('aria-expanded', 'true', { timeout: 1000 });
+      }).toPass();
+    }
 
     // The 7 nav items introduced by the restructure
     const navLabels = [
@@ -223,13 +229,10 @@ test.describe('Network page sub-tabs', () => {
 // ── Address search ─────────────────────────────────────────────────────────
 
 test.describe('Address page', () => {
-  test('shows a search input or prompt', {
-    annotation: { description: 'ECO-20', type: 'issue' },
-    tag: '@mobile-known',
-  }, async ({ page }) => {
+  test('shows a search input or prompt', async ({ page }) => {
     await page.goto('/address');
     await page.waitForLoadState('domcontentloaded');
-    const input = page.locator('input[type="text"], input[placeholder]').first();
+    const input = page.locator('main input').filter({ visible: true }).first();
     await expect(input).toBeVisible();
   });
 });
