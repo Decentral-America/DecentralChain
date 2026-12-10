@@ -756,7 +756,10 @@ async fn server_closes_connections_that_exceed_the_message_cap() {
         }
     })
     .await;
-    assert!(closed.is_ok(), "an oversized message must close the connection");
+    assert!(
+        closed.is_ok(),
+        "an oversized message must close the connection"
+    );
 
     let _ = stop_tx.send(());
     server.abort();
