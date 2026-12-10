@@ -64,10 +64,8 @@ test.describe('funded testnet account', { tag: '@live' }, () => {
   test('a small send is confirmed by the node', async ({ page, request }) => {
     await signIn(page);
     const recipient = libs.crypto.address(`${seed()} second`, CHAIN_ID);
-    await page
-      .getByRole('group', { name: 'Quick actions' })
-      .getByRole('button', { name: 'Send' })
-      .click();
+    await visit(page, '/desktop/wallet/portfolio');
+    await page.getByRole('main').getByRole('button', { exact: true, name: 'Send' }).click();
     const dialog = page.getByRole('dialog');
     await dialog.getByRole('textbox', { name: 'Amount' }).fill('0.001');
     await dialog.getByRole('textbox', { name: 'To' }).fill(recipient);
