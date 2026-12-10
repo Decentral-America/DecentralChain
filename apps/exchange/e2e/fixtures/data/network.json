@@ -469,6 +469,7 @@
     "contentType": "application/json",
     "status": 200
   },
+<<<<<<< HEAD
   "GET testnet-node.decentralchain.io/addresses/balance/details/31a19TELVrP8Ww4RfEggdZ7sJGczUDC7PCN": {
     "body": "{\"address\":\"31a19TELVrP8Ww4RfEggdZ7sJGczUDC7PCN\",\"regular\":0,\"generating\":0,\"available\":0,\"effective\":0}",
     "contentType": "application/json",
@@ -971,6 +972,10 @@
   },
   "GET testnet-node.decentralchain.io/transactions/unconfirmed": {
     "body": "[]",
+=======
+  "GET testnet-node.decentralchain.io/utils/time": {
+    "body": "{\"system\":1796256838464,\"NTP\":1796256838470}",
+>>>>>>> origin/main
     "contentType": "application/json",
     "status": 200
   }

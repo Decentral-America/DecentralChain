@@ -23,9 +23,10 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'pnpm --filter exchange dev',
+    // Production build, as in apps/exchange/playwright.config.ts.
+    command: 'pnpm --filter exchange e2e:serve',
     port: 3333,
     reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
+    timeout: 300_000,
   },
 });

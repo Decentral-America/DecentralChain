@@ -54,6 +54,9 @@ pnpm test
 
 # Integration tests (requires a live PostgreSQL database)
 # Set up variables.env with DB connection details first
+# Note (ECO-2121): there are currently no integration test sources. The *.test.int.ts files were
+# removed by the Effect/Hono/Vitest migration (commit 27f14b2dd), so this exits "No test files found"
+# and CI does not run it. CI runs the unit (test) and HTTP (test-http) suites.
 pnpm test:i
 ```
 
@@ -116,7 +119,7 @@ docker run -d \
 | `GET` | `/matchers/{address}/tickers` | Tickers for a specific matcher |
 | `GET` | `/rates` | Asset exchange rates |
 
-Full OpenAPI specification: see `docs/swagger.json` or run the service and visit `/docs`.
+Full OpenAPI specification: [`docs/openapi.json`](docs/openapi.json). The service does not serve an interactive `/docs` page; `GET /` returns the `DOCS_URL` value if you set one.
 
 ## Architecture
 
@@ -132,7 +135,7 @@ The API never writes to PostgreSQL and should connect with a read-only role (`dc
 
 On `SIGTERM` the API stops accepting connections, lets in-flight requests finish, then exits. The rate limiter keys clients by `X-Real-IP`, trusted only when the TCP peer is loopback (the Caddy proxy on the same host); any other peer is keyed by its own address.
 
-Deployment (`deploy-data-service.yml`) is limited to commits on `main` with a green `ci.yml` run.
+Deployment (`deploy-data-service.yml`) is limited to commits on `main` with a green `ci.yml` run. The BPS and websocket-api deploys also require a green `bps.yml` / `websocket-api.yml` run for the last change to the app.
 
 ## Contributing
 

@@ -7,6 +7,7 @@
  */
 import { Activity, Award, Coins, Cpu, TrendingUp, Zap } from 'lucide-react';
 import { data, Link, useLoaderData } from 'react-router';
+import { useT } from '@/components/contexts/LanguageContext';
 import RouteError from '@/components/RouteError';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -117,8 +118,8 @@ export async function loader({ request }: { request: Request }): Promise<LoaderD
 export function ErrorBoundary() {
   return (
     <RouteError
-      notFoundTitle="Generator Not Found"
-      notFoundDescription="No node with that address was found on DecentralChain. Please check the address and try again."
+      notFoundTitle="uiGeneratorNotFoundTitle"
+      notFoundDescription="uiGeneratorNotFoundText"
     />
   );
 }
@@ -140,6 +141,7 @@ export function meta({ loaderData }: { loaderData?: LoaderData }) {
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default function Generator() {
+  const t = useT();
   const { address, balance, rewards, leases, recentBlocks, earnings, currentHeight } =
     useLoaderData<LoaderData>();
 
@@ -169,7 +171,7 @@ export default function Generator() {
       <div>
         <div className="flex items-center gap-2 mb-1">
           <Badge variant="outline" className="text-xs font-mono">
-            GENERATOR
+            {t('uiGenerator')}
           </Badge>
         </div>
         <h1 className="text-3xl font-bold text-foreground flex items-center gap-3 flex-wrap break-all">
@@ -178,8 +180,11 @@ export default function Generator() {
           <CopyButton text={address} />
         </h1>
         <p className="text-muted-foreground mt-1">
-          Block production &amp; earnings — last {earnings.sampleSize} blocks (height{' '}
-          {currentHeight - earnings.sampleSize + 1}–{currentHeight})
+          {t('uiGeneratorSummary', {
+            count: earnings.sampleSize,
+            from: currentHeight - earnings.sampleSize + 1,
+            to: currentHeight,
+          })}
         </p>
       </div>
 
@@ -187,28 +192,28 @@ export default function Generator() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
           icon={<Coins className="w-5 h-5 text-blue-400" />}
-          label="Generating Balance"
+          label={t('uiGeneratingBalance')}
           value={`${formatAmount(balance.generating, 8)} DCC`}
           sub={`Effective: ${formatAmount(balance.effective, 8)} DCC`}
           color="blue"
         />
         <StatCard
           icon={<Activity className="w-5 h-5 text-green-400" />}
-          label="Blocks Produced"
+          label={t('uiBlocksProduced')}
           value={earnings.blocksProduced.toString()}
           sub={`${participationRate}% of last ${earnings.sampleSize} blocks`}
           color="green"
         />
         <StatCard
           icon={<Award className="w-5 h-5 text-yellow-400" />}
-          label="Earned (last 100 blocks)"
+          label={t('uiEarnedLast100Blocks')}
           value={`${formatAmount(totalEarned.toString(), 8)} DCC`}
           sub={`Reward: ${formatAmount(earnings.blockRewardTotal.toString(), 8)} · Fees: ${formatAmount(earnings.feeTotal.toString(), 8)}`}
           color="yellow"
         />
         <StatCard
           icon={<TrendingUp className="w-5 h-5 text-purple-400" />}
-          label="Estimated APY"
+          label={t('uiEstimatedApy')}
           value={`${estimatedApy.toFixed(2)}%`}
           sub={`Block reward: ${currentRewardDcc} DCC`}
           color="purple"
@@ -223,24 +228,24 @@ export default function Generator() {
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
                 <Zap className="w-4 h-4 text-yellow-400" />
-                Recent Blocks Produced
+                {t('uiRecentBlocksProduced')}
               </CardTitle>
             </CardHeader>
             <CardContent className="p-0">
               {recentBlocks.length === 0 ? (
                 <p className="text-muted-foreground text-sm px-6 py-4">
-                  No blocks produced in the last {earnings.sampleSize} block window.
+                  {t('uiGeneratorNoBlocks', { count: earnings.sampleSize })}
                 </p>
               ) : (
                 <div className="overflow-x-auto">
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead>Height</TableHead>
-                        <TableHead>Time</TableHead>
-                        <TableHead className="text-right">Reward</TableHead>
-                        <TableHead className="text-right">Fees</TableHead>
-                        <TableHead className="text-right">TXs</TableHead>
+                        <TableHead>{t('height')}</TableHead>
+                        <TableHead>{t('uiTime')}</TableHead>
+                        <TableHead className="text-right">{t('reward')}</TableHead>
+                        <TableHead className="text-right">{t('uiFees')}</TableHead>
+                        <TableHead className="text-right">{t('uiTxs')}</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -281,14 +286,14 @@ export default function Generator() {
           {/* Balance breakdown */}
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-base">Balance Breakdown</CardTitle>
+              <CardTitle className="text-base">{t('uiBalanceBreakdown')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <BalanceRow label="Regular" value={formatAmount(balance.regular, 8)} />
-              <BalanceRow label="Available" value={formatAmount(balance.available, 8)} />
-              <BalanceRow label="Effective" value={formatAmount(balance.effective, 8)} />
+              <BalanceRow label={t('uiRegular')} value={formatAmount(balance.regular, 8)} />
+              <BalanceRow label={t('uiAvailable')} value={formatAmount(balance.available, 8)} />
+              <BalanceRow label={t('uiEffective')} value={formatAmount(balance.effective, 8)} />
               <BalanceRow
-                label="Generating"
+                label={t('uiGenerating')}
                 value={formatAmount(balance.generating, 8)}
                 highlight
               />
@@ -298,11 +303,11 @@ export default function Generator() {
           {/* Outgoing leases */}
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-base">Outgoing Leases</CardTitle>
+              <CardTitle className="text-base">{t('uiOutgoingLeases')}</CardTitle>
             </CardHeader>
             <CardContent>
               {leases.length === 0 ? (
-                <p className="text-muted-foreground text-sm">No active outgoing leases.</p>
+                <p className="text-muted-foreground text-sm">{t('uiNoActiveOutgoingLeases')}</p>
               ) : (
                 <div className="space-y-2">
                   {leases.slice(0, 10).map((lease) => (
@@ -314,7 +319,9 @@ export default function Generator() {
                     </div>
                   ))}
                   {leases.length > 10 && (
-                    <p className="text-muted-foreground text-xs">+{leases.length - 10} more</p>
+                    <p className="text-muted-foreground text-xs">
+                      +{leases.length - 10} {t('uiMore')}
+                    </p>
                   )}
                 </div>
               )}

@@ -68,7 +68,9 @@ export default function Blocks() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-bold text-foreground mb-2">{t('blocks')}</h1>
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2">
+          {t('blocks')}
+        </h1>
         <p className="text-muted-foreground">{t('blockExplorer')}</p>
       </div>
 
@@ -141,7 +143,7 @@ export default function Blocks() {
                           <TableCell>
                             <div className="flex items-center gap-2">
                               <code className="text-sm">{truncate(block.id, 16)}</code>
-                              <CopyButton text={block.id} label="Copy block ID" />
+                              <CopyButton text={block.id} label={t('uiCopyBlockId')} />
                             </div>
                           </TableCell>
                           <TableCell className="text-sm text-muted-foreground">
@@ -166,14 +168,14 @@ export default function Blocks() {
           </div>
 
           {/* Pagination */}
-          <div className="border-t p-4 flex items-center justify-between">
+          <div className="border-t p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex gap-2">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => goToPage('first')}
                 disabled={!canGoPrev}
-                aria-label="First page"
+                aria-label={t('uiFirstPage')}
               >
                 <ChevronsLeft className="w-4 h-4" aria-hidden="true" />
               </Button>
@@ -212,7 +214,7 @@ export default function Blocks() {
                 size="sm"
                 onClick={() => goToPage('last')}
                 disabled={!canGoNext}
-                aria-label="Last page"
+                aria-label={t('uiLastPage')}
               >
                 <ChevronsRight className="w-4 h-4" aria-hidden="true" />
               </Button>

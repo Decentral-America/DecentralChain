@@ -44,10 +44,10 @@ import { formatAmount, truncate } from '../components/utils/formatters';
 
 // Holder Tiers with emojis
 const TIERS = {
-  DOLPHIN: { color: 'text-sky-600', emoji: '🐬', name: 'Dolphin', threshold: 0.0001 },
-  SHARK: { color: 'text-indigo-600', emoji: '🦈', name: 'Shark', threshold: 0.001 },
-  SHRIMP: { color: 'text-muted-foreground', emoji: '🦐', name: 'Shrimp', threshold: 0 },
-  WHALE: { color: 'text-info', emoji: '🐋', name: 'Whale', threshold: 0.01 },
+  DOLPHIN: { color: 'text-sky-600', emoji: '🐬', id: 'dolphin', threshold: 0.0001 },
+  SHARK: { color: 'text-indigo-600', emoji: '🦈', id: 'shark', threshold: 0.001 },
+  SHRIMP: { color: 'text-muted-foreground', emoji: '🦐', id: 'shrimp', threshold: 0 },
+  WHALE: { color: 'text-info', emoji: '🐋', id: 'whale', threshold: 0.01 },
 };
 
 const PAGE_SIZE = 25;
@@ -323,7 +323,9 @@ export default function DistributionTool() {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-4xl font-bold text-foreground">{t('assetDistributionTool')}</h1>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground">
+            {t('assetDistributionTool')}
+          </h1>
           <p className="text-muted-foreground mt-1">{t('analyzeHolderDistribution')}</p>
         </div>
       </div>
@@ -514,18 +516,18 @@ export default function DistributionTool() {
             </CardHeader>
             <CardContent className="flex justify-around items-center text-center">
               {Object.values(TIERS).map((tier) => (
-                <div key={tier.name}>
-                  <div className="text-4xl mb-2">{tier.emoji}</div>
+                <div key={tier.id}>
+                  <div aria-hidden="true" className="text-4xl mb-2">
+                    {tier.emoji}
+                  </div>
                   <p className="text-xl font-bold mt-2">
                     {
                       processedData.stats.tierCounts[
-                        tier.name.toUpperCase() as keyof typeof processedData.stats.tierCounts
+                        tier.id.toUpperCase() as keyof typeof processedData.stats.tierCounts
                       ]
                     }
                   </p>
-                  <p className="text-sm text-muted-foreground">
-                    {t(`${tier.name.toLowerCase()}s`)}
-                  </p>
+                  <p className="text-sm text-muted-foreground">{t(`${tier.id}s`)}</p>
                 </div>
               ))}
             </CardContent>

@@ -117,6 +117,29 @@ export default defineConfig({
     // but the @sentry/vite-plugin uploads them at build time and deletes them from dist.
     sourcemap: NODE_ENV === 'production' ? 'hidden' : true,
   },
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            // Dozens of tiny files each cost response headers and compress poorly, so
+            // merge the icons and the modules that several routes share (PERF-04).
+            codeSplitting: {
+              groups: [
+                { name: 'icons', priority: 2, test: /node_modules[\\/]lucide-react/ },
+                {
+                  // Only the small modules that the three budgeted pages need anyway.
+                  name: 'shell',
+                  priority: 1,
+                  test: /node_modules[\\/](@tanstack|@radix-ui[\\/]react-(slot|switch|tabs|label|primitive|context|compose-refs|presence|roving-focus|collection|direction|id|use-[a-z-]+)|tailwind-merge|clsx|class-variance-authority|next-themes)[\\/]|src[\\/](Layout\.tsx|hooks|lib[\\/](utils|query-client|error-logger|nonce|asset-amount|assetAmount|transactionTypes)|components[\\/](ClientNumber|ClientTimeAgo|RouteError|ui[\\/](alert|badge|button|card|input|label|skeleton|switch|table|tabs|toast|toaster|use-toast)|shared[\\/](AssetLogo|CopyButton|LanguageSwitcher|SearchBar)|utils[\\/]formatters))/,
+                },
+              ],
+            },
+          },
+        },
+      },
+    },
+  },
   // Vite 8 uses oxc for JavaScript transforms. Configure jsx here explicitly.
   oxc: {
     jsx: {

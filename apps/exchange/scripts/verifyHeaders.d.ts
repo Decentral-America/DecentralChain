@@ -7,12 +7,14 @@ export function headersForPattern(
 ): Map<string, string>;
 export function parseCsp(value: string): Map<string, string[]>;
 export function sourceAllows(source: string, url: string): boolean;
+export function withCspReportOnly(text: string, reportUri?: string): string;
 export function withNoindexHeader(text: string): string;
 export function scanBundleOrigins(distDir: string): string[];
 export function checkBundleOrigins(
   headersText: string,
   origins: string[],
   allowedTemplated?: Map<string, string>,
+  cspName?: string,
 ): string[];
 export function checkHeaders(
   text: string,
@@ -21,6 +23,7 @@ export function checkHeaders(
     requiredOrigins?: string[];
     bundleOrigins?: string[];
     analyticsEnabled?: boolean;
+    cspMode?: 'enforce' | 'report-only';
   },
 ): string[];
 export const NON_FETCH_ORIGINS: Map<string, string>;

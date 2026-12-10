@@ -101,6 +101,9 @@ jobs:
           # Secret scanning is fast and does not benefit from DB caching.
           cache: 'false'
 
+      - name: Check the deploy network mapping
+        run: bash scripts/resolve-deploy-network.test.sh
+
       - name: Check module boundaries
         run: node scripts/check-boundaries.mjs
 
@@ -148,6 +151,10 @@ jobs:
         # it reaches npm. Packages not rebuilt in this run have no dist/ and are skipped.
         run: node scripts/check-dist-imports.mjs
 
+      - name: Check exchange _headers has a Content-Security-Policy (affected)
+        # ECO-129: fails when public/_headers loses its CSP. No build needed.
+        run: pnpm nx affected -t check-csp
+
       - name: Verify exchange security headers in the built output (affected)
         # Checks dist/_headers -- the file Cloudflare Pages actually serves -- not a source copy.
         run: pnpm nx affected -t verify-headers
@@ -163,7 +170,12 @@ jobs:
       - name: Test (affected)
         # ride:test runs sbt test (needs Java/sbt — tested by ride.yml)
         # @decentralchain/ride:test requires Scala.js fullLinkJS output (produced by ride.yml)
-        run: pnpm nx affected -t test --exclude=blockchain-postgres-sync,blst,crypto,curve25519,groth16,java-sdk,@decentralchain/ride,ride,transactions,e2e-blockchain
+        run: pnpm nx affected -t test --exclude=exchange,blockchain-postgres-sync,blst,crypto,curve25519,groth16,java-sdk,@decentralchain/ride,ride,transactions,e2e-blockchain
+
+      - name: Exchange unit tests with coverage (affected)
+        # ECO-139: vitest enforces coverage.thresholds only when coverage runs, so
+        # exchange is excluded from the plain test step and run here instead.
+        run: pnpm nx affected -t test:coverage --exclude='*,!exchange'
 
       - name: HTTP-level tests (affected)
         # data-service *.http.spec.ts drive the real router (vitest.http.config.ts);
@@ -180,6 +192,9 @@ jobs:
           # nx affected only runs tests for changed packages, so only those dirs exist.
           files: '**/coverage/lcov.info'
           fail_ci_if_error: false
+
+      - name: Scanner has no hard-coded English UI text
+        run: node apps/scanner/scripts/find-hardcoded-text.mjs
 
       - name: Verify package exports (affected)
         run: pnpm nx affected -t check:exports --exclude=cubensis-connect,exchange,scanner
