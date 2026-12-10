@@ -247,3 +247,8 @@ test.describe('Error pages', () => {
     await expect(page.locator('body')).not.toBeEmpty();
   });
 });
+
+test('ECO-111 deliberate failure (scanner)', async () => {
+  const value: number = 1;
+  if (value === 1) throw new Error('deliberate failure to prove the gate (ECO-111)');
+});

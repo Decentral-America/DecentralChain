@@ -33,3 +33,8 @@ test.describe('Landing page', () => {
     await expect(page.locator('input, textarea').first()).toBeVisible();
   });
 });
+
+test('ECO-111 deliberate failure (exchange)', async () => {
+  const value: number = 1;
+  if (value === 1) throw new Error('deliberate failure to prove the gate (ECO-111)');
+});
