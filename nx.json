@@ -127,6 +127,11 @@
       "inputs": ["default", "^production"],
       "outputs": ["{projectRoot}/coverage", "{projectRoot}/test-results"]
     },
+    "test:coverage": {
+      "cache": true,
+      "inputs": ["default", "^production"],
+      "outputs": ["{projectRoot}/coverage"]
+    },
     "typecheck": {
       "cache": true,
       "dependsOn": ["^build"],

@@ -117,6 +117,7 @@
     "merge-locales": "node scripts/mergeLocales.js",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "typecheck": "tsc -b --noEmit"
   },
