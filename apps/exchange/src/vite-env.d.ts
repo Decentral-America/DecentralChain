@@ -9,6 +9,7 @@ declare namespace NodeJS {
 interface ImportMetaEnv {
   readonly VITE_APP_ENV: string;
   readonly VITE_NETWORK: string;
+  readonly VITE_WS_URL?: string;
   readonly VITE_NETWORK_BYTE: string;
   readonly VITE_NODE_URL: string;
   readonly VITE_MATCHER_URL: string;

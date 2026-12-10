@@ -21,7 +21,9 @@ import { contrastRatio, type ThemeMode, tokens } from '@/styles/legacy/semantic'
 import Footer from '../Footer';
 
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
-vi.mock('@/config', () => ({ config: { ledgerEnabled: false } }));
+vi.mock('@/config', () => ({
+  config: { explorerUrl: 'https://testnet.decentralscan.com', ledgerEnabled: false },
+}));
 
 /**
  * `contrastRatio`'s own `rgbToHex` drops the alpha channel — an ink
