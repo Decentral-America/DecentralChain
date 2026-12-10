@@ -1,0 +1,15 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "alwaysCreateEntryPointModule": true,
+  "entryPointStrategy": "resolve",
+  "entryPoints": ["packages/sdk/*/src/index.ts"],
+  "excludeInternal": true,
+  "excludePrivate": true,
+  "name": "DecentralChain SDK API Reference",
+  "out": "docs-api",
+  "readme": "none",
+  "skipErrorChecking": true,
+  "treatWarningsAsErrors": false,
+  "tsconfig": "tsconfig.typedoc.json",
+  "validation": { "invalidLink": false, "notDocumented": false, "notExported": false }
+}
