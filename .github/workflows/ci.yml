@@ -151,6 +151,10 @@ jobs:
         # it reaches npm. Packages not rebuilt in this run have no dist/ and are skipped.
         run: node scripts/check-dist-imports.mjs
 
+      - name: Check exchange _headers has a Content-Security-Policy (affected)
+        # ECO-129: fails when public/_headers loses its CSP. No build needed.
+        run: pnpm nx affected -t check-csp
+
       - name: Verify exchange security headers in the built output (affected)
         # Checks dist/_headers -- the file Cloudflare Pages actually serves -- not a source copy.
         run: pnpm nx affected -t verify-headers

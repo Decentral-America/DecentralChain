@@ -4,10 +4,12 @@
  * nginx configs in this app are never in that path. These tests hold that file,
  * and the checker the deploy runs against the real dist/_headers, to the policy.
  */
+import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { checkCspPresent } from '../scripts/checkCspPresent.js';
 import {
   checkBundleOrigins,
   checkHeaders,
@@ -19,6 +21,7 @@ import {
   resolveBuildNetwork,
   scanBundleOrigins,
   sourceAllows,
+  withCspReportOnly,
   withNoindexHeader,
 } from '../scripts/verifyHeaders.js';
 
@@ -353,5 +356,68 @@ describe('bundle origins', () => {
     ).toContain(
       'bundle references https://new-backend.example.org, which is not in CSP connect-src or frame-src',
     );
+  });
+});
+
+describe('ECO-129 CSP hardening', () => {
+  const scriptRun = (file: string) =>
+    spawnSync(
+      process.execPath,
+      [path.resolve(import.meta.dirname, '../scripts/checkCspPresent.js'), file],
+      {
+        encoding: 'utf8',
+      },
+    );
+  const cspOf = (text: string) =>
+    parseCsp(headersForPattern(parseHeadersFile(text), '/*').get('content-security-policy') ?? '');
+
+  it('ships an enforcing CSP without unsafe-eval, unsafe-inline scripts, TradingView or TradingView hosts', () => {
+    expect(HEADERS).not.toMatch(/unsafe-eval|tradingview/);
+    expect(cspOf(HEADERS).get('script-src')).toEqual(["'self'", 'blob:']);
+  });
+
+  it('rejects a CSP that re-adds unsafe-eval', () => {
+    const bad = HEADERS.replace("script-src 'self'", "script-src 'self' 'unsafe-eval'");
+    expect(checkHeaders(bad, { network: 'mainnet' })).toContain(
+      "CSP script-src must not allow 'unsafe-eval'",
+    );
+  });
+
+  it('check-csp script passes on the real _headers', () => {
+    expect(scriptRun(path.resolve(import.meta.dirname, '../public/_headers')).status).toBe(0);
+  });
+
+  it('check-csp script fails (exit 1) when the Content-Security-Policy header is removed', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'csp-'));
+    const file = path.join(dir, '_headers');
+    writeFileSync(file, HEADERS.replace(/^ {2}Content-Security-Policy:.*\n/m, ''));
+    const result = scriptRun(file);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('no Content-Security-Policy');
+    expect(checkCspPresent(HEADERS)).toEqual([]);
+  });
+
+  it('Report-Only switch renames the header, adds report-uri, and checkHeaders accepts it only in that mode', () => {
+    const ro = withCspReportOnly(
+      HEADERS,
+      'https://o0.ingest.de.sentry.io/api/1/security/?sentry_key=k',
+    );
+    expect(ro).toContain('Content-Security-Policy-Report-Only:');
+    expect(ro).toContain('report-uri https://o0.ingest.de.sentry.io');
+    expect(ro).not.toMatch(/^ {2}Content-Security-Policy:/m);
+    expect(checkHeaders(ro, { cspMode: 'report-only', network: 'mainnet' })).toEqual([]);
+    expect(checkHeaders(ro, { network: 'mainnet' })).toContain('/* has no Content-Security-Policy');
+    expect(() => withCspReportOnly(PRE_FIX)).toThrow();
+  });
+
+  it('testnet-only: a Report-Only testnet build still requires noindex and testnet origins', () => {
+    const ro = withNoindexHeader(withCspReportOnly(HEADERS));
+    expect(
+      checkHeaders(ro, {
+        cspMode: 'report-only',
+        network: 'testnet',
+        requiredOrigins: requiredOriginsFor('testnet'),
+      }),
+    ).toEqual([]);
   });
 });
