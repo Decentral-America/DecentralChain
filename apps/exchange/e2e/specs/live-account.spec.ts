@@ -91,10 +91,9 @@ test.describe('funded testnet account', { tag: '@live' }, () => {
   test('a limit order is placed and cancelled', async ({ page, request }) => {
     await signIn(page);
     await visit(page, '/desktop/dex');
-    await page
-      .getByRole('button', { name: /\/ DCC/ })
-      .first()
-      .click();
+    // The terminal opens on a default pair that the matcher lists.
+    await page.waitForTimeout(15_000);
+    console.log(await page.getByRole('main').ariaSnapshot());
     // Far below any real price, so the order rests on the book instead of filling.
     await page
       .getByLabel(/^Price \(/)
