@@ -62,4 +62,20 @@ describe('usePlaceOrder', () => {
     expect(body).toContain('"price":10000}');
     expect(JSON.parse(body)).toMatchObject({ matcherFee: 300000, orderType: 'buy' });
   });
+
+  // The digits go into the body as they are, so anything else must be refused.
+  it('refuses an amount that is not an integer coin value', async () => {
+    vi.mocked(matcherClient.post).mockClear();
+    const client = new QueryClient();
+
+    const { result } = renderHook(() => usePlaceOrder(), {
+      wrapper: ({ children }: { children: ReactNode }) =>
+        createElement(QueryClientProvider, { client }, children),
+    });
+
+    await expect(
+      result.current.mutateAsync({ amount: '1.5', price: '10000' } as CreateOrderData),
+    ).rejects.toThrow('Not an integer coin value: 1.5');
+    expect(matcherClient.post).not.toHaveBeenCalled();
+  });
 });
