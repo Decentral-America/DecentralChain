@@ -175,3 +175,5 @@ jobs:
           E2E_LIVE: '1'
           E2E_ACCOUNT: '1'
           TEST_SEED: ${{ secrets.TEST_SEED }}
+          # No page snapshot on failure: it could hold the seed field.
+          PLAYWRIGHT_NO_COPY_PROMPT: '1'
