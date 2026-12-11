@@ -92,7 +92,7 @@ test.describe('funded testnet account', { tag: '@live' }, () => {
     await signIn(page);
     await visit(page, '/desktop/dex');
     await page
-      .getByRole('button', { name: /E2ETestTkn \/ DCC/ })
+      .getByRole('button', { name: /\/ DCC/ })
       .first()
       .click();
     // Far below any real price, so the order rests on the book instead of filling.
