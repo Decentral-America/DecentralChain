@@ -92,8 +92,6 @@ test.describe('funded testnet account', { tag: '@live' }, () => {
     await signIn(page);
     await visit(page, '/desktop/dex');
     // The terminal opens on a default pair that the matcher lists.
-    await page.waitForTimeout(15_000);
-    console.log(await page.getByRole('main').ariaSnapshot());
     // Far below any real price, so the order rests on the book instead of filling.
     await page
       .getByLabel(/^Price \(/)
@@ -129,7 +127,6 @@ test.describe('funded testnet account', { tag: '@live' }, () => {
     });
     expect(cancelled.ok(), await cancelled.text()).toBe(true);
     await expect.poll(status, { timeout: 30_000 }).toBe('Cancelled');
-    console.log(`order cancelled: ${orderId}`);
   });
 
   test('a swap quote renders', async ({ page }) => {
