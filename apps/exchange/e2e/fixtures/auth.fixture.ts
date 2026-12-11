@@ -21,9 +21,12 @@ async function signIn(page: Page): Promise<void> {
   await page.getByLabel(/^Password/).fill(PASSWORD);
   await page.getByLabel(/Account Name/).fill('e2e');
   await page.getByRole('button', { name: 'Import Wallet' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: /welcome back|^wallet$/i })).toBeVisible(
-    { timeout: 60_000 },
-  );
+  // A failed assertion snapshots the page, which may still show the seed: drop its error too.
+  await expect(page.getByRole('heading', { level: 1, name: /welcome back|^wallet$/i }))
+    .toBeVisible({ timeout: 60_000 })
+    .catch(() => {
+      throw new Error('Import did not reach the wallet');
+    });
 }
 
 export const test = base.extend<{ signedInPage: Page }>({
