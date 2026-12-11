@@ -104,9 +104,9 @@ export interface CreateOrderData {
   id?: string;
   /** Order side: 'buy' or 'sell' — NOT the limit/market distinction. */
   orderType: 'buy' | 'sell';
-  /** LONG: string for amounts that may exceed Number.MAX_SAFE_INTEGER, number for typical amounts. */
+  /** LONG: integer coins; a string keeps values above Number.MAX_SAFE_INTEGER exact. */
   amount: number | string;
-  /** LONG: string for prices that may exceed Number.MAX_SAFE_INTEGER, number for typical prices. */
+  /** LONG: integer coins; a string keeps values above Number.MAX_SAFE_INTEGER exact. */
   price: number | string;
   matcherFee: number;
   matcherFeeAssetId?: string | null;
@@ -475,6 +475,21 @@ export interface PlaceOrderResponse {
 }
 
 /**
+ * Serialize an order for the matcher, which reads LONG fields only as JSON
+ * numbers and rejects strings. The digits are written as they are rather than
+ * passed through `Number`, so values above `Number.MAX_SAFE_INTEGER` keep the
+ * value that was signed.
+ */
+function toOrderJson({ amount, price, ...rest }: CreateOrderData): string {
+  const long = (value: number | string) => {
+    if (!/^\d+$/.test(String(value))) throw new Error(`Not an integer coin value: ${value}`);
+    return String(value);
+  };
+  const head = JSON.stringify(rest).slice(0, -1);
+  return `${head},"amount":${long(amount)},"price":${long(price)}}`;
+}
+
+/**
  * Place Order Mutation
  * Creates a new order on the matcher.
  * Returns `PlaceOrderResponse`; access the order ID via `result.message.id`.
@@ -482,7 +497,10 @@ export interface PlaceOrderResponse {
 export const usePlaceOrder = (): UseMutationResult<PlaceOrderResponse, Error, CreateOrderData> => {
   return useMutation({
     mutationFn: async (orderData: CreateOrderData) => {
-      const { data } = await matcherClient.post<PlaceOrderResponse>('/orderbook', orderData);
+      const { data } = await matcherClient.post<PlaceOrderResponse>(
+        '/orderbook',
+        toOrderJson(orderData),
+      );
       return data;
     },
   });

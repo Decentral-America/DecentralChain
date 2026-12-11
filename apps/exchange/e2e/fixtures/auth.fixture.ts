@@ -1,28 +1,36 @@
-import { test as base } from '@playwright/test';
+import { type Page } from '@playwright/test';
+import { test as base, expect } from './network.fixture';
+import { PASSWORD } from './wallet';
 
-export type AuthFixtures = {
-  newAccountSeed: string;
-  hasFundedAccount: boolean;
+export const seed = (): string => {
+  const value = process.env.TEST_SEED;
+  if (!value) throw new Error('TEST_SEED is not set: these tests need the funded testnet account');
+  return value;
 };
 
-export const test = base.extend<AuthFixtures>({
-  hasFundedAccount: async (_fixtures, use) => {
-    await use(!!process.env.TEST_SEED);
-  },
-  newAccountSeed: async ({ page }, use) => {
-    await page.goto('/');
-    await page.evaluate(() => {
-      try {
-        localStorage.clear();
-        sessionStorage.clear();
-      } catch {
-        // CSP may block storage access — safe to ignore
-      }
-    });
-    const seed =
-      process.env.TEST_SEED ?? 'test seed phrase for ui structure validation only do not use';
-    await use(seed);
+/** Imports the account through the real import form and lands on the wallet. */
+async function signIn(page: Page): Promise<void> {
+  const secret = seed();
+  await page.goto('/import-account');
+  const field = page.getByRole('textbox', { name: 'Seed Phrase' });
+  await expect(field).toBeVisible();
+  // Playwright's error log quotes the filled value, so replace any failure with a plain one.
+  await field.fill(secret).catch(() => {
+    throw new Error('Could not fill the seed phrase field');
+  });
+  await page.getByLabel(/^Password/).fill(PASSWORD);
+  await page.getByLabel(/Account Name/).fill('e2e');
+  await page.getByRole('button', { name: 'Import Wallet' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: /welcome back|^wallet$/i })).toBeVisible(
+    { timeout: 60_000 },
+  );
+}
+
+export const test = base.extend<{ signedInPage: Page }>({
+  signedInPage: async ({ page }, use) => {
+    await signIn(page);
+    await use(page);
   },
 });
 
-export { expect } from '@playwright/test';
+export { expect };

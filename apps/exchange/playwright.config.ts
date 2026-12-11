@@ -33,6 +33,8 @@ export default defineConfig({
     ? [
         {
           name: 'live-testnet',
+          // E2E_ACCOUNT=1 runs only the signed-in @live flows, which need TEST_SEED (ECO-130).
+          ...(process.env.E2E_ACCOUNT === '1' ? { grep: /@live/ } : { grepInvert: /@live/ }),
           retries: 1,
           timeout: 120_000,
           use: { ...devices['Desktop Chrome'] },
