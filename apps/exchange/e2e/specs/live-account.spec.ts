@@ -101,9 +101,10 @@ test.describe('funded testnet account', { tag: '@live' }, () => {
     await expect.poll(status, { timeout: 30_000 }).toBe('Cancelled');
   });
 
-  test('a swap quote renders', async ({ signedInPage: page }) => {
-    // Swap is switched off outside mainnet: the AMM contracts are deployed there only.
-    test.skip(process.env.E2E_NETWORK !== 'mainnet', 'Swap is mainnet-only');
+  // Swap is switched off outside mainnet: the AMM contracts are deployed there only.
+  // Declared as skipped, so no fixture signs in for it.
+  const swapTest = process.env.E2E_NETWORK === 'mainnet' ? test : test.skip;
+  swapTest('a swap quote renders', async ({ signedInPage: page }) => {
     await visit(page, '/desktop/swap');
     await page.getByPlaceholder('0').first().fill('0.01');
     await expect(page.getByText('Minimum received')).toBeVisible();
