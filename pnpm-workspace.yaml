@@ -102,7 +102,7 @@ overrides:
   # tooling only) pins the old majors: css-what GHSA-4x64-245j-54h4, domutils GHSA-42h4-gpjh-8xhf,
   # parse5 GHSA-wp8c-jm64-5g84. domutils is waived under auditConfig: 4.x breaks cheerio.
   css-what: '>=8.1.0 <9.0.0'
-  parse5: '>=8.1.1 <9.0.0'
+  'parse5@>=7.0.0 <8.1.1': '>=8.1.1 <9.0.0'
   'semver@>=7.0.0 <7.8.6': '>=7.8.6 <8'
   # body-parser 2.x <2.4.0: DoS via trailing bytes after a compressed request body (high); fixed 2.4.0.
   body-parser: '>=2.4.0'
