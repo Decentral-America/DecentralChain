@@ -96,6 +96,8 @@ overrides:
   esbuild: '>=0.28.1'
   # semver 6.x ReDoS in range parsing (GHSA-rfgr-cjwv-66j6); fixed in 6.3.2. Reached through babel and react-native tooling.
   'semver@>=6.0.0 <6.3.2': '>=6.3.2 <7'
+  # es-toolkit advisory GHSA-mc5p-3gj7-h877; fixed in 1.53.1. Reached through recharts (scanner, admin-dashboard).
+  es-toolkit: '>=1.53.1 <2.0.0'
   # body-parser 2.x <2.4.0: DoS via trailing bytes after a compressed request body (high); fixed 2.4.0.
   body-parser: '>=2.4.0'
   # zod <4.6.6: memory exhaustion validating oversized constrained collections (high); fixed 4.6.6.
