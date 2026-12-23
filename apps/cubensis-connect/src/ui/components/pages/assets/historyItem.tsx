@@ -424,7 +424,8 @@ export function HistoryItem({ tx, className }: Props) {
             className={styles.infoButton}
             type="button"
             onClick={() => {
-              window.open(getTxDetailLink(networkCode, tx.id), '_blank', 'noopener,noreferrer');
+              const link = getTxDetailLink(networkCode, tx.id);
+              if (link) window.open(link, '_blank', 'noopener,noreferrer');
             }}
             {...props}
           >

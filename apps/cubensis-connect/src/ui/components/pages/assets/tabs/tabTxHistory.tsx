@@ -28,7 +28,7 @@ const Row = ({
   historyWithGroups: Array<TransactionFromNode | { groupName: string }>;
   hasMore: boolean | undefined;
   hasFilters: string | number | boolean | undefined;
-  historyLink: string;
+  historyLink: string | undefined;
 }>) => {
   const { t } = useTranslation();
   const historyOrGroup = historyWithGroups[index];

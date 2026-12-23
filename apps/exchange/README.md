@@ -159,9 +159,9 @@ VITE_APP_ENV=development
 VITE_NETWORK=testnet
 
 # Node Configuration
-VITE_NODE_URL=https://nodes-testnet.decentralchain.io
-VITE_MATCHER_URL=https://matcher-testnet.decentralchain.io/matcher
-VITE_API_URL=https://data-service-testnet.decentralchain.io
+VITE_NODE_URL=https://testnet-node.decentralchain.io
+VITE_MATCHER_URL=https://testnet-matcher.decentralchain.io/matcher
+VITE_API_URL=https://testnet-data-service.decentralchain.io
 
 # Explorer
 VITE_EXPLORER_URL=https://testnet.decentralscan.com
