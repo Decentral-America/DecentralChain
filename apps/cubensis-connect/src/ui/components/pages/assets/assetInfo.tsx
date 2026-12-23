@@ -93,7 +93,7 @@ export function AssetInfo({ asset, onCopy, onClose }: Props) {
             <a
               rel="noopener noreferrer"
               className="link black"
-              href={networkCode ? getAssetDetailLink(networkCode, asset.id) : '#'}
+              href={networkCode ? getAssetDetailLink(networkCode, asset.id) : undefined}
               target="_blank"
             >
               {t('assetInfo.viewDetailsInExplorer')}

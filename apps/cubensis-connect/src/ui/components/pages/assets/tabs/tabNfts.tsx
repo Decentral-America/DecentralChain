@@ -135,7 +135,7 @@ export function TabNfts() {
                 </div>
                 <a
                   className="blue link"
-                  href={networkCode ? getNftsLink(networkCode, userAddress) : '#'}
+                  href={networkCode ? getNftsLink(networkCode, userAddress) : undefined}
                   rel="noopener noreferrer"
                   target="_blank"
                 >

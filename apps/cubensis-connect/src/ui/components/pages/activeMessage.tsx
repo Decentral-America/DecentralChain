@@ -8,6 +8,7 @@ import { MessageStatus } from '#messages/types';
 import { clearMessagesStatus, setActiveMessage } from '#popup/store/actions';
 import { usePopupSelector } from '#popup/store/react';
 import Background from '#ui/services/Background';
+import { getTxDetailLink } from '#ui/urls';
 import { getMessageConfig } from '../../../messages/getMessageConfig';
 import { Button } from '../ui/buttons/Button';
 import * as styles from './activeMessage.module.css';
@@ -54,12 +55,10 @@ export function ActiveMessagePage() {
     return <Message message={activeMessage} selectedAccount={selectedAccount} />;
   }
 
-  const explorerUrls = new Map([
-    ['?', 'explorer.decentralchain.io'],
-    ['!', 'testnet.explorer.decentralchain.io'],
-    ['S', 'stagenet.explorer.decentralchain.io'],
-    ['custom', 'explorer.decentralchain.io/custom'],
-  ]);
+  const txLink =
+    activeMessage.type === 'transaction'
+      ? getTxDetailLink(selectedAccount.networkCode, String(activeMessage.data.id))
+      : undefined;
 
   const isApproved =
     activeMessage.status === MessageStatus.Signed ||
@@ -105,23 +104,13 @@ export function ActiveMessagePage() {
 
         <Card message={activeMessage} collapsed={false} />
 
-        {activeMessage.type === 'transaction' &&
-          activeMessage.status === MessageStatus.Published && (
-            <div className="center margin-main-big-top">
-              <a
-                className="link black"
-                href={`https://${explorerUrls.get(
-                  explorerUrls.has(selectedAccount.networkCode)
-                    ? selectedAccount.networkCode
-                    : 'custom',
-                )}/tx/${activeMessage.data.id}`}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                {t('sign.viewTransaction')}
-              </a>
-            </div>
-          )}
+        {txLink && activeMessage.status === MessageStatus.Published && (
+          <div className="center margin-main-big-top">
+            <a className="link black" href={txLink} rel="noopener noreferrer" target="_blank">
+              {t('sign.viewTransaction')}
+            </a>
+          </div>
+        )}
 
         {activeMessage.type === 'order' && (
           <div className={clsx(transactionsStyles.txRow, 'margin-main-top')}>

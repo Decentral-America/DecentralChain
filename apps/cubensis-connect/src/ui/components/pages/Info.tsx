@@ -16,9 +16,9 @@ export function Info() {
         rel="noopener noreferrer"
         className="link black"
         target="_blank"
-        href="https://forum.decentralchain.io"
+        href="https://docs.decentralchain.io"
       >
-        forum.decentralchain.io
+        docs.decentralchain.io
       </a>
 
       <div className={`${styles.social} margin-main`}>

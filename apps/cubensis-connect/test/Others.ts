@@ -67,7 +67,7 @@ describe('Others', () => {
     const viewTxLink = await $('a*=View transaction');
     await viewTxLink.waitForExist();
     const href = await viewTxLink.getAttribute('href');
-    expect(href).toContain('explorer.decentralchain.io');
+    expect(href).toContain('decentralscan.com');
 
     await FinalTransactionScreen.closeButton.click();
   });
