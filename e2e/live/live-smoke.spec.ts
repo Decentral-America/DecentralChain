@@ -13,8 +13,10 @@ const NODE = process.env.LIVE_NODE_URL ?? 'https://testnet-node.decentralchain.i
 const HIDDEN_MARKETS = new Set<string>(
   (
     JSON.parse(
-      // This workspace is CommonJS, so __dirname (not import.meta) locates the repo.
-      readFileSync(path.join(__dirname, '../../apps/exchange/src/configs/testnet.json'), 'utf8'),
+      readFileSync(
+        path.join(import.meta.dirname, '../../apps/exchange/src/configs/testnet.json'),
+        'utf8',
+      ),
     ) as { hiddenMarketAssetNames?: string[] }
   ).hiddenMarketAssetNames ?? [],
 );
