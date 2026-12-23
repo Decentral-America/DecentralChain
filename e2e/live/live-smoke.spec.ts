@@ -13,8 +13,10 @@ const NODE = process.env.LIVE_NODE_URL ?? 'https://testnet-node.decentralchain.i
 const HIDDEN_MARKETS = new Set<string>(
   (
     JSON.parse(
-      // This workspace is CommonJS, so __dirname (not import.meta) locates the repo.
-      readFileSync(path.join(__dirname, '../../apps/exchange/src/configs/testnet.json'), 'utf8'),
+      readFileSync(
+        path.join(import.meta.dirname, '../../apps/exchange/src/configs/testnet.json'),
+        'utf8',
+      ),
     ) as { hiddenMarketAssetNames?: string[] }
   ).hiddenMarketAssetNames ?? [],
 );
@@ -59,6 +61,8 @@ test.describe('exchange', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const headers = response?.headers() ?? {};
     expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+    // ECO-129: WebAssembly ('wasm-unsafe-eval') is allowed, eval() is not.
+    expect(headers['content-security-policy']).not.toContain("'unsafe-eval'");
     expect(headers['strict-transport-security']).toMatch(/max-age=\d{8,}/);
     expect(headers['x-frame-options']).toBe('DENY');
     expect(headers['x-robots-tag']).toContain('noindex');
