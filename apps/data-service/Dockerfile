@@ -75,6 +75,11 @@ RUN pnpm --filter @decentralchain/data-service deploy --legacy --prod /app/stand
 # renovate: image=node tag=24-alpine
 FROM node:24-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1 AS production
 
+# Apply Alpine security fixes published after the base image was built. CI changes OS_PKG_EPOCH every
+# run so the registry build cache cannot replay an old upgrade.
+ARG OS_PKG_EPOCH=unset
+RUN echo "OS package epoch: ${OS_PKG_EPOCH}" && apk upgrade --no-cache
+
 # Security: run as non-root
 RUN addgroup -S dcc && adduser -S -G dcc -u 1001 dcc
 
