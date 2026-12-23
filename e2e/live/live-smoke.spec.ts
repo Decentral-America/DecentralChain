@@ -61,6 +61,8 @@ test.describe('exchange', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const headers = response?.headers() ?? {};
     expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+    // ECO-129: WebAssembly ('wasm-unsafe-eval') is allowed, eval() is not.
+    expect(headers['content-security-policy']).not.toContain("'unsafe-eval'");
     expect(headers['strict-transport-security']).toMatch(/max-age=\d{8,}/);
     expect(headers['x-frame-options']).toBe('DENY');
     expect(headers['x-robots-tag']).toContain('noindex');
