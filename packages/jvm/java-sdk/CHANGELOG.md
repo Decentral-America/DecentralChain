@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.3] — unreleased
+
+### Changed
+- Depends on transactions 1.1.1 and crypto 2.0.9; dependency updates.
+
 ## [2.0.2] — unreleased
 
 ### Changed

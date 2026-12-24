@@ -7,6 +7,11 @@ Versioning: [DecentralChain version conventions](https://github.com/Decentral-Am
 
 ---
 
+## [1.1.1] — unreleased
+
+### Changed
+- Dependency updates: crypto 2.0.9 (BouncyCastle 1.87), web3j 6.2.0, Jackson 2.23.1, vert.x 5.2.5.
+
 ## [1.1.0] — unreleased
 
 ### Changed
