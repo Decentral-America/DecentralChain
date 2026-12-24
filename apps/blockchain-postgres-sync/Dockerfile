@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 
 # ─── Stage 1: build ──────────────────────────────────────────────────────────
-# renovate: image=rust tag=1.98
-FROM rust:1.98@sha256:a8a5f0a1e5fe7dfe1d352591e4a1c7dd2c08fd70475cae872cf3458ba0df0546 AS builder
+# renovate: image=rust tag=1.100
+FROM rust:1.100@sha256:d8efef4176c256ac3b3a94cb964ce570e37906df5a818b4e8a0993a886b5932f AS builder
 WORKDIR /app
 
 # Install build-time system deps (protoc for tonic-prost-build, libpq for diesel)
@@ -32,7 +32,7 @@ RUN touch src/lib/lib.rs src/bin/consumer.rs src/bin/migration.rs && \
 
 # ─── Stage 2: runtime ────────────────────────────────────────────────────────
 # renovate: image=debian tag=13-slim
-FROM debian:13-slim@sha256:a99cfc517144bc59b1978475ec53b46ecabec7e43635402ee5b77cc54cd1b20a AS runtime
+FROM debian:13-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS runtime
 WORKDIR /app
 
 LABEL org.opencontainers.image.source="https://github.com/Decentral-America/blockchain-postgres-sync" \

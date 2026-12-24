@@ -2,8 +2,8 @@
 # cargo-chef computes a "recipe" from Cargo.toml / Cargo.lock that captures
 # the exact dependency graph. The recipe is stable across application code
 # changes, so the cook layer is only invalidated when dependencies change.
-# renovate: image=rust tag=1.98-slim
-FROM rust:1.98-slim@sha256:4cd829461bd5c4d511c32e269da9cb8929223b666519d8004e35fc8d1d771ab7 AS chef
+# renovate: image=rust tag=1.100-slim
+FROM rust:1.100-slim@sha256:ad7ede69a91f2774ba938f9beeb7971568f056854f269b7be7b27cfb4d72062e AS chef
 RUN cargo install cargo-chef --locked
 WORKDIR /usr/src/service
 

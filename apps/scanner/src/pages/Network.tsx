@@ -106,6 +106,38 @@ const extractPeers = (data: PeerApiShape): Peer[] => {
 
 // ─── Overview sub-tab (NetworkStatistics) ───────────────────────────────────
 
+const StatCard = ({
+  title,
+  value,
+  icon: Icon,
+  color,
+  loading,
+}: {
+  title: string;
+  value: string;
+  icon: LucideIcon;
+  color: string;
+  loading?: boolean;
+}) => (
+  <Card className="border-none shadow-lg">
+    <CardContent className="p-4 sm:p-6">
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <p className="text-sm text-muted-foreground mb-1">{title}</p>
+          {loading ? (
+            <Skeleton className="h-8 w-24" />
+          ) : (
+            <p className="text-xl font-bold text-foreground break-words sm:text-2xl">{value}</p>
+          )}
+        </div>
+        <div className={`shrink-0 p-2 sm:p-3 ${color} rounded-xl`}>
+          <Icon className={`w-6 h-6 ${color.replace('bg-', 'text-').replace('/10', '')}`} />
+        </div>
+      </div>
+    </CardContent>
+  </Card>
+);
+
 function OverviewTab() {
   const { t } = useLanguage();
 
@@ -185,38 +217,6 @@ function OverviewTab() {
       tps: tps.toFixed(3),
     };
   }, [recentBlocks]);
-
-  const StatCard = ({
-    title,
-    value,
-    icon: Icon,
-    color,
-    loading,
-  }: {
-    title: string;
-    value: string;
-    icon: LucideIcon;
-    color: string;
-    loading?: boolean;
-  }) => (
-    <Card className="border-none shadow-lg">
-      <CardContent className="p-4 sm:p-6">
-        <div className="flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <p className="text-sm text-muted-foreground mb-1">{title}</p>
-            {loading ? (
-              <Skeleton className="h-8 w-24" />
-            ) : (
-              <p className="text-xl font-bold text-foreground break-words sm:text-2xl">{value}</p>
-            )}
-          </div>
-          <div className={`shrink-0 p-2 sm:p-3 ${color} rounded-xl`}>
-            <Icon className={`w-6 h-6 ${color.replace('bg-', 'text-').replace('/10', '')}`} />
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  );
 
   return (
     <div className="space-y-6">
@@ -387,6 +387,114 @@ function OverviewTab() {
 
 // ─── Peers sub-tab ───────────────────────────────────────────────────────────
 
+const PeerTable = ({
+  peers,
+  isLoading,
+  geoByIp,
+  resolveNodeName,
+}: {
+  peers: PeerApiShape;
+  isLoading: boolean;
+  geoByIp: ReturnType<typeof usePeerGeo>;
+  resolveNodeName: (peer: Peer) => string | null;
+}) => {
+  const { t } = useLanguage();
+  const peerList = extractPeers(peers);
+  return (
+    <div className="overflow-x-auto">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>{t('address')}</TableHead>
+            <TableHead>{t('declaredAddress')}</TableHead>
+            <TableHead>{t('nodeName')}</TableHead>
+            <TableHead>{t('country')}</TableHead>
+            <TableHead>{t('uiGreenHost')}</TableHead>
+            <TableHead>{t('lastSeen')}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {isLoading ? (
+            Array.from({ length: 5 }, (_, i) => `sk-${i}`).map((k) => (
+              <TableRow key={k}>
+                {Array.from({ length: 6 }, (_, j) => `sk-cell-${j}`).map((ck) => (
+                  <TableCell key={ck}>
+                    <Skeleton className="h-4 w-24" />
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : peerList.length === 0 ? (
+            <TableRow>
+              <TableCell className="text-center text-muted-foreground py-8" colSpan={6}>
+                {t('noPeersFound')}
+              </TableCell>
+            </TableRow>
+          ) : (
+            peerList.map((peer, idx) => {
+              const ip = extractIp(peer.address || peer.declaredAddress);
+              const geoResult = ip ? geoByIp[ip] : undefined;
+              const geoData = geoResult?.geo;
+              const nodeName = resolveNodeName(peer);
+              const greenHosting = geoResult?.green?.green;
+              return (
+                <TableRow key={peer.address || idx}>
+                  <TableCell className="font-mono text-xs">{peer.address ?? '—'}</TableCell>
+                  <TableCell className="font-mono text-xs">{peer.declaredAddress ?? '—'}</TableCell>
+                  <TableCell>
+                    {nodeName ? (
+                      <div className="flex items-center gap-1">
+                        <MapPin className="w-3 h-3 text-muted-foreground" />
+                        <span className="text-sm">{nodeName}</span>
+                      </div>
+                    ) : (
+                      <span className="text-muted-foreground">—</span>
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    {geoData ? (
+                      <div className="flex items-center gap-1">
+                        <Globe className="w-3 h-3 text-muted-foreground" />
+                        <span className="text-sm">
+                          {geoData.city ? `${geoData.city}, ` : ''}
+                          {geoData.country}
+                        </span>
+                      </div>
+                    ) : (
+                      <span className="text-muted-foreground">—</span>
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    {greenHosting === undefined ? (
+                      <Pause className="w-4 h-4 text-muted-foreground" />
+                    ) : greenHosting ? (
+                      <div className="flex items-center gap-1">
+                        <Leaf className="w-4 h-4 text-green-500" />
+                        <CheckCircle className="w-3 h-3 text-green-500" />
+                      </div>
+                    ) : (
+                      <XCircle className="w-4 h-4 text-muted-foreground" />
+                    )}
+                  </TableCell>
+                  <TableCell className="text-sm text-muted-foreground">
+                    {peer.lastSeen ? (
+                      fromUnix(Math.floor(Number(peer.lastSeen) / 1000))
+                    ) : peer.peerName !== undefined ? (
+                      <span className="text-green-500 font-medium">{t('active')}</span>
+                    ) : (
+                      '—'
+                    )}
+                  </TableCell>
+                </TableRow>
+              );
+            })
+          )}
+        </TableBody>
+      </Table>
+    </div>
+  );
+};
+
 function PeersTab() {
   const { t } = useLanguage();
   const [nodeRegistrations, setNodeRegistrations] = useState<NodeRegistrationRecord[]>([]);
@@ -470,105 +578,6 @@ function PeersTab() {
     );
   };
 
-  const PeerTable = ({ peers, isLoading }: { peers: PeerApiShape; isLoading: boolean }) => {
-    const peerList = extractPeers(peers);
-    return (
-      <div className="overflow-x-auto">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{t('address')}</TableHead>
-              <TableHead>{t('declaredAddress')}</TableHead>
-              <TableHead>{t('nodeName')}</TableHead>
-              <TableHead>{t('country')}</TableHead>
-              <TableHead>{t('uiGreenHost')}</TableHead>
-              <TableHead>{t('lastSeen')}</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {isLoading ? (
-              Array.from({ length: 5 }, (_, i) => `sk-${i}`).map((k) => (
-                <TableRow key={k}>
-                  {Array.from({ length: 6 }, (_, j) => `sk-cell-${j}`).map((ck) => (
-                    <TableCell key={ck}>
-                      <Skeleton className="h-4 w-24" />
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : peerList.length === 0 ? (
-              <TableRow>
-                <TableCell className="text-center text-muted-foreground py-8" colSpan={6}>
-                  {t('noPeersFound')}
-                </TableCell>
-              </TableRow>
-            ) : (
-              peerList.map((peer, idx) => {
-                const ip = extractIp(peer.address || peer.declaredAddress);
-                const geoResult = ip ? geoByIp[ip] : undefined;
-                const geoData = geoResult?.geo;
-                const nodeName = resolveNodeName(peer);
-                const greenHosting = geoResult?.green?.green;
-                return (
-                  <TableRow key={peer.address || idx}>
-                    <TableCell className="font-mono text-xs">{peer.address ?? '—'}</TableCell>
-                    <TableCell className="font-mono text-xs">
-                      {peer.declaredAddress ?? '—'}
-                    </TableCell>
-                    <TableCell>
-                      {nodeName ? (
-                        <div className="flex items-center gap-1">
-                          <MapPin className="w-3 h-3 text-muted-foreground" />
-                          <span className="text-sm">{nodeName}</span>
-                        </div>
-                      ) : (
-                        <span className="text-muted-foreground">—</span>
-                      )}
-                    </TableCell>
-                    <TableCell>
-                      {geoData ? (
-                        <div className="flex items-center gap-1">
-                          <Globe className="w-3 h-3 text-muted-foreground" />
-                          <span className="text-sm">
-                            {geoData.city ? `${geoData.city}, ` : ''}
-                            {geoData.country}
-                          </span>
-                        </div>
-                      ) : (
-                        <span className="text-muted-foreground">—</span>
-                      )}
-                    </TableCell>
-                    <TableCell>
-                      {greenHosting === undefined ? (
-                        <Pause className="w-4 h-4 text-muted-foreground" />
-                      ) : greenHosting ? (
-                        <div className="flex items-center gap-1">
-                          <Leaf className="w-4 h-4 text-green-500" />
-                          <CheckCircle className="w-3 h-3 text-green-500" />
-                        </div>
-                      ) : (
-                        <XCircle className="w-4 h-4 text-muted-foreground" />
-                      )}
-                    </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {peer.lastSeen ? (
-                        fromUnix(Math.floor(Number(peer.lastSeen) / 1000))
-                      ) : peer.peerName !== undefined ? (
-                        <span className="text-green-500 font-medium">{t('active')}</span>
-                      ) : (
-                        '—'
-                      )}
-                    </TableCell>
-                  </TableRow>
-                );
-              })
-            )}
-          </TableBody>
-        </Table>
-      </div>
-    );
-  };
-
   return (
     <div className="space-y-4">
       <Tabs defaultValue="connected">
@@ -610,28 +619,48 @@ function PeersTab() {
         <TabsContent value="connected">
           <Card className="border-none shadow-lg">
             <CardContent className="p-0">
-              <PeerTable isLoading={connectedLoading} peers={connected} />
+              <PeerTable
+                geoByIp={geoByIp}
+                resolveNodeName={resolveNodeName}
+                isLoading={connectedLoading}
+                peers={connected}
+              />
             </CardContent>
           </Card>
         </TabsContent>
         <TabsContent value="all">
           <Card className="border-none shadow-lg">
             <CardContent className="p-0">
-              <PeerTable isLoading={connectedLoading || allLoading} peers={allPeersMerged} />
+              <PeerTable
+                geoByIp={geoByIp}
+                resolveNodeName={resolveNodeName}
+                isLoading={connectedLoading || allLoading}
+                peers={allPeersMerged}
+              />
             </CardContent>
           </Card>
         </TabsContent>
         <TabsContent value="suspended">
           <Card className="border-none shadow-lg">
             <CardContent className="p-0">
-              <PeerTable isLoading={suspendedLoading} peers={suspended} />
+              <PeerTable
+                geoByIp={geoByIp}
+                resolveNodeName={resolveNodeName}
+                isLoading={suspendedLoading}
+                peers={suspended}
+              />
             </CardContent>
           </Card>
         </TabsContent>
         <TabsContent value="blacklisted">
           <Card className="border-none shadow-lg">
             <CardContent className="p-0">
-              <PeerTable isLoading={blacklistedLoading} peers={blacklisted} />
+              <PeerTable
+                geoByIp={geoByIp}
+                resolveNodeName={resolveNodeName}
+                isLoading={blacklistedLoading}
+                peers={blacklisted}
+              />
             </CardContent>
           </Card>
         </TabsContent>
@@ -641,6 +670,39 @@ function PeersTab() {
 }
 
 // ─── Node sub-tab ────────────────────────────────────────────────────────────
+
+const InfoCard = ({
+  title,
+  value,
+  icon: Icon,
+  badge,
+  loading,
+}: {
+  title: string;
+  value: string;
+  icon: LucideIcon;
+  badge?: string;
+  loading: boolean;
+}) => (
+  <Card className="border-none shadow-lg">
+    <CardContent className="p-6">
+      <div className="flex items-start justify-between">
+        <div className="flex-1">
+          <p className="text-sm text-muted-foreground mb-2">{title}</p>
+          {loading ? (
+            <Skeleton className="h-8 w-32" />
+          ) : (
+            <p className="text-2xl font-bold">{value}</p>
+          )}
+          {badge && <Badge className="mt-2">{badge}</Badge>}
+        </div>
+        <div className="p-3 bg-info/10 rounded-xl">
+          <Icon className="w-6 h-6 text-info" />
+        </div>
+      </div>
+    </CardContent>
+  </Card>
+);
 
 function NodeTab() {
   const { t } = useLanguage();
@@ -662,53 +724,30 @@ function NodeTab() {
     queryKey: ['lastBlock'],
   });
 
-  const InfoCard = ({
-    title,
-    value,
-    icon: Icon,
-    badge,
-  }: {
-    title: string;
-    value: string;
-    icon: LucideIcon;
-    badge?: string;
-  }) => (
-    <Card className="border-none shadow-lg">
-      <CardContent className="p-6">
-        <div className="flex items-start justify-between">
-          <div className="flex-1">
-            <p className="text-sm text-muted-foreground mb-2">{title}</p>
-            {statusLoading || versionLoading ? (
-              <Skeleton className="h-8 w-32" />
-            ) : (
-              <p className="text-2xl font-bold">{value}</p>
-            )}
-            {badge && <Badge className="mt-2">{badge}</Badge>}
-          </div>
-          <div className="p-3 bg-info/10 rounded-xl">
-            <Icon className="w-6 h-6 text-info" />
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  );
-
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <InfoCard icon={Server} title={t('nodeVersion')} value={version?.version ?? '—'} />
         <InfoCard
+          loading={statusLoading || versionLoading}
+          icon={Server}
+          title={t('nodeVersion')}
+          value={version?.version ?? '—'}
+        />
+        <InfoCard
+          loading={statusLoading || versionLoading}
           badge={status?.blockGeneratorStatus}
           icon={Activity}
           title={t('uiGeneratorStatus')}
           value={status?.blockGeneratorStatus ?? '—'}
         />
         <InfoCard
+          loading={statusLoading || versionLoading}
           icon={NetworkIcon}
           title={t('uiConnectedPeers')}
           value={String(connectedPeers?.peers?.length ?? status?.peersCount ?? '—')}
         />
         <InfoCard
+          loading={statusLoading || versionLoading}
           icon={Database}
           title={t('uiBlockHash2')}
           value={

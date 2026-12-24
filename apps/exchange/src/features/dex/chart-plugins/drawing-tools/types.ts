@@ -55,8 +55,7 @@ export type PriceKey = 'price' | 'price2' | 'price3' | 'stopPrice' | 'targetPric
  * only one axis, e.g. a horizontal line's price) or the drawing body.
  */
 export type HitRegion =
-  | { kind: 'point'; timeKey: TimeKey | null; priceKey: PriceKey | null }
-  | { kind: 'body' };
+  { kind: 'point'; timeKey: TimeKey | null; priceKey: PriceKey | null } | { kind: 'body' };
 
 export interface Hit {
   id: string;

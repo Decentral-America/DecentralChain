@@ -1,8 +1,8 @@
 version: '3'
 services:
   chrome:
-    image: selenium/node-chromium:4.49.0-20260909@sha256:0a2e549fcd4f52393b1390b5282e09a8cefc68d6a8790de55fdf855b26c557cd
+    image: selenium/node-chromium:4.55.0-20261212@sha256:1c69998b45a741ff5d4a426ec67ac1d3ef1a78a577f8bfe9b7d57340dddc48ae
     platform: linux/arm64/v8
   hub:
-    image: selenium/hub:4.49.0-20260909@sha256:178c2a330deb5c674c74ca63028737954106372ff66785244c16dfd66276654e
+    image: selenium/hub:4.55.0-20261212@sha256:c6a1fa58e3b380eac8d52cd938a69aba911e4a3cff23b73ea87d8887179d22f3
     platform: linux/arm64/v8

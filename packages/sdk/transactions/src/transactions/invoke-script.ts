@@ -55,7 +55,7 @@ export function invokeScript(
     feeAssetId: normalizeAssetId(paramsOrTx.feeAssetId ?? null),
     id: '',
     payment: mapPayment((paramsOrTx.payment ?? undefined) as InvokeScriptPayment[] | undefined),
-    proofs: paramsOrTx.proofs || [],
+    proofs: paramsOrTx.proofs ?? [],
     senderPublicKey,
     timestamp: paramsOrTx.timestamp || Date.now(),
     type,

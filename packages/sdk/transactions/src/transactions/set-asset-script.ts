@@ -49,7 +49,7 @@ export function setAssetScript(
     chainId: networkByte(paramsOrTx.chainId, 63),
     fee: fee(paramsOrTx, 100000000),
     id: '',
-    proofs: paramsOrTx.proofs || [],
+    proofs: paramsOrTx.proofs ?? [],
     script: base64Prefix(paramsOrTx.script) ?? '',
     senderPublicKey,
     timestamp: paramsOrTx.timestamp || Date.now(),

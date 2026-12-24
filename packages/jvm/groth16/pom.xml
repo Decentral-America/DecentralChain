@@ -79,25 +79,25 @@
     <!-- maven-compiler-plugin 3.16.0 — latest -->
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
     <!-- maven-surefire-plugin 3.6.0 — latest -->
-    <maven-surefire-plugin.version>3.6.0</maven-surefire-plugin.version>
+    <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
     <!-- maven-source-plugin 3.4.0 — latest -->
-    <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
+    <maven-source-plugin.version>3.5.0</maven-source-plugin.version>
     <!-- maven-javadoc-plugin 3.12.0 — latest -->
     <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
     <!-- maven-gpg-plugin 3.2.8 — latest -->
     <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
     <!-- maven-enforcer-plugin 3.6.3 — latest -->
-    <maven-enforcer-plugin.version>3.6.3</maven-enforcer-plugin.version>
+    <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
     <!-- central-publishing-maven-plugin 0.11.0 — latest -->
-    <central-publishing-maven-plugin.version>0.11.0</central-publishing-maven-plugin.version>
+    <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
     <!-- dependency-check-maven 13.0.0 — latest -->
-    <dependency-check-maven.version>13.0.0</dependency-check-maven.version>
+    <dependency-check-maven.version>13.1.0</dependency-check-maven.version>
     <!-- spotbugs-maven-plugin 4.10.4.1 -->
-    <spotbugs-maven-plugin.version>4.10.4.1</spotbugs-maven-plugin.version>
+    <spotbugs-maven-plugin.version>4.10.5.0</spotbugs-maven-plugin.version>
     <!-- findsecbugs-plugin 1.14.0 — latest (Jun 16, 2025; OWASP) -->
     <findsecbugs-plugin.version>1.14.0</findsecbugs-plugin.version>
     <!-- jacoco-maven-plugin 0.8.15 — latest; Java 25 officially supported -->
-    <jacoco-maven-plugin.version>0.8.15</jacoco-maven-plugin.version>
+    <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
     <!-- maven-pmd-plugin 3.28.0 — latest; bundles PMD 7.17.0 -->
     <maven-pmd-plugin.version>3.28.0</maven-pmd-plugin.version>
     <!-- cyclonedx-maven-plugin 2.9.3 — latest; supply-chain SBOM (CycloneDX 1.6) -->

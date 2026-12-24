@@ -42,7 +42,7 @@ export function updateAssetInfo(
     fee: fee(paramsOrTx, 100000),
     id: '',
     name: paramsOrTx.name,
-    proofs: paramsOrTx.proofs || [],
+    proofs: paramsOrTx.proofs ?? [],
     senderPublicKey,
     timestamp: paramsOrTx.timestamp || Date.now(),
     type,

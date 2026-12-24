@@ -56,7 +56,7 @@ export function massTransfer(
     ),
     fee: fee(paramsOrTx, 100000 + Math.ceil(0.5 * paramsOrTx.transfers.length) * 100000),
     id: '',
-    proofs: paramsOrTx.proofs || [],
+    proofs: paramsOrTx.proofs ?? [],
     senderPublicKey,
     timestamp: paramsOrTx.timestamp || Date.now(),
     transfers: paramsOrTx.transfers,

@@ -64,7 +64,7 @@ export function parseTx(
 
   return Promise.all([
     get(Object.keys(hash)).then((assets) => toHash(assets, 'id')),
-    api?.getPublicKey() || Promise.resolve(null),
+    api?.getPublicKey() ?? Promise.resolve(null),
     api?.getSignVersions() || Promise.resolve({} as Record<number, number[]>),
   ]).then(([hash, sender, versions]) => {
     return transactions.map((transaction) => {

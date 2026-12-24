@@ -19,6 +19,8 @@ export default defineConfig({
     },
   },
   test: {
+    // Vitest 5 turned this on by default; the API smoke tests read mocks captured at import.
+    clearMocks: false,
     coverage: {
       exclude: [
         // Framework boilerplate — no business logic

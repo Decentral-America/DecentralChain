@@ -12,8 +12,7 @@ export type EthereumLikeTxDbResponse = RawTx & {
 };
 
 export type EthereumLikeTxPayload =
-  | { type: EthereumLikeTransfer }
-  | { type: EthereumLikeInvocation; call: { function: string } };
+  { type: EthereumLikeTransfer } | { type: EthereumLikeInvocation; call: { function: string } };
 
 export type EthereumLikeTx = Tx & {
   bytes: string;

@@ -12,8 +12,8 @@
 # manifests keeps the install valid without pulling the other apps' sources, and
 # this stage's output changes only when a manifest does, so the cache holds.
 # -----------------------------------------------------------------------------
-# renovate: image=node tag=24-alpine
-FROM node:24-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1 AS manifests
+# renovate: image=node tag=26-alpine
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS manifests
 WORKDIR /src
 COPY apps ./apps
 COPY e2e ./e2e
@@ -26,8 +26,8 @@ RUN for f in apps/*/package.json e2e/package.json; do \
 # Installs all workspace dependencies, builds SDK packages and the data-service,
 # then uses `pnpm deploy` to produce a fully self-contained deployment directory.
 # -----------------------------------------------------------------------------
-# renovate: image=node tag=24-alpine
-FROM node:24-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1 AS builder
+# renovate: image=node tag=26-alpine
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS builder
 
 # Install system deps required for native build tools (e.g. node-gyp) and git
 # (git is required by pnpm lifecycle scripts during install)
@@ -36,7 +36,7 @@ RUN apk add --no-cache python3 make g++ git
 WORKDIR /workspace
 
 # Enable Corepack so pnpm version is driven by package.json#packageManager
-RUN corepack enable
+RUN npm install -g corepack@0.37.0 && corepack enable
 
 # Copy workspace manifests and all package sources.
 # Copying all packages (not just direct deps) avoids fragile enumeration of
@@ -72,8 +72,8 @@ RUN pnpm --filter @decentralchain/data-service deploy --legacy --prod /app/stand
 # Stage 2: production
 # Minimal runtime image — no build tools, no source, no dev dependencies.
 # -----------------------------------------------------------------------------
-# renovate: image=node tag=24-alpine
-FROM node:24-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1 AS production
+# renovate: image=node tag=26-alpine
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS production
 
 # Apply Alpine security fixes published after the base image was built. CI changes OS_PKG_EPOCH every
 # run so the registry build cache cannot replay an old upgrade.

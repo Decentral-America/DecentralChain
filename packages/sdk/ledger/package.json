@@ -4,7 +4,7 @@
     "url": "https://github.com/Decentral-America/DecentralChain/issues"
   },
   "dependencies": {
-    "@ledgerhq/logs": "6.19.0"
+    "@ledgerhq/logs": "6.20.0"
   },
   "description": "DecentralChain Ledger hardware wallet integration library",
   "devDependencies": {

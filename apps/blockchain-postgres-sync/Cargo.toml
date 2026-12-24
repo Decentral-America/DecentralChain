@@ -63,7 +63,7 @@ regex = "1"
 
 # Utilities
 chrono = { version = "0.4", features = ["serde"] }
-itertools = "0.15.0"
+itertools = "0.16.0"
 
 # HTTP server (health / readiness endpoint)
 axum = { version = "0.8.9", features = ["tokio"] }
@@ -155,11 +155,8 @@ proptest = "1.11.0"
 # Tokio test runtime
 tokio = { version = "1.53.1", features = ["macros", "rt-multi-thread", "test-util", "net", "io-util"] }
 # Integration-test helpers: spin up a real PostgreSQL container for each test
-# HELD at 0.27: testcontainers-modules 0.15.0 (latest) requires testcontainers ^0.27;
-# 0.28 would pull two incompatible copies (the Postgres image impls the 0.27 Image trait).
-# Bump together once testcontainers-modules publishes a 0.28-compatible release.
-testcontainers = "0.27.3"
-testcontainers-modules = { version = "0.15", features = ["postgres"] }
+testcontainers = "0.29.2"
+testcontainers-modules = { version = "0.16", features = ["postgres"] }
 
 # prost and tonic-prost are used in code generated via include!() in proto.rs
 # and are therefore invisible to cargo-machete's static analysis.

@@ -284,7 +284,7 @@ export class PermissionsController {
   updateState(state: Partial<PermissionsStoreState>) {
     const { origins: oldOrigins, inPending: oldInPending, ...oldState } = this.store.getState();
     const origins = { ...oldOrigins, ...(state.origins || {}) };
-    const whitelist = state.whitelist || oldState.whitelist;
+    const whitelist = state.whitelist ?? oldState.whitelist;
     const inPending = { ...oldInPending, ...(state.inPending || {}) };
     Object.keys(origins).forEach((key) => {
       origins[key] = Array.from(new Set(origins[key] || []));

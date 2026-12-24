@@ -35,7 +35,7 @@ export function lease(
     chainId: networkByte(paramsOrTx.chainId, 63),
     fee: fee(paramsOrTx, 100000),
     id: '',
-    proofs: paramsOrTx.proofs || [],
+    proofs: paramsOrTx.proofs ?? [],
     recipient: paramsOrTx.recipient,
     senderPublicKey,
     timestamp: paramsOrTx.timestamp || Date.now(),
