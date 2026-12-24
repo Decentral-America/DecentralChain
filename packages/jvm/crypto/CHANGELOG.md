@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.0.9] — unreleased
+
+### Changed
+- Depends on BouncyCastle `bcprov-jdk18on` 1.87.
+
 ## [2.0.8] — unreleased
 
 ### Security

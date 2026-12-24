@@ -1,4 +1,5 @@
-import fc from 'fast-check';
+// biome-ignore-all lint/nursery/noFloatingPromises: every property here is synchronous, so fc.assert returns void
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   DATA_ENTRY_TYPES,

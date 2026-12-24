@@ -241,8 +241,7 @@ const invokeExpression = <FROM, TO, TX extends InvokeExpressionTransaction<FROM>
 // defaultConvert replaces fee with factory(fee) — so a single boundary assertion
 // is placed in the outer `convert` wrapper; `convertImpl` uses no casts at all.
 type ConvertResult<TO> =
-  | SignableTransaction<TO>
-  | SignedIExchangeTransactionOrder<ExchangeTransactionOrder<TO>>;
+  SignableTransaction<TO> | SignedIExchangeTransactionOrder<ExchangeTransactionOrder<TO>>;
 
 function convertImpl<FROM, TO>(
   tx: SignableTransaction<FROM> | SignedIExchangeTransactionOrder<ExchangeTransactionOrder<FROM>>,

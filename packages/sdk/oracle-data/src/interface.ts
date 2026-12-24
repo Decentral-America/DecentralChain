@@ -67,15 +67,10 @@ export interface IBinaryDataTXField extends IBaseDataTx {
 }
 
 export type TDataTxField =
-  | IStringDataTXField
-  | IIntegerDataTXField
-  | IBooleanDataTXField
-  | IBinaryDataTXField;
+  IStringDataTXField | IIntegerDataTXField | IBooleanDataTXField | IBinaryDataTXField;
 
 export type TSuspicious =
-  | typeof STATUS_LIST.SCAM
-  | typeof STATUS_LIST.SUSPICIOUS
-  | typeof STATUS_LIST.NOT_VERIFY;
+  typeof STATUS_LIST.SCAM | typeof STATUS_LIST.SUSPICIOUS | typeof STATUS_LIST.NOT_VERIFY;
 export type TScamAsset = Partial<IProviderAsset> & {
   status: TSuspicious;
   id: string;

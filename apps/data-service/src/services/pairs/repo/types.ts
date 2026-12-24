@@ -20,8 +20,7 @@ export type SearchByAssetsRequest = SearchCommonRequest & {
 };
 
 export type PairsSearchRequest =
-  | SearchCommonRequest
-  | XOR<SearchByAssetRequest, SearchByAssetsRequest>;
+  SearchCommonRequest | XOR<SearchByAssetRequest, SearchByAssetsRequest>;
 
 export type PairsRepo = Repo<
   PairsGetRequest,

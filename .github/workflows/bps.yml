@@ -37,7 +37,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Rust stable
-        uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           toolchain: stable
           components: rustfmt, clippy, llvm-tools-preview
@@ -51,12 +51,12 @@ jobs:
             libpq-dev
 
       - name: Install cargo-nextest, cargo-llvm-cov, cargo-deny, cargo-machete
-        uses: taiki-e/install-action@4cef1412cce204788f482e778a0b9187f9626a29 # v2.87.21
+        uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
         with:
-          tool: cargo-nextest,cargo-llvm-cov,cargo-deny@0.20.2,cargo-machete
+          tool: cargo-nextest,cargo-llvm-cov,cargo-deny@0.22.3,cargo-machete
 
       - name: Cache Rust build artifacts
-        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: apps/blockchain-postgres-sync
           cache-on-failure: true
@@ -86,7 +86,7 @@ jobs:
 
       - name: Upload coverage to Codecov
         if: steps.test.outcome == 'success'
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           files: apps/blockchain-postgres-sync/codecov.json
           flags: bps

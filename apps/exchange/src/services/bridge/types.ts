@@ -91,11 +91,7 @@ export interface DepositLimits {
 }
 
 export type TransferStatus =
-  | 'completed'
-  | 'failed'
-  | 'pending_confirmation'
-  | 'pending_signatures'
-  | 'processing';
+  'completed' | 'failed' | 'pending_confirmation' | 'pending_signatures' | 'processing';
 
 export interface Transfer {
   amount: string;

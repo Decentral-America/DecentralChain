@@ -1,6 +1,6 @@
-# Use Node.js 24 LTS on Debian Trixie (glibc 2.41 for smart-tree compatibility)
-# renovate: image=node tag=24-trixie
-FROM node:24-trixie@sha256:be40f6a87b9b22215ddb20da0a2320a5c6d583fe3ee3b0024d9fa4f05b40c8fd
+# Use Node.js 26 LTS on Debian Trixie (glibc 2.41 for smart-tree compatibility)
+# renovate: image=node tag=26-trixie
+FROM node:26-trixie@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 
 # Install additional tools
 RUN apt-get update && apt-get install -y --no-install-recommends \

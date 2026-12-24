@@ -2,7 +2,7 @@ plugins {
     id "java-library"
     id "maven-publish"
     id "signing"
-    id "io.github.gradle-nexus.publish-plugin" version "1.3.0"
+    id "io.github.gradle-nexus.publish-plugin" version "2.0.0"
 }
 
 repositories {
@@ -26,11 +26,13 @@ ext {
 }
 
 group = "io.decentralchain"
-archivesBaseName = "groth16"
+base {
+    archivesName = "groth16"
+}
 version = artifactVersion()
 
 dependencies {
-    testImplementation 'junit:junit:4.13.1'
+    testImplementation 'junit:junit:4.13.2'
 }
 
 test {

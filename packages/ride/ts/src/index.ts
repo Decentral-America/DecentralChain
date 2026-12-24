@@ -113,9 +113,7 @@ export interface INode extends IPos {
 }
 
 export type TExprResultType =
-  | { type: string }
-  | { unionTypes: TExprResultType[] }
-  | { listOf: TExprResultType };
+  { type: string } | { unionTypes: TExprResultType[] } | { listOf: TExprResultType };
 
 export interface IExprNode extends Omit<INode, 'resultType'> {
   resultType: TExprResultType;

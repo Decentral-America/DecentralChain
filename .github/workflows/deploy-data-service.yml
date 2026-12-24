@@ -112,13 +112,13 @@ jobs:
         # Authenticate to avoid anonymous pull rate-limits (100 pulls/6h) when
         # docker/build-push-action pulls node:24-alpine base image.
         # Requires: org variable DOCKERHUB_USERNAME + org secret DOCKERHUB_TOKEN.
-        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
@@ -200,7 +200,7 @@ jobs:
   call-deploy:
     name: Deploy (${{ needs.resolve.outputs.network }})
     needs: [resolve]
-    uses: Decentral-America/infra/.github/workflows/deploy-container.yml@996c5fc332a05ad8b551c9c0317369df9899cd7d # main
+    uses: Decentral-America/infra/.github/workflows/deploy-container.yml@7e7be99182c8f7c58deb9a978a0270814297ecb5 # main
     with:
       network: ${{ needs.resolve.outputs.network }}
       image:   ghcr.io/decentral-america/data-service:${{ github.sha }}
