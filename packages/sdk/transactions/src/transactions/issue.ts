@@ -44,7 +44,7 @@ export function issue(
     fee: checkForNFT(paramsOrTx) ? fee(paramsOrTx, 100000) : fee(paramsOrTx, 100000000),
     id: '',
     name: paramsOrTx.name,
-    proofs: paramsOrTx.proofs ?? [],
+    proofs: paramsOrTx.proofs || [],
     quantity: paramsOrTx.quantity,
     reissuable: paramsOrTx.reissuable || false,
     script: paramsOrTx.script == null ? null : (base64Prefix(paramsOrTx.script) as string),

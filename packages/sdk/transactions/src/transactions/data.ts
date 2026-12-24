@@ -134,7 +134,7 @@ export function data(
     data: dataEntriesWithTypes as DataTransactionEntry[],
     fee: fee(paramsOrTx, computedFee),
     id: '',
-    proofs: paramsOrTx.proofs ?? [],
+    proofs: paramsOrTx.proofs || [],
     senderPublicKey,
     timestamp: _timestamp,
     type,

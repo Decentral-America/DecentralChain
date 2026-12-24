@@ -52,7 +52,7 @@ export function transfer(
     fee: fee(paramsOrTx, 100000),
     feeAssetId: normalizeAssetId(paramsOrTx.feeAssetId ?? null),
     id: '',
-    proofs: paramsOrTx.proofs ?? [],
+    proofs: paramsOrTx.proofs || [],
     recipient: paramsOrTx.recipient,
     senderPublicKey,
     timestamp: paramsOrTx.timestamp || Date.now(),

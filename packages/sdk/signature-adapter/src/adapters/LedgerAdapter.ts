@@ -38,7 +38,9 @@ export class LedgerAdapter extends Adapter {
   }
 
   public static override isAvailable() {
-    LedgerAdapter._hasConnectionPromise ??= LedgerAdapter._ledger.probeDevice();
+    if (!LedgerAdapter._hasConnectionPromise) {
+      LedgerAdapter._hasConnectionPromise = LedgerAdapter._ledger.probeDevice();
+    }
 
     return LedgerAdapter._hasConnectionPromise.then(
       () => {

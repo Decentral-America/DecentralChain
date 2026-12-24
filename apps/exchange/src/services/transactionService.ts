@@ -219,7 +219,7 @@ export const transactionService = {
         `/transactions/address/${address}/limit/${limit}`,
       );
       // API returns array of arrays, take first element
-      return data[0] ?? [];
+      return data[0] || [];
     } catch (error) {
       logger.error('Failed to fetch transaction history:', error);
       throw error;

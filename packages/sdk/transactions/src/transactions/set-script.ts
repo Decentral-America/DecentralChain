@@ -53,7 +53,7 @@ export function setScript(
     chainId: networkByte(paramsOrTx.chainId, 63),
     fee: fee(paramsOrTx, computedFee),
     id: '',
-    proofs: paramsOrTx.proofs ?? [],
+    proofs: paramsOrTx.proofs || [],
     script: base64Prefix(paramsOrTx.script),
     senderPublicKey,
     timestamp: paramsOrTx.timestamp || Date.now(),

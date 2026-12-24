@@ -42,7 +42,7 @@ export function sponsorship(
     fee: fee(paramsOrTx, 1e5),
     id: '',
     minSponsoredAssetFee: paramsOrTx.minSponsoredAssetFee ?? 0,
-    proofs: paramsOrTx.proofs ?? [],
+    proofs: paramsOrTx.proofs || [],
     senderPublicKey,
     timestamp: paramsOrTx.timestamp || Date.now(),
     type,

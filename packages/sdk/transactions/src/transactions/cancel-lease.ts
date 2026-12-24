@@ -41,7 +41,7 @@ export function cancelLease(
     fee: fee(paramsOrTx, 100000),
     id: '',
     leaseId: paramsOrTx.leaseId,
-    proofs: paramsOrTx.proofs ?? [],
+    proofs: paramsOrTx.proofs || [],
     senderPublicKey,
     timestamp: paramsOrTx.timestamp || Date.now(),
     type,

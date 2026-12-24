@@ -48,7 +48,7 @@ export function invokeExpression(
     fee: fee(paramsOrTx, 500000),
     feeAssetId: normalizeAssetId(paramsOrTx.feeAssetId ?? null),
     id: '',
-    proofs: paramsOrTx.proofs ?? [],
+    proofs: paramsOrTx.proofs || [],
     senderPublicKey,
     timestamp: paramsOrTx.timestamp || Date.now(),
     type,

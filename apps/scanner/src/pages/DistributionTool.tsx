@@ -315,7 +315,7 @@ export default function DistributionTool() {
   };
 
   const isLoading = assetLoading || distributionLoading;
-  const error = assetError ?? distributionError;
+  const error = assetError || distributionError;
   const safeMaxHeight = Math.max(1, latestHeight - HEIGHT_BUFFER);
   const absoluteMinHeight = Math.max(1, latestHeight - MAX_ROLLBACK);
 
