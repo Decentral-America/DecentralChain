@@ -76,7 +76,7 @@ services:
 
   # ── Blockchain Postgres Sync (BPS) ──────────────────────────────────────────
   dcc-bps:
-    image: ghcr.io/decentral-america/blockchain-postgres-sync:latest@sha256:0c41de82ee0a9efc3e4231c1f5cca9267ee99782277d7af0e95b5d9d212055a9
+    image: ghcr.io/decentral-america/blockchain-postgres-sync:latest@sha256:85a092210cc1d5344463f7fd6335b276463e28083e1bc1f606c70ebefce85c73
     container_name: dcc-test-bps
     depends_on:
       dcc-node:

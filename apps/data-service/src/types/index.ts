@@ -49,9 +49,7 @@ export type Repo<GetRequest, MgetRequest, SearchRequest, Response> = RepoGet<Get
   RepoSearch<SearchRequest, Response>;
 
 export type RepoResponse<Response> =
-  | Option.Option<Response>
-  | Option.Option<Response>[]
-  | RepoSearchResponse<Response>;
+  Option.Option<Response> | Option.Option<Response>[] | RepoSearchResponse<Response>;
 
 export { AssetInfo };
 export type Asset = Serializable<'asset', AssetInfo | null>;

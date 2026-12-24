@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.14/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "assist": {
     "actions": {
       "source": {
@@ -74,12 +74,8 @@
         "noUnusedVariables": "error"
       },
       "nursery": {
-        "noDuplicateSelectors": "warn",
         "noFloatingPromises": "error",
-        "noInlineStyles": "warn",
         "noMisusedPromises": "error",
-        "noUntrustedLicenses": "warn",
-        "useImportsFirst": "error",
         "useNullishCoalescing": "warn"
       },
       "preset": "recommended",
@@ -88,8 +84,10 @@
       },
       "style": {
         "noCommonJs": "error",
+        "noInlineStyles": "warn",
         "noNamespace": "error",
         "useConst": "error",
+        "useImportsFirst": "error",
         "useImportType": {
           "level": "error",
           "options": {
@@ -106,10 +104,20 @@
         },
         "noDeprecatedImports": "warn",
         "noDuplicateDependencies": "warn",
+        "noDuplicateSelectors": "warn",
         "noImportCycles": "error",
         "noNestedPromises": "error",
+        "noUntrustedLicenses": "warn",
         "noUnusedExpressions": "error"
       }
+    }
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    },
+    "linter": {
+      "enabled": false
     }
   },
   "overrides": [
@@ -270,7 +278,7 @@
       "includes": ["**/*.spec.ts", "**/*.spec.tsx", "**/*.test.ts", "**/*.test.tsx"],
       "linter": {
         "rules": {
-          "nursery": {
+          "style": {
             "useImportsFirst": "off"
           }
         }
@@ -283,5 +291,13 @@
     "defaultBranch": "main",
     "enabled": true,
     "useIgnoreFile": true
+  },
+  "yaml": {
+    "formatter": {
+      "enabled": false
+    },
+    "linter": {
+      "enabled": false
+    }
   }
 }

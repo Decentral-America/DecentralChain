@@ -1,3 +1,4 @@
+// biome-ignore-all lint/nursery/noFloatingPromises: every property here is synchronous, so fc.assert returns void
 /**
  * Property-based tests using fast-check.
  *
@@ -7,7 +8,7 @@
  * counterexamples when a property fails.
  */
 
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, test } from 'vitest';
 import {
   address,

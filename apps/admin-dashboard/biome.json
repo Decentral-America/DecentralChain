@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.14/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "assist": {
     "actions": {
       "source": {
@@ -8,8 +8,12 @@
     }
   },
   "css": {
-    "formatter": { "enabled": false },
-    "linter": { "enabled": false },
+    "formatter": {
+      "enabled": false
+    },
+    "linter": {
+      "enabled": false
+    },
     "parser": {
       "tailwindDirectives": true
     }
@@ -49,9 +53,6 @@
         "noUnusedImports": "error",
         "noUnusedVariables": "error"
       },
-      "nursery": {
-        "noInlineStyles": "off"
-      },
       "preset": "recommended",
       "security": {
         "noDangerouslySetInnerHtml": "error",
@@ -59,6 +60,7 @@
         "noSecrets": "off"
       },
       "style": {
+        "noInlineStyles": "off",
         "useConst": "error",
         "useImportType": "error",
         "useTemplate": "error"
@@ -67,7 +69,9 @@
         "noArrayIndexKey": "error",
         "noConsole": {
           "level": "warn",
-          "options": { "allow": ["warn", "error"] }
+          "options": {
+            "allow": ["warn", "error"]
+          }
         },
         "noDoubleEquals": "error",
         "noExplicitAny": "error"

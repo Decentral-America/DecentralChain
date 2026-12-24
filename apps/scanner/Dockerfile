@@ -1,9 +1,9 @@
 # ── Stage 1: Build ──────────────────────────────────────────────────────────
-# renovate: image=node tag=24-alpine
-FROM node:24-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1 AS base
+# renovate: image=node tag=26-alpine
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
+RUN npm install -g corepack@0.37.0 && corepack enable
 
 # -----------------------------------------------------------------------------
 # Workspace manifests: the package.json of every app and of e2e, nothing else.
@@ -12,8 +12,8 @@ RUN corepack enable
 # manifests keeps the install valid without pulling the other apps' sources, and
 # this stage's output changes only when a manifest does, so the cache holds.
 # -----------------------------------------------------------------------------
-# renovate: image=node tag=24-alpine
-FROM node:24-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1 AS manifests
+# renovate: image=node tag=26-alpine
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS manifests
 WORKDIR /src
 COPY apps ./apps
 COPY e2e ./e2e

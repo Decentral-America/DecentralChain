@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.14/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "assist": {
     "actions": {
       "source": {
@@ -8,8 +8,12 @@
     }
   },
   "css": {
-    "formatter": { "enabled": false },
-    "linter": { "enabled": false },
+    "formatter": {
+      "enabled": false
+    },
+    "linter": {
+      "enabled": false
+    },
     "parser": {
       "tailwindDirectives": true
     }
@@ -65,7 +69,9 @@
         "noArrayIndexKey": "error",
         "noConsole": {
           "level": "warn",
-          "options": { "allow": ["warn", "error"] }
+          "options": {
+            "allow": ["warn", "error"]
+          }
         },
         "noDoubleEquals": "error",
         "noExplicitAny": "error"
@@ -97,7 +103,7 @@
       "includes": ["src/pages/TransactionMap.tsx"],
       "linter": {
         "rules": {
-          "nursery": {
+          "style": {
             "noInlineStyles": "off"
           }
         }

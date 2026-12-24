@@ -56,6 +56,135 @@ const extractPeers = (data: PeerApiShape): Peer[] => {
   return ((data as IAllConnectedResponse | IAllResponse).peers as Peer[]) || [];
 };
 
+const PeerTable = ({
+  peers,
+  isLoading,
+  geoByIp,
+  resolveNodeName,
+}: {
+  peers: PeerApiShape;
+  isLoading: boolean;
+  geoByIp: ReturnType<typeof usePeerGeo>;
+  resolveNodeName: (peer: Peer) => string | null;
+}) => {
+  const { t } = useLanguage();
+  const peerList = extractPeers(peers);
+
+  return (
+    <div className="overflow-x-auto">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>{t('address')}</TableHead>
+            <TableHead>{t('declaredAddress')}</TableHead>
+            <TableHead>{t('nodeName')}</TableHead>
+            <TableHead>{t('country')}</TableHead>
+            <TableHead>{t('uiGreenHost')}</TableHead>
+            <TableHead>{t('lastSeen')}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {isLoading ? (
+            Array.from({ length: 5 }, (_, skeletonIndex) => `skeleton-${skeletonIndex}`).map(
+              (skeletonKey) => (
+                <TableRow key={skeletonKey}>
+                  <TableCell>
+                    <Skeleton className="h-4 w-32" />
+                  </TableCell>
+                  <TableCell>
+                    <Skeleton className="h-4 w-40" />
+                  </TableCell>
+                  <TableCell>
+                    <Skeleton className="h-4 w-24" />
+                  </TableCell>
+                  <TableCell>
+                    <Skeleton className="h-4 w-24" />
+                  </TableCell>
+                  <TableCell>
+                    <Skeleton className="h-4 w-16" />
+                  </TableCell>
+                  <TableCell>
+                    <Skeleton className="h-4 w-28" />
+                  </TableCell>
+                </TableRow>
+              ),
+            )
+          ) : peerList.length > 0 ? (
+            peerList.map((peer) => {
+              const address = peer.address || peer.declaredAddress;
+              const ip = extractIp(address);
+              const peerGeo = ip ? geoByIp[ip] : undefined;
+              const geo = peerGeo?.geo;
+              const green = peerGeo?.green;
+              const nodeName = resolveNodeName(peer) ?? t('unknownNode');
+
+              return (
+                <TableRow key={peer.address || peer.declaredAddress || nodeName}>
+                  <TableCell className="font-mono text-sm">{peer.address || 'N/A'}</TableCell>
+                  <TableCell className="font-mono text-sm">
+                    {peer.declaredAddress || 'N/A'}
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-2">{nodeName}</div>
+                  </TableCell>
+                  <TableCell>
+                    {geo ? (
+                      <div className="flex items-center gap-2">
+                        <MapPin className="w-3 h-3 text-muted-foreground" />
+                        <span>{[geo.city, geo.country].filter(Boolean).join(', ')}</span>
+                        {geo.countryCode && (
+                          <span className="text-xl">
+                            {String.fromCodePoint(
+                              ...[...geo.countryCode.toUpperCase()].map(
+                                (c) => 127397 + c.charCodeAt(0),
+                              ),
+                            )}
+                          </span>
+                        )}
+                      </div>
+                    ) : peerGeo?.isLoading ? (
+                      <Skeleton className="h-4 w-24" />
+                    ) : (
+                      <span className="text-muted-foreground">—</span>
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    {green ? (
+                      green.green ? (
+                        <Badge className="bg-success/10 text-success gap-1">
+                          <Leaf className="w-3 h-3" />
+                          {t('uiGreen')}
+                        </Badge>
+                      ) : (
+                        <Badge variant="secondary" className="gap-1">
+                          {t('uiStandard')}
+                        </Badge>
+                      )
+                    ) : peerGeo?.isLoading ? (
+                      <Skeleton className="h-4 w-16" />
+                    ) : (
+                      <span className="text-muted-foreground">—</span>
+                    )}
+                  </TableCell>
+                  <TableCell className="text-sm text-muted-foreground">
+                    {peer.lastSeen ? fromUnix(peer.lastSeen) : 'N/A'}
+                  </TableCell>
+                </TableRow>
+              );
+            })
+          ) : (
+            <TableRow>
+              <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
+                {t('noPeersFound')}
+              </TableCell>
+            </TableRow>
+          )}
+        </TableBody>
+      </Table>
+    </div>
+  );
+};
+
 export const meta = () => pageMeta('Peers');
 
 export default function Peers() {
@@ -125,124 +254,6 @@ export default function Peers() {
     );
     return (
       (typeof registration?.node_name === 'string' ? registration.node_name : null) ?? peerNodeName
-    );
-  };
-
-  const PeerTable = ({ peers, isLoading }: { peers: PeerApiShape; isLoading: boolean }) => {
-    const peerList = extractPeers(peers);
-
-    return (
-      <div className="overflow-x-auto">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{t('address')}</TableHead>
-              <TableHead>{t('declaredAddress')}</TableHead>
-              <TableHead>{t('nodeName')}</TableHead>
-              <TableHead>{t('country')}</TableHead>
-              <TableHead>{t('uiGreenHost')}</TableHead>
-              <TableHead>{t('lastSeen')}</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {isLoading ? (
-              Array.from({ length: 5 }, (_, skeletonIndex) => `skeleton-${skeletonIndex}`).map(
-                (skeletonKey) => (
-                  <TableRow key={skeletonKey}>
-                    <TableCell>
-                      <Skeleton className="h-4 w-32" />
-                    </TableCell>
-                    <TableCell>
-                      <Skeleton className="h-4 w-40" />
-                    </TableCell>
-                    <TableCell>
-                      <Skeleton className="h-4 w-24" />
-                    </TableCell>
-                    <TableCell>
-                      <Skeleton className="h-4 w-24" />
-                    </TableCell>
-                    <TableCell>
-                      <Skeleton className="h-4 w-16" />
-                    </TableCell>
-                    <TableCell>
-                      <Skeleton className="h-4 w-28" />
-                    </TableCell>
-                  </TableRow>
-                ),
-              )
-            ) : peerList.length > 0 ? (
-              peerList.map((peer) => {
-                const address = peer.address || peer.declaredAddress;
-                const ip = extractIp(address);
-                const peerGeo = ip ? geoByIp[ip] : undefined;
-                const geo = peerGeo?.geo;
-                const green = peerGeo?.green;
-                const nodeName = resolveNodeName(peer) ?? t('unknownNode');
-
-                return (
-                  <TableRow key={peer.address || peer.declaredAddress || nodeName}>
-                    <TableCell className="font-mono text-sm">{peer.address || 'N/A'}</TableCell>
-                    <TableCell className="font-mono text-sm">
-                      {peer.declaredAddress || 'N/A'}
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-2">{nodeName}</div>
-                    </TableCell>
-                    <TableCell>
-                      {geo ? (
-                        <div className="flex items-center gap-2">
-                          <MapPin className="w-3 h-3 text-muted-foreground" />
-                          <span>{[geo.city, geo.country].filter(Boolean).join(', ')}</span>
-                          {geo.countryCode && (
-                            <span className="text-xl">
-                              {String.fromCodePoint(
-                                ...[...geo.countryCode.toUpperCase()].map(
-                                  (c) => 127397 + c.charCodeAt(0),
-                                ),
-                              )}
-                            </span>
-                          )}
-                        </div>
-                      ) : peerGeo?.isLoading ? (
-                        <Skeleton className="h-4 w-24" />
-                      ) : (
-                        <span className="text-muted-foreground">—</span>
-                      )}
-                    </TableCell>
-                    <TableCell>
-                      {green ? (
-                        green.green ? (
-                          <Badge className="bg-success/10 text-success gap-1">
-                            <Leaf className="w-3 h-3" />
-                            {t('uiGreen')}
-                          </Badge>
-                        ) : (
-                          <Badge variant="secondary" className="gap-1">
-                            {t('uiStandard')}
-                          </Badge>
-                        )
-                      ) : peerGeo?.isLoading ? (
-                        <Skeleton className="h-4 w-16" />
-                      ) : (
-                        <span className="text-muted-foreground">—</span>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {peer.lastSeen ? fromUnix(peer.lastSeen) : 'N/A'}
-                    </TableCell>
-                  </TableRow>
-                );
-              })
-            ) : (
-              <TableRow>
-                <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
-                  {t('noPeersFound')}
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </div>
     );
   };
 
@@ -354,19 +365,39 @@ export default function Peers() {
             </div>
 
             <TabsContent value="connected" className="mt-6">
-              <PeerTable peers={connected} isLoading={connectedLoading} />
+              <PeerTable
+                geoByIp={geoByIp}
+                resolveNodeName={resolveNodeName}
+                peers={connected}
+                isLoading={connectedLoading}
+              />
             </TabsContent>
 
             <TabsContent value="all" className="mt-6">
-              <PeerTable peers={all} isLoading={allLoading} />
+              <PeerTable
+                geoByIp={geoByIp}
+                resolveNodeName={resolveNodeName}
+                peers={all}
+                isLoading={allLoading}
+              />
             </TabsContent>
 
             <TabsContent value="suspended" className="mt-6">
-              <PeerTable peers={suspended} isLoading={suspendedLoading} />
+              <PeerTable
+                geoByIp={geoByIp}
+                resolveNodeName={resolveNodeName}
+                peers={suspended}
+                isLoading={suspendedLoading}
+              />
             </TabsContent>
 
             <TabsContent value="blacklisted" className="mt-6">
-              <PeerTable peers={blacklisted} isLoading={blacklistedLoading} />
+              <PeerTable
+                geoByIp={geoByIp}
+                resolveNodeName={resolveNodeName}
+                peers={blacklisted}
+                isLoading={blacklistedLoading}
+              />
             </TabsContent>
           </Tabs>
         </CardContent>

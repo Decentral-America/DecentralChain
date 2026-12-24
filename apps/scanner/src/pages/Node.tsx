@@ -8,6 +8,39 @@ import { pageMeta } from '@/lib/page-meta';
 import { useLanguage } from '../components/contexts/LanguageContext';
 import { fromUnix } from '../components/utils/formatters';
 
+const InfoCard = ({
+  title,
+  value,
+  icon: Icon,
+  badge,
+  loading,
+}: {
+  title: string;
+  value: string;
+  icon: LucideIcon;
+  badge?: string;
+  loading: boolean;
+}) => (
+  <Card className="border-none shadow-lg">
+    <CardContent className="p-6">
+      <div className="flex items-start justify-between">
+        <div className="flex-1">
+          <p className="text-sm text-muted-foreground mb-2">{title}</p>
+          {loading ? (
+            <Skeleton className="h-8 w-32" />
+          ) : (
+            <p className="text-2xl font-bold">{value}</p>
+          )}
+          {badge && <Badge className="mt-2">{badge}</Badge>}
+        </div>
+        <div className="p-3 bg-info/10 rounded-xl">
+          <Icon className="w-6 h-6 text-info" />
+        </div>
+      </div>
+    </CardContent>
+  </Card>
+);
+
 export const meta = () => pageMeta('Node');
 
 export default function Node() {
@@ -23,37 +56,6 @@ export default function Node() {
     queryKey: ['nodeVersion'],
   });
 
-  const InfoCard = ({
-    title,
-    value,
-    icon: Icon,
-    badge,
-  }: {
-    title: string;
-    value: string;
-    icon: LucideIcon;
-    badge?: string;
-  }) => (
-    <Card className="border-none shadow-lg">
-      <CardContent className="p-6">
-        <div className="flex items-start justify-between">
-          <div className="flex-1">
-            <p className="text-sm text-muted-foreground mb-2">{title}</p>
-            {statusLoading || versionLoading ? (
-              <Skeleton className="h-8 w-32" />
-            ) : (
-              <p className="text-2xl font-bold">{value}</p>
-            )}
-            {badge && <Badge className="mt-2">{badge}</Badge>}
-          </div>
-          <div className="p-3 bg-info/10 rounded-xl">
-            <Icon className="w-6 h-6 text-info" />
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  );
-
   return (
     <div className="space-y-6">
       <div>
@@ -65,19 +67,27 @@ export default function Node() {
 
       {/* Quick Stats */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <InfoCard title={t('nodeVersion')} value={version?.version || 'N/A'} icon={Server} />
         <InfoCard
+          loading={statusLoading || versionLoading}
+          title={t('nodeVersion')}
+          value={version?.version || 'N/A'}
+          icon={Server}
+        />
+        <InfoCard
+          loading={statusLoading || versionLoading}
           title={t('stateHeight')}
           value={status?.stateHeight?.toLocaleString() || 'N/A'}
           icon={Activity}
         />
         <InfoCard
+          loading={statusLoading || versionLoading}
           title={t('blockGeneratorStatus')}
           value={status?.blockGeneratorStatus || 'N/A'}
           icon={Zap}
           badge={status?.blockGeneratorStatus === 'active' ? t('active') : t('inactive')}
         />
         <InfoCard
+          loading={statusLoading || versionLoading}
           title={t('historyReplier')}
           value={status?.historyReplierEnabled ? t('enabled') : t('disabled')}
           icon={Database}

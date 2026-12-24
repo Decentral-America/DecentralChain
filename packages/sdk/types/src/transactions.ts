@@ -545,9 +545,7 @@ export type PaymentTransactionFromNode<LONG = Long> = SignedTransaction<PaymentT
   };
 
 export type IssueTransaction<LONG = Long> =
-  | IssueTransactionV1<LONG>
-  | IssueTransactionV2<LONG>
-  | IssueTransactionV3<LONG>;
+  IssueTransactionV1<LONG> | IssueTransactionV2<LONG> | IssueTransactionV3<LONG>;
 
 export type IssueTransactionFromNode<LONG = Long> = SignedTransaction<IssueTransaction<LONG>> &
   WithId &
@@ -558,9 +556,7 @@ export type IssueTransactionFromNode<LONG = Long> = SignedTransaction<IssueTrans
   };
 
 export type TransferTransaction<LONG = Long> =
-  | TransferTransactionV1<LONG>
-  | TransferTransactionV2<LONG>
-  | TransferTransactionV3<LONG>;
+  TransferTransactionV1<LONG> | TransferTransactionV2<LONG> | TransferTransactionV3<LONG>;
 
 export type TransferTransactionFromNode<LONG = Long> = SignedTransaction<
   TransferTransaction<LONG>
@@ -570,9 +566,7 @@ export type TransferTransactionFromNode<LONG = Long> = SignedTransaction<
   WithApiMixin;
 
 export type LeaseTransaction<LONG = Long> =
-  | LeaseTransactionV1<LONG>
-  | LeaseTransactionV2<LONG>
-  | LeaseTransactionV3<LONG>;
+  LeaseTransactionV1<LONG> | LeaseTransactionV2<LONG> | LeaseTransactionV3<LONG>;
 
 export type LeaseTransactionFromNode<LONG = Long> = SignedTransaction<LeaseTransaction<LONG>> &
   WithId &
@@ -583,9 +577,7 @@ export type LeaseTransactionFromNode<LONG = Long> = SignedTransaction<LeaseTrans
   };
 
 export type BurnTransaction<LONG = Long> =
-  | BurnTransactionV1<LONG>
-  | BurnTransactionV2<LONG>
-  | BurnTransactionV3<LONG>;
+  BurnTransactionV1<LONG> | BurnTransactionV2<LONG> | BurnTransactionV3<LONG>;
 
 export type BurnTransactionFromNode<LONG = Long> = SignedTransaction<BurnTransaction<LONG>> &
   WithId &
@@ -595,9 +587,7 @@ export type BurnTransactionFromNode<LONG = Long> = SignedTransaction<BurnTransac
   };
 
 export type ReissueTransaction<LONG = Long> =
-  | ReissueTransactionV1<LONG>
-  | ReissueTransactionV2<LONG>
-  | ReissueTransactionV3<LONG>;
+  ReissueTransactionV1<LONG> | ReissueTransactionV2<LONG> | ReissueTransactionV3<LONG>;
 
 export type ReissueTransactionFromNode<LONG = Long> = SignedTransaction<ReissueTransaction<LONG>> &
   WithId &
@@ -607,9 +597,7 @@ export type ReissueTransactionFromNode<LONG = Long> = SignedTransaction<ReissueT
   };
 
 export type CancelLeaseTransaction<LONG = Long> =
-  | CancelLeaseTransactionV1<LONG>
-  | CancelLeaseTransactionV2<LONG>
-  | CancelLeaseTransactionV3<LONG>;
+  CancelLeaseTransactionV1<LONG> | CancelLeaseTransactionV2<LONG> | CancelLeaseTransactionV3<LONG>;
 
 export type CancelLeaseTransactionFromNode<LONG = Long> = SignedTransaction<
   CancelLeaseTransaction<LONG>
@@ -633,9 +621,7 @@ export type CancelLeaseTransactionFromNode<LONG = Long> = SignedTransaction<
   };
 
 export type AliasTransaction<LONG = Long> =
-  | AliasTransactionV1<LONG>
-  | AliasTransactionV2<LONG>
-  | AliasTransactionV3<LONG>;
+  AliasTransactionV1<LONG> | AliasTransactionV2<LONG> | AliasTransactionV3<LONG>;
 
 export type AliasTransactionFromNode<LONG = Long> = SignedTransaction<AliasTransaction<LONG>> &
   WithId &
@@ -645,8 +631,7 @@ export type AliasTransactionFromNode<LONG = Long> = SignedTransaction<AliasTrans
   };
 
 export type MassTransferTransaction<LONG = Long> =
-  | MassTransferTransactionV1<LONG>
-  | MassTransferTransactionV2<LONG>;
+  MassTransferTransactionV1<LONG> | MassTransferTransactionV2<LONG>;
 
 export type MassTransferTransactionFromNode<LONG = Long> = SignedTransaction<
   MassTransferTransaction<LONG>
@@ -669,8 +654,7 @@ export type DataTransactionFromNode<LONG = Long> = SignedTransaction<DataTransac
   };
 
 export type SetScriptTransaction<LONG = Long> =
-  | SetScriptTransactionV1<LONG>
-  | SetScriptTransactionV2<LONG>;
+  SetScriptTransactionV1<LONG> | SetScriptTransactionV2<LONG>;
 
 export type SetScriptTransactionFromNode<LONG = Long> = SignedTransaction<
   SetScriptTransaction<LONG>
@@ -682,8 +666,7 @@ export type SetScriptTransactionFromNode<LONG = Long> = SignedTransaction<
   };
 
 export type SponsorshipTransaction<LONG = Long> =
-  | SponsorshipTransactionV1<LONG>
-  | SponsorshipTransactionV2<LONG>;
+  SponsorshipTransactionV1<LONG> | SponsorshipTransactionV2<LONG>;
 
 export type SponsorshipTransactionFromNode<LONG = Long> = SignedTransaction<
   SponsorshipTransaction<LONG>
@@ -695,9 +678,7 @@ export type SponsorshipTransactionFromNode<LONG = Long> = SignedTransaction<
   };
 
 export type ExchangeTransaction<LONG = Long> =
-  | ExchangeTransactionV1<LONG>
-  | ExchangeTransactionV2<LONG>
-  | ExchangeTransactionV3<LONG>;
+  ExchangeTransactionV1<LONG> | ExchangeTransactionV2<LONG> | ExchangeTransactionV3<LONG>;
 
 export type ExchangeTransactionFromNode<LONG = Long> = SignedTransaction<
   ExchangeTransaction<LONG>
@@ -709,8 +690,7 @@ export type ExchangeTransactionFromNode<LONG = Long> = SignedTransaction<
   };
 
 export type SetAssetScriptTransaction<LONG = Long> =
-  | SetAssetScriptTransactionV1<LONG>
-  | SetAssetScriptTransactionV2<LONG>;
+  SetAssetScriptTransactionV1<LONG> | SetAssetScriptTransactionV2<LONG>;
 
 export type SetAssetScriptTransactionFromNode<LONG = Long> = SignedTransaction<
   SetAssetScriptTransaction<LONG>
@@ -722,8 +702,7 @@ export type SetAssetScriptTransactionFromNode<LONG = Long> = SignedTransaction<
   };
 
 export type InvokeScriptTransaction<LONG = Long> =
-  | InvokeScriptTransactionV1<LONG>
-  | InvokeScriptTransactionV2<LONG>;
+  InvokeScriptTransactionV1<LONG> | InvokeScriptTransactionV2<LONG>;
 
 export type InvokeScriptTransactionFromNode<LONG = Long> = SignedTransaction<
   InvokeScriptTransaction<LONG>

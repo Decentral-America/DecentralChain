@@ -212,7 +212,7 @@ export function useAnnounce() {
     setAnnouncement({ message, politeness });
   };
 
-  const LiveRegionComponent = () => (
+  const liveRegion = (
     <LiveRegion
       message={announcement.message}
       politeness={announcement.politeness}
@@ -220,7 +220,7 @@ export function useAnnounce() {
     />
   );
 
-  return { announce, LiveRegionComponent };
+  return { announce, liveRegion };
 }
 
 /**

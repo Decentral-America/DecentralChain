@@ -23,6 +23,44 @@ import { useBlockHeight, useLatestBlock } from '../hooks/useBlockPolling';
 import { useBlockHeaders } from '../hooks/useBlocks';
 import { useNodeVersion } from '../hooks/useNode';
 
+const StatCard = ({
+  title,
+  value,
+  icon: Icon,
+  gradient,
+  badge,
+}: {
+  title: string;
+  value: string;
+  icon: LucideIcon;
+  gradient: string;
+  badge?: string;
+}) => (
+  <Card className="relative overflow-hidden border-none shadow-lg hover:shadow-xl transition-shadow">
+    <div
+      className={`absolute top-0 right-0 w-32 h-32 ${gradient} rounded-full opacity-10 transform translate-x-12 -translate-y-12`}
+    />
+    <CardHeader className="pb-3">
+      <div className="flex items-center justify-between">
+        <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
+        <div className={`p-2.5 rounded-xl ${gradient} bg-opacity-20`}>
+          <Icon className={`w-5 h-5 ${gradient.replace('bg-', 'text-')}`} />
+        </div>
+      </div>
+    </CardHeader>
+    <CardContent>
+      <div className="flex items-end justify-between">
+        <p className="text-3xl font-bold text-foreground">{value}</p>
+        {badge && (
+          <Badge variant="secondary" className="mb-1">
+            {badge}
+          </Badge>
+        )}
+      </div>
+    </CardContent>
+  </Card>
+);
+
 export default function Dashboard() {
   const navigate = useNavigate();
   const [autoRefresh, setAutoRefresh] = useState<boolean>(true);
@@ -40,44 +78,6 @@ export default function Dashboard() {
     Math.max(1, currentHeight - 49),
     currentHeight,
     { enabled: currentHeight > 0, refetchInterval: autoRefresh ? 15_000 : false },
-  );
-
-  const StatCard = ({
-    title,
-    value,
-    icon: Icon,
-    gradient,
-    badge,
-  }: {
-    title: string;
-    value: string;
-    icon: LucideIcon;
-    gradient: string;
-    badge?: string;
-  }) => (
-    <Card className="relative overflow-hidden border-none shadow-lg hover:shadow-xl transition-shadow">
-      <div
-        className={`absolute top-0 right-0 w-32 h-32 ${gradient} rounded-full opacity-10 transform translate-x-12 -translate-y-12`}
-      />
-      <CardHeader className="pb-3">
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
-          <div className={`p-2.5 rounded-xl ${gradient} bg-opacity-20`}>
-            <Icon className={`w-5 h-5 ${gradient.replace('bg-', 'text-')}`} />
-          </div>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <div className="flex items-end justify-between">
-          <p className="text-3xl font-bold text-foreground">{value}</p>
-          {badge && (
-            <Badge variant="secondary" className="mb-1">
-              {badge}
-            </Badge>
-          )}
-        </div>
-      </CardContent>
-    </Card>
   );
 
   return (

@@ -22,14 +22,14 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 # ── Stage 1: build ────────────────────────────────────────────────────────────
-# renovate: image=node tag=24-alpine
-FROM node:24-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1 AS builder
+# renovate: image=node tag=26-alpine
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS builder
 ARG BUILD_MODE=production
 
 WORKDIR /app
 
 # Enable pnpm (version resolved from package.json#packageManager via corepack)
-RUN corepack enable
+RUN npm install -g corepack@0.37.0 && corepack enable
 
 # ── Dependency layer (cache-busts only when pnpm-lock.yaml changes) ──────────
 # pnpm fetch downloads all packages to the local store from the lockfile alone,
@@ -75,7 +75,7 @@ RUN pnpm --filter ./apps/exchange exec tsc -b && \
 # Minimal nginx:stable-alpine — no build tools, no source code, no secrets.
 # Runs as the non-root nginx user on port 8080.
 # renovate: image=nginx tag=stable-alpine
-FROM nginx:stable-alpine@sha256:0985e772fb9f729e6fa0980da05fca5d9c468e870eed43071545afa9d2e27d94 AS production
+FROM nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS production
 ARG NETWORK=mainnet
 
 # ── nginx configuration ───────────────────────────────────────────────────────

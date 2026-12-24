@@ -184,10 +184,7 @@ function getMassTransferFee(
   let price = transferPrice.mul(transfersCount);
 
   if (!price.div(minPriceStep).isInt()) {
-    price = price
-      .div(minPriceStep)
-      .roundTo(0, 0 as number)
-      .mul(minPriceStep);
+    price = price.div(minPriceStep).roundTo(0, BigNumber.ROUND_MODE.ROUND_UP).mul(minPriceStep);
   }
 
   return price.add(smartAssetExtraFee);

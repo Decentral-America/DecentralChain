@@ -10,6 +10,13 @@ const ThrowError = ({ shouldThrow }: { shouldThrow: boolean }): React.ReactEleme
   return <div>No Error</div>;
 };
 
+// Mutable flag to control throwing
+let shouldThrow = true;
+const MaybeThrow = () => {
+  if (shouldThrow) throw new Error('Test error');
+  return <div>Recovered</div>;
+};
+
 describe('ErrorBoundary', () => {
   // Suppress console.error for expected error logs
   const originalConsoleError = console.error;
@@ -41,12 +48,7 @@ describe('ErrorBoundary', () => {
   });
 
   it('recovers when Try Again is clicked', () => {
-    // Use a mutable ref to control throwing
-    let shouldThrow = true;
-    const MaybeThrow = () => {
-      if (shouldThrow) throw new Error('Test error');
-      return <div>Recovered</div>;
-    };
+    shouldThrow = true;
 
     render(
       <ErrorBoundary>

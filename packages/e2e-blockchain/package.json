@@ -15,12 +15,12 @@
     "@decentralchain/node-api-grpc": "workspace:*",
     "@decentralchain/transactions": "workspace:*",
     "@decentralchain/ts-lib-crypto": "workspace:*",
-    "@ethereumjs/rlp": "^10.1.3"
+    "@ethereumjs/rlp": "^10.2.0"
   },
   "devDependencies": {
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
-    "dotenv": "^18.0.4",
+    "dotenv": "^18.0.10",
     "vitest": "catalog:"
   },
   "nx": {

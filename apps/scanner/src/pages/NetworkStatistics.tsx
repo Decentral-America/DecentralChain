@@ -29,6 +29,41 @@ import {
 import { pageMeta } from '@/lib/page-meta';
 import { useLanguage } from '../components/contexts/LanguageContext';
 
+const StatCard = ({
+  title,
+  value,
+  icon: Icon,
+  color,
+  badge,
+  loading,
+}: {
+  title: string;
+  value: string | number;
+  icon: LucideIcon;
+  color: string;
+  badge?: string;
+  loading: boolean;
+}) => (
+  <Card className="border-none shadow-lg">
+    <CardContent className="p-6">
+      <div className="flex items-start justify-between">
+        <div className="flex-1">
+          <p className="text-sm text-muted-foreground mb-2">{title}</p>
+          {loading ? (
+            <Skeleton className="h-8 w-24" />
+          ) : (
+            <p className="text-2xl font-bold">{value}</p>
+          )}
+          {badge && <Badge className="mt-2">{badge}</Badge>}
+        </div>
+        <div className={`p-3 ${color} bg-opacity-20 rounded-xl`}>
+          <Icon className={`w-6 h-6 ${color}`} />
+        </div>
+      </div>
+    </CardContent>
+  </Card>
+);
+
 export const meta = () => pageMeta('Network Statistics');
 
 export default function NetworkStatistics() {
@@ -155,39 +190,6 @@ export default function NetworkStatistics() {
     };
   }, [recentBlocks]);
 
-  const StatCard = ({
-    title,
-    value,
-    icon: Icon,
-    color,
-    badge,
-  }: {
-    title: string;
-    value: string | number;
-    icon: LucideIcon;
-    color: string;
-    badge?: string;
-  }) => (
-    <Card className="border-none shadow-lg">
-      <CardContent className="p-6">
-        <div className="flex items-start justify-between">
-          <div className="flex-1">
-            <p className="text-sm text-muted-foreground mb-2">{title}</p>
-            {blocksLoading ? (
-              <Skeleton className="h-8 w-24" />
-            ) : (
-              <p className="text-2xl font-bold">{value}</p>
-            )}
-            {badge && <Badge className="mt-2">{badge}</Badge>}
-          </div>
-          <div className={`p-3 ${color} bg-opacity-20 rounded-xl`}>
-            <Icon className={`w-6 h-6 ${color}`} />
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  );
-
   return (
     <div className="space-y-6">
       <div>
@@ -200,24 +202,28 @@ export default function NetworkStatistics() {
       {/* Key Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatCard
+          loading={blocksLoading}
           title={t('avgBlockTime')}
           value={analytics ? `${analytics.avgBlockTime}s` : '...'}
           icon={Clock}
           color="text-info"
         />
         <StatCard
+          loading={blocksLoading}
           title={t('transactionsPerSecond')}
           value={analytics ? analytics.tps : '...'}
           icon={Zap}
           color="text-purple-600"
         />
         <StatCard
+          loading={blocksLoading}
           title={t('avgTxPerBlock')}
           value={analytics ? analytics.avgTxPerBlock : '...'}
           icon={BarChart3}
           color="text-success"
         />
         <StatCard
+          loading={blocksLoading}
           title={t('connectedPeers')}
           value={connectedPeers?.peers?.length || 0}
           icon={Network}

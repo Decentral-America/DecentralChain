@@ -11,7 +11,8 @@ export default mergeConfig(baseConfig, {
     coverage: {
       exclude: ['src/index.ts'],
       // lib/ and the server routes that carry auth and treasury logic.
-      include: ['src/lib/**/*.ts', 'src/routes/**/*.ts'],
+      // entry.server.tsx is listed explicitly: vitest 4 counted it, vitest 5 honours this list.
+      include: ['src/lib/**/*.ts', 'src/routes/**/*.ts', 'src/entry.server.tsx'],
       thresholds: {
         branches: 20,
         functions: 22,

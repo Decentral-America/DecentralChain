@@ -11,7 +11,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, type Mock, vi } from 'vitest';
 import { RecoveryPhraseStep } from '../steps/RecoveryPhraseStep';
 
 const WORDS =
@@ -21,6 +21,33 @@ const WORDS =
 
 type StepProps = Parameters<typeof RecoveryPhraseStep>[0];
 
+function Harness({
+  spies,
+  overrides,
+}: {
+  spies: Record<'onContinue' | 'onCopy' | 'onRetry' | 'onReveal', Mock>;
+  overrides: Partial<StepProps>;
+}) {
+  // Stands in for useCreateWallet, which owns `isRevealed` in the app.
+  const [isRevealed, setIsRevealed] = useState(false);
+  return (
+    <RecoveryPhraseStep
+      isCopied={false}
+      isRevealed={isRevealed}
+      onContinue={spies.onContinue}
+      onCopy={spies.onCopy}
+      onReveal={() => {
+        spies.onReveal();
+        setIsRevealed(true);
+      }}
+      onRetry={spies.onRetry}
+      seedError=""
+      words={WORDS}
+      {...overrides}
+    />
+  );
+}
+
 const setup = (overrides: Partial<StepProps> = {}) => {
   const spies = {
     onContinue: vi.fn(),
@@ -29,28 +56,7 @@ const setup = (overrides: Partial<StepProps> = {}) => {
     onReveal: vi.fn(),
   };
 
-  function Harness() {
-    // Stands in for useCreateWallet, which owns `isRevealed` in the app.
-    const [isRevealed, setIsRevealed] = useState(false);
-    return (
-      <RecoveryPhraseStep
-        isCopied={false}
-        isRevealed={isRevealed}
-        onContinue={spies.onContinue}
-        onCopy={spies.onCopy}
-        onReveal={() => {
-          spies.onReveal();
-          setIsRevealed(true);
-        }}
-        onRetry={spies.onRetry}
-        seedError=""
-        words={WORDS}
-        {...overrides}
-      />
-    );
-  }
-
-  render(<Harness />);
+  render(<Harness overrides={overrides} spies={spies} />);
   return spies;
 };
 

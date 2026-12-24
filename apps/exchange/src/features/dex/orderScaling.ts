@@ -99,8 +99,7 @@ export function coinsToTokens(coins: number | string, decimals: number): number 
 
 /** Result of preparing an order's integer values: either both coins, or why not. */
 export type OrderCoins =
-  | { ok: true; amountCoins: string; priceCoins: string }
-  | { ok: false; error: string };
+  { ok: true; amountCoins: string; priceCoins: string } | { ok: false; error: string };
 
 /**
  * Validate and scale an order's amount and price in one step.
