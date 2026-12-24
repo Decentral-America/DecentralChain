@@ -41,7 +41,7 @@ jobs:
     services:
       # PostgreSQL for data-service (optional — skip if only testing node interaction)
       postgres:
-        image: postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
+        image: postgres:18-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873
         env:
           POSTGRES_DB: dcc
           POSTGRES_USER: dcc

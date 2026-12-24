@@ -56,7 +56,7 @@ services:
 
   # ── PostgreSQL ───────────────────────────────────────────────────────────────
   dcc-postgres:
-    image: postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
+    image: postgres:18-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873
     container_name: dcc-test-postgres
     environment:
       POSTGRES_DB: dcc
