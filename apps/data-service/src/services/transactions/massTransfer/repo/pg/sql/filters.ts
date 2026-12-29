@@ -6,7 +6,8 @@ const byRecipient = (addressOrAlias: string) => (q: any) =>
   q
     .clone()
     .whereRaw(
-      `tfs.recipient_address = coalesce((select sender from txs_10 where alias = '${addressOrAlias}' limit 1), '${addressOrAlias}')`,
+      'tfs.recipient_address = coalesce((select sender from txs_10 where alias = ? limit 1), ?)',
+      [addressOrAlias, addressOrAlias],
     );
 
 const byTimeStamp = createByTimeStamp('txs_11');
