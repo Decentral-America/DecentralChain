@@ -66,8 +66,8 @@
  *   - `MobileHome` renders `MobileReceiveSheet`, which renders `BottomSheet`.
  *   - `MobileLayout` renders `MobileTabBar` (the kit's `TabBar` on the chrome
  *     material), which renders `MobileMenuDrawer`, a grouped `BottomSheet`.
- * The only DEV-gated mobile screens are `MobileWelcome` and `MobileMarkets`
- * (the `/mobile-preview*` tree in `routes/index.tsx`), not covered here.
+ * `MobileMarkets` is live too (`routes/index.tsx`, path `markets`) but not
+ * covered here. The only DEV-gated mobile screen is `MobileWelcome`.
  */
 import { Box, CssBaseline, Typography } from '@mui/material';
 import { ThemeProvider } from '@mui/material/styles';

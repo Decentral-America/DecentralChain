@@ -9,8 +9,7 @@ export interface LogoSubmission {
 
 /**
  * The protocol's own bound on an issued asset's name (4-16 UTF-8 bytes; see
- * `packages/sdk/transactions/src/validators/validators.ts` and the mirrored form
- * validation in `apps/exchange/src/lib/forms.ts`). The real caller is already
+ * `packages/sdk/transactions/src/validators/validators.ts`). The real caller is already
  * constrained to this, but the builder enforces it again itself — a guarantee
  * that only holds because of a bound enforced three layers away, in a
  * different package, stops holding the moment a second caller exists.

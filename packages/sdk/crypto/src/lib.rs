@@ -68,6 +68,10 @@ pub fn sign_bytes(private_key: Vec<u8>, message: Vec<u8>, random: Vec<u8>) -> Ve
 
 #[wasm_bindgen]
 pub fn verify_signature(public_key: Vec<u8>, message: Vec<u8>, signature: Vec<u8>) -> bool {
+    if signature.len() != 64 || public_key.len() != 32 {
+        return false;
+    }
+
     let mut sm: Vec<u32> = vec![0; 64 + message.len()];
     let mut m: Vec<u32> = vec![0; 64 + message.len()];
 

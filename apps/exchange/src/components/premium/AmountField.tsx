@@ -170,6 +170,9 @@ export function AmountField({
           value={value}
           disabled={disabled}
           onBlur={onBlur}
+          // Chromium steps a focused number input on mouse wheel, silently changing the
+          // amount; without focus the wheel scrolls the page instead.
+          onWheel={(e) => e.currentTarget.blur()}
           onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(e.target.value)}
           style={{ width: `${Math.max(1, (value || '0').length) + 0.5}ch` }}
         />

@@ -50,3 +50,12 @@ test('the account manager lists the one account', async ({ page, isMobile }) => 
   const only = isMobile ? 'No other accounts in your vault' : '1 wallet in your vault';
   await expect(page.getByText(only)).toBeVisible();
 });
+
+test('the phone menu opens the account manager', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'The menu sheet exists only at phone widths');
+  await visit(page, '/desktop/wallet');
+  await page.getByRole('button', { name: 'Profile and more' }).click();
+  await page.getByRole('button', { name: /account manager/i }).click();
+  await expect(page).toHaveURL(/\/desktop\/wallet\/account-manager$/);
+  await expect(page.getByText('No other accounts in your vault')).toBeVisible();
+});

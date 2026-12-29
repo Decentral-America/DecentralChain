@@ -37,6 +37,7 @@ const GROUPS: MenuGroup[] = [
       { icon: 'clipboard', label: 'Transactions', to: '/desktop/wallet/transactions' },
       { icon: 'trending', label: 'Leasing', to: '/desktop/wallet/leasing' },
       { icon: 'user', label: 'Aliases', to: '/desktop/wallet/aliases' },
+      { icon: 'user', label: 'Account manager', to: '/desktop/wallet/account-manager' },
     ],
     title: 'Wallet',
   },

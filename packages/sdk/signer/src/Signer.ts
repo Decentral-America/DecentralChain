@@ -185,7 +185,7 @@ export class Signer {
     options?: BroadcastOptions,
   ): Promise<BroadcastedTx<SignedTx<T>> | BroadcastedTx<Array<SignedTx<T>>>> {
     if (Array.isArray(toBroadcast)) {
-      return this._broadcastWire(toBroadcast);
+      return this._broadcastWire(toBroadcast, options);
     }
     return this._broadcastWire(toBroadcast, options);
   }
@@ -746,6 +746,7 @@ export class Signer {
       return broadcastTx(
         this._options.NODE_URL,
         txOrArr as unknown as SignedTransaction<Transaction>[],
+        options,
       ) as unknown as Promise<BroadcastedTx<SignedTx<T>[]>>;
     }
     return broadcastTx(

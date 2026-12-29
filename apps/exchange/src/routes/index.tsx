@@ -33,6 +33,7 @@ import { walletRoutes } from './walletRoutes';
 // mobile inside `MobilePageShell` for the chrome (header, gutters, rhythm).
 const Bridge = lazyPage(() => import('@/pages/Bridge'), 'Bridge');
 const Markets = lazyPage(() => import('@/pages/Markets'), 'Markets');
+const MobileMarkets = lazyPage(() => import('@/pages/mobile/MobileMarkets'), 'MobileMarkets');
 const OrderBook = lazyPage(() => import('@/pages/OrderBook'), 'OrderBook');
 const Analytics = lazyPage(() => import('@/pages/Analytics'), 'Analytics');
 const Messages = lazyPage(() => import('@/pages/Messages'), 'Messages');
@@ -164,19 +165,7 @@ export const router = createBrowserRouter([
                     path: 'bridge',
                   },
                   {
-                    element: (
-                      <ResponsiveScreen
-                        mobile={
-                          <MobilePageShell
-                            title="Markets"
-                            subtitle="Price overview across markets."
-                          >
-                            <Markets />
-                          </MobilePageShell>
-                        }
-                        desktop={<Markets />}
-                      />
-                    ),
+                    element: <ResponsiveScreen mobile={<MobileMarkets />} desktop={<Markets />} />,
                     path: 'markets',
                   },
                   {

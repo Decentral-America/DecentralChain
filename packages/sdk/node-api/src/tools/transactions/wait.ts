@@ -8,7 +8,7 @@ import { head, indexBy, prop, toArray, wait } from '../utils';
  * Default maximum wait time (5 minutes).
  * Prevents infinite polling if a transaction is never confirmed.
  */
-const DEFAULT_MAX_WAIT_MS = 5 * 60 * 1000;
+export const DEFAULT_MAX_WAIT_MS = 5 * 60 * 1000;
 
 export default function <T extends Transaction<TLong> & WithApiMixin>(
   base: string,
@@ -32,7 +32,6 @@ export default function <T extends Transaction<TLong> & WithApiMixin>(
 ): Promise<T | T[]> {
   const isOnce = !Array.isArray(tx);
   const start = Date.now();
-  const confirmed: T[] = [];
   const confirmations = options?.confirmations ?? 0;
   const maxWaitTime = options?.maxWaitTime ?? DEFAULT_MAX_WAIT_MS;
   const requestInterval = options?.requestInterval ?? 250;
@@ -51,12 +50,7 @@ export default function <T extends Transaction<TLong> & WithApiMixin>(
 
       const toRequest = list.filter((tx) => {
         const entry = hash[tx.id];
-        if (entry && entry.confirmations >= confirmations) {
-          confirmed.push(tx);
-          return false;
-        } else {
-          return true;
-        }
+        return !entry || entry.confirmations < confirmations;
       });
 
       if (!toRequest.length) {
@@ -71,13 +65,16 @@ export default function <T extends Transaction<TLong> & WithApiMixin>(
     });
   };
 
-  return waitTx(toArray(tx)).then(() => {
+  const all = toArray(tx);
+
+  // Resolve in the caller's order, not in the order the transactions were confirmed.
+  return waitTx(all).then(() => {
     if (isOnce) {
-      const first = head(confirmed);
+      const first = head(all);
       if (!first) throw new Error('Transaction not confirmed');
       return first;
     }
-    return confirmed;
+    return all.slice();
   });
 }
 

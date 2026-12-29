@@ -195,7 +195,9 @@ function makeStateUpdate(
   sender: string,
 ): TStateUpdate {
   const dApp = dAppParam ?? '';
-  const payments = payment.map((p) => ({ dApp, payment: p, sender }));
+  // The amounts below are merged in place, so work on copies: the caller's objects must stay
+  // untouched and every read of `stateUpdate` must give the same result.
+  const payments = payment.map((p) => ({ dApp, payment: { ...p }, sender }));
   const addField = <T extends object, K extends string>(array: T[], fieldName: K) =>
     array.map((item) => ({ ...item, [fieldName]: dApp }) as T & Record<K, string>);
   const transfers = addField(stateChanges.transfers, 'sender');
@@ -232,7 +234,7 @@ function makeStateUpdate(
         } else {
           payments.push({
             dApp: x.dApp,
-            payment: y,
+            payment: { ...y },
             sender: senderAddr,
           });
         }

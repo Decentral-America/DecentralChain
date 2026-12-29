@@ -1,46 +1,58 @@
 /**
  * Markets Page
- * Shows cryptocurrency market overview as a watchlist.
- *
- * The market feed is not wired up, so the rows are the page's existing
- * placeholders, labelled as such, and no row draws a trend line: there is no
- * price history to draw one from.
+ * The network's markets with their last price, 24h change and 24h volume.
  */
-
-import { Box } from '@mui/material';
-import { ComingSoon } from '@/components/feedback/ComingSoon';
+import { Alert, Box, CircularProgress } from '@mui/material';
+import { ChartCandlestick, WifiOff } from 'lucide-react';
+import { EmptyState } from '@/components/premium/EmptyState';
 import { MarketWatchlist } from '@/components/premium/MarketWatchlist';
+import { useMarkets } from '@/features/dex/useMarkets';
 import { PageFrame } from '@/layouts/PageFrame';
 
 export const Markets = () => {
-  const marketData = [
-    { change: 2.19, pair: 'DCC/USDT', price: '135.22', volume: '1.2M' },
-    { change: 1.85, pair: 'BTC/USDT', price: '42,567.10', volume: '15.3M' },
-    { change: -0.45, pair: 'ETH/USDT', price: '2,895.40', volume: '8.7M' },
-    { change: 0.34, pair: 'DCC/BTC', price: '0.00317', volume: '450K' },
-  ];
+  const { rows, statsFailed, status } = useMarkets();
 
   return (
     <PageFrame title="Markets" subtitle="Price overview across markets.">
-      <ComingSoon
-        title="Market data is not connected yet"
-        description="The figures below are placeholders, not live prices. Trade shows the real order book for a pair; this page will follow once the market feed is wired up."
-      >
-        <Box sx={{ maxWidth: 720 }}>
-          <MarketWatchlist
-            title="Watchlist"
-            caption="Placeholder figures"
-            rows={marketData.map((market) => ({
-              change: market.change,
-              changeLabel: `${market.change > 0 ? '+' : ''}${market.change.toFixed(2)}%`,
-              id: market.pair,
-              name: `Vol ${market.volume}`,
-              price: `$${market.price}`,
-              symbol: market.pair,
-            }))}
+      <Box sx={{ maxWidth: 720 }}>
+        {status === 'loading' ? (
+          <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
+            <CircularProgress aria-label="Loading markets" />
+          </Box>
+        ) : status === 'error' ? (
+          <EmptyState
+            icons={[WifiOff]}
+            title="Markets unavailable"
+            description="The market list could not be fetched. It will be retried when you reload."
           />
-        </Box>
-      </ComingSoon>
+        ) : rows.length === 0 ? (
+          <EmptyState
+            icons={[ChartCandlestick]}
+            title="No markets"
+            description="No trading pairs are listed on this network yet."
+          />
+        ) : (
+          <>
+            {statsFailed ? (
+              <Alert severity="warning" sx={{ mb: 2 }}>
+                Prices are unavailable right now.
+              </Alert>
+            ) : null}
+            <MarketWatchlist
+              title="All markets"
+              caption="Last price and 24h change"
+              rows={rows.map((row) => ({
+                change: row.change,
+                changeLabel: row.changeLabel,
+                id: row.id,
+                name: row.note,
+                price: row.price,
+                symbol: row.symbol,
+              }))}
+            />
+          </>
+        )}
+      </Box>
     </PageFrame>
   );
 };

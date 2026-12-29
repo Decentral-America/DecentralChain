@@ -19,7 +19,6 @@ import { get as getOrderBook } from './matcher/orderBook';
 import * as matchersApi from './matchers/matchers';
 import { height } from './node/node';
 import * as pairsModule from './pairs/pairs';
-import * as ratingModule from './rating/rating';
 import { getAssetsHashFromTx, parseExchangeOrder, parseTx } from './transactions/parse';
 import * as transactionsApi from './transactions/transactions';
 
@@ -55,10 +54,6 @@ export const utils = { ...utilsFunctions, assetStorage, request };
 
 export const pairs = {
   ...pairsModule,
-};
-
-export const rating = {
-  ...ratingModule,
 };
 
 export const data = {

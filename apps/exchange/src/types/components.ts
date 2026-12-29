@@ -1,2 +1,0 @@
-// Component prop types
-export {};
