@@ -201,6 +201,9 @@ vi.mock('@/hooks/useAmmTransaction', () => ({
   }),
 }));
 
+vi.mock('@/features/dex/usePairStats', () => ({
+  usePairStats: () => ({ status: 'loading' }),
+}));
 vi.mock('@/api/services/matcherService', () => ({
   useMarketStats24h: () => ({ data: undefined }),
   useOrderBook: () => ({ data: undefined }),

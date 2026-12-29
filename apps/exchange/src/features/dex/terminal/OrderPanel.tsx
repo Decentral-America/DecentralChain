@@ -115,7 +115,8 @@ export function OrderPanel({
             and a 1px gutter between two scroll regions is a poor drag target.
             Each press moves one tenth and the state is what persists.
           */}
-          <Box sx={{ display: 'flex', gap: 0.25 }}>
+          {/* The split only exists in the two-column layout. */}
+          <Box sx={{ display: { lg: 'flex', xs: 'none' }, gap: 0.25 }}>
             {(
               [
                 ['Smaller ticket', <UnfoldLess key="s" sx={{ fontSize: 15 }} />, -1, share <= 4],

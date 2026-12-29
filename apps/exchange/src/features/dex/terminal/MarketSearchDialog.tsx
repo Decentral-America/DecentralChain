@@ -11,6 +11,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getAssetDisplayName } from '@/features/dex/tradingPairs';
 import { useAvailablePairs } from '@/features/dex/useAvailablePairs';
+import { type PairStatsResult, usePairStats } from '@/features/dex/usePairStats';
 import {
   selectSelectedPair,
   selectSetSelectedPair,
@@ -19,12 +20,16 @@ import {
 } from '@/stores/dexStore';
 import { radii } from '@/styles/tokens';
 import { tokens } from '@/theme/tokens/semantic';
-import { alpha, NUM, REDUCED, T_FAST } from './terminalTokens';
+import { alpha, direction, NUM, REDUCED, T_FAST } from './terminalTokens';
 
 const baseOf = (p: TradingPair) => p.amountAssetName ?? getAssetDisplayName(p.amountAsset);
 const quoteOf = (p: TradingPair) => p.priceAssetName ?? getAssetDisplayName(p.priceAsset);
 const keyOf = (p: TradingPair) => `${p.amountAsset}/${p.priceAsset}`;
 const FAV_KEY = 'dex.favourites';
+const COLUMNS = {
+  sm: '28px minmax(0,1fr) 120px 120px',
+  xs: '28px minmax(0,1fr) 88px 68px',
+};
 
 function loadFavs(): Set<string> {
   try {
@@ -36,6 +41,32 @@ function loadFavs(): Set<string> {
 }
 
 /**
+ * The two stat cells of a row. A dash means no trade in the last 24 hours;
+ * a fetch still in flight or failed says so instead.
+ */
+function RowStats({ id, stats }: { id: string; stats: PairStatsResult }) {
+  const theme = useTheme();
+  const t = tokens(theme.palette.mode);
+  const dir = direction(theme);
+  const stat = stats.status === 'ready' ? stats.traded.get(id) : undefined;
+  const placeholder = stats.status === 'ready' ? '—' : stats.status === 'loading' ? '…' : 'n/a';
+  const pct = stat?.change24h ?? 0;
+  const tone = pct === 0 ? t.text.secondary : pct > 0 ? dir.up : dir.down;
+  const cell = { ...NUM, fontSize: 13, textAlign: 'right' } as const;
+
+  return (
+    <>
+      <Typography sx={{ ...cell, color: stat ? t.text.primary : t.text.tertiary }}>
+        {stat ? stat.lastPrice.toLocaleString('en-US', { maximumFractionDigits: 8 }) : placeholder}
+      </Typography>
+      <Typography sx={{ ...cell, color: stat ? tone : t.text.tertiary }}>
+        {stat ? `${pct > 0 ? '+' : ''}${pct.toFixed(2)}%` : placeholder}
+      </Typography>
+    </>
+  );
+}
+
+/**
  * The market picker, as a command palette.
  *
  * Replaces a permanent markets rail: the chart gets the width back, and a
@@ -43,9 +74,8 @@ function loadFavs(): Set<string> {
  * assets actually configured for this network, not a fixed category strip that
  * would show empty tabs on a network with one quote.
  *
- * Per-market price and change are not fetched for every row — the terminal
- * holds market data for the selected pair only. The columns say so rather
- * than showing a number that would be stale for every row but one.
+ * Last price and 24h change come from data-service pair stats, fetched in one
+ * request while the palette is open.
  */
 export function MarketSearchDialog({ onClose, open }: { onClose: () => void; open: boolean }) {
   const theme = useTheme();
@@ -59,6 +89,7 @@ export function MarketSearchDialog({ onClose, open }: { onClose: () => void; ope
   const listRef = useRef<HTMLDivElement>(null);
 
   const { pairs } = useAvailablePairs();
+  const stats = usePairStats(pairs, open);
   const quotes = useMemo(() => [...new Set(pairs.map(quoteOf))], [pairs]);
 
   const rows = useMemo(() => {
@@ -194,7 +225,10 @@ export function MarketSearchDialog({ onClose, open }: { onClose: () => void; ope
           </IconButton>
         </Box>
 
-        <Box role="tablist" sx={{ display: 'flex', gap: 0.5, overflowX: 'auto', px: 1.5, py: 1 }}>
+        <Box
+          role="tablist"
+          sx={{ display: 'flex', flexShrink: 0, gap: 0.5, overflowX: 'auto', px: 1.5, py: 1 }}
+        >
           {tabs.map((tab) => {
             const on = quote === tab.value;
             return (
@@ -209,11 +243,13 @@ export function MarketSearchDialog({ onClose, open }: { onClose: () => void; ope
                   bgcolor: on ? t.accent.muted : 'transparent',
                   borderRadius: '8px',
                   color: on ? t.accent.primary : t.text.secondary,
+                  flexShrink: 0,
                   fontSize: 13,
                   fontWeight: on ? 600 : 500,
                   height: 30,
                   px: 1.25,
                   transition: `background-color ${T_FAST}, color ${T_FAST}`,
+                  whiteSpace: 'nowrap',
                 }}
               >
                 {tab.label}
@@ -227,7 +263,7 @@ export function MarketSearchDialog({ onClose, open }: { onClose: () => void; ope
             color: t.text.tertiary,
             display: 'grid',
             fontSize: 10,
-            gridTemplateColumns: '28px minmax(0,1fr) 120px 120px',
+            gridTemplateColumns: COLUMNS,
             letterSpacing: '0.06em',
             px: 2,
             py: 0.75,
@@ -261,7 +297,7 @@ export function MarketSearchDialog({ onClose, open }: { onClose: () => void; ope
                   bgcolor: isCur ? t.surface.hover : 'transparent',
                   borderRadius: '10px',
                   display: 'grid',
-                  gridTemplateColumns: '28px minmax(0,1fr) 120px 120px',
+                  gridTemplateColumns: COLUMNS,
                   mx: 1,
                   px: 1,
                   transition: `background-color ${T_FAST}`,
@@ -343,16 +379,7 @@ export function MarketSearchDialog({ onClose, open }: { onClose: () => void; ope
                     </Typography>
                   </Box>
                 </ButtonBase>
-                <Typography
-                  sx={{ ...NUM, color: t.text.tertiary, fontSize: 13, textAlign: 'right' }}
-                >
-                  —
-                </Typography>
-                <Typography
-                  sx={{ ...NUM, color: t.text.tertiary, fontSize: 13, textAlign: 'right' }}
-                >
-                  —
-                </Typography>
+                <RowStats id={key} stats={stats} />
               </Box>
             );
           })}

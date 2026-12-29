@@ -1,52 +1,17 @@
 /**
  * Exchange — DEX spec.
  */
+import { ASSETS_URL, assets, BOOK, ORDER_BOOK_URL } from '../fixtures/book';
 import { expect, test } from '../fixtures/network.fixture';
 import { createLocalWallet, visit } from '../fixtures/wallet';
 
-/** A two-level book in matcher units, answered for whichever pair the terminal opens. */
-const BOOK = {
-  asks: [
-    { amount: 300000000, price: 210000000 },
-    { amount: 500000000, price: 220000000 },
-  ],
-  bids: [
-    { amount: 400000000, price: 190000000 },
-    { amount: 600000000, price: 180000000 },
-  ],
-  timestamp: 0,
-};
-
-/** The terminal's default pair does not exist on testnet, so its metadata is supplied here. */
-const assets = (url: URL) => ({
-  __type: 'list',
-  data: url.searchParams.getAll('ids').map((id) => ({
-    __type: 'asset',
-    data: {
-      description: '',
-      hasScript: false,
-      height: 1,
-      id,
-      minSponsoredFee: null,
-      name: `Asset ${id.slice(0, 4)}`,
-      precision: 8,
-      quantity: 100000000000,
-      reissuable: false,
-      sender: '31TayDxQeiDMSi4eiXHLp1C1p6WuGHPaNQS',
-      ticker: null,
-      timestamp: '2024-01-01T00:00:00.000Z',
-    },
-  })),
-});
-
-test('order book rows render from the matcher response', async ({ page, network, isMobile }) => {
-  test.skip(isMobile, 'ECO-21: the phone trade screen has no order book panel by default');
+test('order book rows render from the matcher response', async ({ page, network }) => {
   test.skip(
     test.info().project.name === 'live-testnet',
     'Needs the mocked book: testnet may be empty',
   );
-  network.override(/\/v0\/assets\?ids=(?!DCC)/, assets);
-  network.override(/\/matcher\/orderbook\/[^/ ?]+\/[^/ ?]+( |\?|$)/, BOOK);
+  network.override(ASSETS_URL, assets);
+  network.override(ORDER_BOOK_URL, BOOK);
   await createLocalWallet(page);
   await visit(page, '/desktop/dex');
   await expect(page.getByRole('tab', { name: 'BUY' })).toBeVisible();
@@ -59,13 +24,22 @@ test('order book rows render from the matcher response', async ({ page, network,
   }
 });
 
-test('the market list renders and can be searched', async ({ page }) => {
+test('the market list renders and can be searched', async ({ page, network }) => {
+  // Stats for the first requested market only: the rest have not traded.
+  network.override(/\/v0\/pairs/, {
+    __type: 'list',
+    data: [{ __type: 'pair', data: { firstPrice: 2, lastPrice: 2.5, txsCount: 3 } }],
+  });
   await createLocalWallet(page);
   await visit(page, '/desktop/dex');
   await page.getByRole('button', { name: /^change market/i }).click();
   await expect(page.getByRole('textbox', { name: 'Search markets' })).toBeVisible();
   await expect(page.getByRole('tab', { name: 'Favorites' })).toBeVisible();
   await expect(page.getByRole('button', { name: /\/ DCC/ }).first()).toBeVisible();
+  if (test.info().project.name !== 'live-testnet') {
+    await expect(page.getByRole('dialog').getByText('2.5', { exact: true })).toBeVisible();
+    await expect(page.getByRole('dialog').getByText('+25.00%')).toBeVisible();
+  }
 });
 
 test('the markets page renders its watchlist', async ({ page }) => {

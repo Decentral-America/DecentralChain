@@ -4,15 +4,18 @@
  * Shows price, amount, and total with color-coded buy/sell orders
  * Matches Angular implementation exactly
  */
+import { BigNumber } from 'bignumber.js';
 import type React from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { Spinner } from '@/components/atoms/Spinner';
 import {
+  selectIsOrderBookError,
   selectIsOrderBookLoading,
   selectMarketData,
   selectOrderBook,
   selectSelectedPair,
+  selectSelectOrderBookLevel,
   useDexStore,
 } from '@/stores/dexStore';
 import { PanelEmpty } from './PanelEmpty';
@@ -68,7 +71,10 @@ const HeaderRow = styled.div`
  */
 const RAIL_SCALE = 0.85;
 
-const scaled = (size: string): string => `${(Number.parseFloat(size) * RAIL_SCALE).toFixed(4)}rem`;
+// The unit is kept: the theme's sizes are `px`, and relabelling 14px as `rem`
+// drew rows about 190px tall.
+const scaled = (size: string): string =>
+  `${(Number.parseFloat(size) * RAIL_SCALE).toFixed(4)}${size.replace(/^[\d.]+/, '')}`;
 
 /**
  * Header cell
@@ -99,7 +105,9 @@ const AsksSection = styled.div`
   overflow-y: auto;
   overflow-x: hidden;
   display: flex;
-  flex-direction: column-reverse; /* Reverse so latest orders appear at bottom */
+  /* Rows are listed best ask first and painted bottom-up, so the best ask sits
+     on the spread and the scroll position starts there. */
+  flex-direction: column-reverse;
   min-height: 0;
 
   /* Custom scrollbar */
@@ -197,9 +205,14 @@ const LastPrice = styled.div`
 /**
  * Order row
  */
-const OrderRow = styled.div<{ $type: 'buy' | 'sell' }>`
+const OrderRow = styled.button<{ $type: 'buy' | 'sell' }>`
   position: relative;
   display: grid;
+  flex-shrink: 0;
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
   grid-template-columns: 1fr 1fr 1fr;
   padding: 2px 12px;
   line-height: 1.45;
@@ -310,13 +323,11 @@ const formatAmount = (amount: string): string => formatWithShortMode(amount, tru
 /** Format price - Angular uses shortMode = 100000 (only for very large prices) */
 const formatPrice = (price: string): string => formatWithShortMode(price, 100000);
 
-/** Calculate and format total - Angular uses shortMode = true (threshold 10000) */
-const calculateTotal = (price: string, amount: string): string => {
-  const priceNum = parseFloat(price);
-  const amountNum = parseFloat(amount);
-  if (Number.isNaN(priceNum) || Number.isNaN(amountNum)) return '0';
-  return formatWithShortMode(priceNum * amountNum, true);
-};
+/** Format a running total - Angular uses shortMode = true (threshold 10000) */
+const formatTotal = (total: number): string => formatWithShortMode(total, true);
+
+/** A level's value as typed into the ticket: plain decimal, never `1e-7`. */
+const toInputValue = (value: string): string => new BigNumber(value).toFixed();
 
 /**
  * A blank level, drawn so the book keeps its full height.
@@ -380,19 +391,17 @@ const Filler: React.FC<{ count: number; tone: 'buy' | 'sell' }> = ({ count, tone
 const MAX_ROWS = 80;
 
 /**
- * Take at most `MAX_ROWS` levels and attach a depth percentage to each.
+ * Take the best `MAX_ROWS` levels and attach to each a depth percentage and the
+ * sum from the best price out to that level.
  *
- * `direction: 'desc'` walks the array backwards (used for asks, which arrive
- * sorted ascending but are drawn highest-price-first above the spread).
- * Depth is normalised against the largest amount in the *whole* book, not just
+ * Both sides arrive best price first (asks ascending, bids descending).
+ * Depth is normalised against the largest amount in the *whole* side, not just
  * the visible slice, so the bars keep the same meaning as before.
  */
-function takeWithDepth<T extends { amount: string }>(
+function toRows<T extends { amount: string; price: string }>(
   levels: T[],
-  direction: 'asc' | 'desc',
-): Array<T & { depth: number }> {
-  if (!levels.length) return [];
-
+): Array<T & { depth: number; sum: number }> {
+  // A loop, not `Math.max(...arr)`: spreading a large book can overflow the stack.
   let maxAmount = 0;
   for (const level of levels) {
     const parsed = parseFloat(level.amount);
@@ -401,14 +410,11 @@ function takeWithDepth<T extends { amount: string }>(
   // Guard against an all-zero book, which would make every depth NaN.
   const divisor = maxAmount || 1;
 
-  const rows: Array<T & { depth: number }> = [];
-  const count = Math.min(levels.length, MAX_ROWS);
-  for (let i = 0; i < count; i++) {
-    const level = levels[direction === 'desc' ? levels.length - 1 - i : i];
-    if (!level) continue;
-    rows.push({ ...level, depth: (parseFloat(level.amount) / divisor) * 100 });
-  }
-  return rows;
+  let sum = 0;
+  return levels.slice(0, MAX_ROWS).map((level) => {
+    sum += parseFloat(level.price) * parseFloat(level.amount) || 0;
+    return { ...level, depth: (parseFloat(level.amount) / divisor) * 100, sum };
+  });
 }
 
 /**
@@ -417,6 +423,8 @@ function takeWithDepth<T extends { amount: string }>(
 export const OrderBook: React.FC = () => {
   const orderBook = useDexStore(selectOrderBook);
   const isOrderBookLoading = useDexStore(selectIsOrderBookLoading);
+  const isOrderBookError = useDexStore(selectIsOrderBookError);
+  const selectLevel = useDexStore(selectSelectOrderBookLevel);
   const marketData = useDexStore(selectMarketData);
   const selectedPair = useDexStore(selectSelectedPair);
 
@@ -428,15 +436,6 @@ export const OrderBook: React.FC = () => {
   const amountLabel = selectedPair?.amountAssetName || selectedPair?.amountAsset || '—';
   const priceLabel = selectedPair?.priceAssetName || selectedPair?.priceAsset || '—';
 
-  /**
-   * Asks with depth, highest price first, capped at the rows we actually draw.
-   *
-   * Previously this mapped every level, copied the array, reversed the copy and
-   * then took 80 rows — four passes over the full book to render at most 80.
-   * Walking backwards produces the same order in one pass and allocates only
-   * the rows that get rendered. `Math.max(...arr)` was also replaced with a
-   * loop: spreading a large book into an argument list can overflow the stack.
-   */
   // How many rows each half can show, from the pane's real height.
   const wrapRef = useRef<HTMLDivElement>(null);
   const [fillerRows, setFillerRows] = useState(MIN_FILLER);
@@ -454,26 +453,40 @@ export const OrderBook: React.FC = () => {
     return () => ro.disconnect();
   }, []);
 
-  const visibleAsks = useMemo(() => takeWithDepth(orderBook.asks, 'desc'), [orderBook.asks]);
+  const visibleAsks = useMemo(() => toRows(orderBook.asks), [orderBook.asks]);
+  const visibleBids = useMemo(() => toRows(orderBook.bids), [orderBook.bids]);
 
-  /** Bids with depth, highest price first (already sorted descending). */
-  const visibleBids = useMemo(() => takeWithDepth(orderBook.bids, 'asc'), [orderBook.bids]);
-
+  // All three returns share the wrapper and its ref, so the measuring effect
+  // above holds on to one DOM node even when the panel mounts while loading.
   if (isOrderBookLoading) {
     return (
-      <OrderBookWrapper>
-        <LoadingState>
+      <OrderBookWrapper ref={wrapRef}>
+        <LoadingState role="status" aria-label="Loading order book">
           <Spinner size="md" />
         </LoadingState>
       </OrderBookWrapper>
     );
   }
 
+  if (isOrderBookError) {
+    return (
+      <OrderBookWrapper ref={wrapRef}>
+        <div role="alert">
+          <PanelEmpty
+            title="Order book unavailable"
+            description="The order book could not be loaded. Retrying automatically."
+          />
+        </div>
+      </OrderBookWrapper>
+    );
+  }
+
+  const fill = (level: { price: string; amount: string }) =>
+    selectLevel({ amount: toInputValue(level.amount), price: toInputValue(level.price) });
+
   const hasAsks = orderBook.asks && orderBook.asks.length > 0;
   const hasBids = orderBook.bids && orderBook.bids.length > 0;
   const hasOrders = hasAsks || hasBids;
-
-  // Calculate spread (difference between lowest ask and highest bid)
 
   return (
     <OrderBookWrapper ref={wrapRef}>
@@ -499,13 +512,16 @@ export const OrderBook: React.FC = () => {
                     <OrderRow
                       key={`ask-${ask.id || index}`}
                       $type="sell"
+                      type="button"
+                      data-testid="ask-row"
+                      onClick={() => fill(ask)}
                       style={{ '--depth': `${ask.depth}%` } as React.CSSProperties}
                     >
                       <OrderCell $align="left">{formatAmount(ask.amount)}</OrderCell>
                       <OrderCell $type="sell" $align="right">
                         {formatPrice(ask.price)}
                       </OrderCell>
-                      <OrderCell $align="right">{calculateTotal(ask.price, ask.amount)}</OrderCell>
+                      <OrderCell $align="right">{formatTotal(ask.sum)}</OrderCell>
                     </OrderRow>
                   ))}
                 <Filler count={fillerRows - visibleAsks.length} tone="sell" />
@@ -524,13 +540,16 @@ export const OrderBook: React.FC = () => {
                     <OrderRow
                       key={`bid-${bid.id || index}`}
                       $type="buy"
+                      type="button"
+                      data-testid="bid-row"
+                      onClick={() => fill(bid)}
                       style={{ '--depth': `${bid.depth}%` } as React.CSSProperties}
                     >
                       <OrderCell $align="left">{formatAmount(bid.amount)}</OrderCell>
                       <OrderCell $type="buy" $align="right">
                         {formatPrice(bid.price)}
                       </OrderCell>
-                      <OrderCell $align="right">{calculateTotal(bid.price, bid.amount)}</OrderCell>
+                      <OrderCell $align="right">{formatTotal(bid.sum)}</OrderCell>
                     </OrderRow>
                   ))}
                 <Filler count={fillerRows - visibleBids.length} tone="buy" />

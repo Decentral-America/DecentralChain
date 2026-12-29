@@ -21,8 +21,10 @@ import { useBalanceWatcher } from '@/hooks/useBalanceWatcher';
 import { type SignedOrderResult, useTransactionSigning } from '@/hooks/useTransactionSigning';
 import {
   selectAddUserOrder,
+  selectClearOrderSelection,
   selectMarketData,
   selectOrderBook,
+  selectOrderSelection,
   selectSelectedPair,
   useDexStore,
 } from '@/stores/dexStore';
@@ -246,6 +248,8 @@ export const BuyOrderForm: React.FC = () => {
   const marketData = useDexStore(selectMarketData);
   const orderBook = useDexStore(selectOrderBook);
   const addUserOrder = useDexStore(selectAddUserOrder);
+  const orderSelection = useDexStore(selectOrderSelection);
+  const clearOrderSelection = useDexStore(selectClearOrderSelection);
 
   const [price, setPrice] = useState<string>('');
   const [amount, setAmount] = useState<string>('');
@@ -294,6 +298,18 @@ export const BuyOrderForm: React.FC = () => {
       setPrice(marketData.currentPrice.toFixed(8));
     }
   }, [marketData.currentPrice, price]);
+
+  /**
+   * Copy a clicked order-book level into the ticket. Declared after the market
+   * price auto-fill so the click wins when both run on the same render.
+   */
+  useEffect(() => {
+    if (!orderSelection) return;
+    setPrice(orderSelection.price);
+    setAmount(orderSelection.amount);
+    setSelectedPercentage(null);
+    setError('');
+  }, [orderSelection]);
 
   /**
    * Calculate total (what user pays in price asset)
@@ -437,6 +453,8 @@ export const BuyOrderForm: React.FC = () => {
       setAmount('');
       setSelectedPercentage(null);
       setError('');
+      // The level has been used; a remounted form must not bring it back.
+      clearOrderSelection();
     } catch (err) {
       // SigningError (thrown by withSigning) is already captured in signingError state.
       // Only set form-level error for non-signing failures (e.g. network error on placeOrder).

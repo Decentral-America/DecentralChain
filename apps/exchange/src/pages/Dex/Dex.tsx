@@ -13,6 +13,8 @@ import { useAvailablePairs } from '@/features/dex/useAvailablePairs';
 import { useHotkey } from '@/hooks';
 import {
   selectSelectedPair,
+  selectSetOrderBookError,
+  selectSetOrderBookLoading,
   selectSetSelectedPair,
   selectUpdateMarketData,
   selectUpdateOrderBook,
@@ -36,6 +38,8 @@ export const Dex: React.FC = () => {
   const setSelectedPair = useDexStore(selectSetSelectedPair);
   const updateOrderBook = useDexStore(selectUpdateOrderBook);
   const updateMarketData = useDexStore(selectUpdateMarketData);
+  const setOrderBookLoading = useDexStore(selectSetOrderBookLoading);
+  const setOrderBookError = useDexStore(selectSetOrderBookError);
   const [pickerOpen, setPickerOpen] = useState(false);
   // Tenths of the right column given to the order ticket. Remembered, because a
   // trader's preference here is a working habit, not a per-visit whim.
@@ -54,7 +58,7 @@ export const Dex: React.FC = () => {
     }
   }, [formShare]);
 
-  const { defaultPair, isLoading: pairsLoading, pairs } = useAvailablePairs();
+  const { defaultPair, error: pairsError, isLoading: pairsLoading, pairs } = useAvailablePairs();
 
   // Seed the store, and replace a pair that is no longer listed: one carried
   // over from another network (empty asset ids), or a market the matcher no
@@ -76,14 +80,32 @@ export const Dex: React.FC = () => {
   useHotkey('k', () => setPickerOpen(true), { metaKey: true });
   useHotkey('k', () => setPickerOpen(true), { ctrlKey: true });
 
-  const { data: orderBookData } = useOrderBook(
-    selectedPair?.amountAsset || '',
-    selectedPair?.priceAsset || '',
-    50,
-    { enabled: !!selectedPair },
-  );
+  const {
+    data: orderBookData,
+    dataUpdatedAt,
+    errorUpdatedAt,
+    isError: isBookError,
+    isLoading: isBookLoading,
+  } = useOrderBook(selectedPair?.amountAsset || '', selectedPair?.priceAsset || '', 50, {
+    enabled: !!selectedPair,
+  });
+  // A retry after a failed first fetch reports "loading" again; keep showing the
+  // failure until a fetch succeeds instead of flickering between the two.
+  const bookFailed =
+    isBookError || errorUpdatedAt > dataUpdatedAt || (!selectedPair && !!pairsError);
+  const bookLoading = !bookFailed && (isBookLoading || (!selectedPair && pairsLoading));
   useEffect(() => {
-    if (!orderBookData) return;
+    setOrderBookLoading(bookLoading);
+    setOrderBookError(bookFailed);
+  }, [bookLoading, bookFailed, setOrderBookLoading, setOrderBookError]);
+
+  useEffect(() => {
+    // Nothing to show for this pair: drop the previous pair's levels, or the
+    // spread and the forms' quick-fill keep quoting them.
+    if (!orderBookData || bookFailed) {
+      updateOrderBook({ asks: [], bids: [] });
+      return;
+    }
     updateOrderBook({
       asks: orderBookData.asks.map((ask, idx) => ({
         amount: ask.amount.toString(),
@@ -100,7 +122,7 @@ export const Dex: React.FC = () => {
         type: 'buy' as const,
       })),
     });
-  }, [orderBookData, updateOrderBook]);
+  }, [orderBookData, bookFailed, updateOrderBook]);
 
   const { data: stats24h } = useMarketStats24h(
     selectedPair?.amountAsset || '',
@@ -131,22 +153,36 @@ export const Dex: React.FC = () => {
     <Box
       sx={{
         bgcolor: 'background.paper',
-        display: 'grid',
-        gridTemplateColumns: { lg: `minmax(0, 1fr) ${RIGHT_COL_W}px`, xs: 'minmax(0, 1fr)' },
-        height: '100%',
+        // Below `lg` the regions stack and the page scrolls: chart, order book,
+        // order form, then history. At `lg` it is the fixed two-column terminal.
+        display: { lg: 'grid', xs: 'flex' },
+        flexDirection: 'column',
+        gridTemplateColumns: { lg: `minmax(0, 1fr) ${RIGHT_COL_W}px` },
+        height: { lg: '100%', xs: 'auto' },
         minHeight: 600,
         minWidth: 0,
       }}
     >
       <Box
         sx={{
-          display: 'grid',
+          // `contents` below `lg`, so the order column can sit between the two.
+          display: { lg: 'grid', xs: 'contents' },
           gridTemplateRows: `minmax(0, 1fr) ${BOTTOM_H}px`,
           minHeight: 0,
           minWidth: 0,
         }}
       >
-        <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            flexShrink: 0,
+            height: { lg: 'auto', xs: 360 },
+            minHeight: 0,
+            minWidth: 0,
+            order: 1,
+          }}
+        >
           <TradingViewChart
             leading={
               <>
@@ -156,17 +192,31 @@ export const Dex: React.FC = () => {
             }
           />
         </Box>
-        <Box sx={{ borderTop: hairline, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+        <Box
+          sx={{
+            borderTop: hairline,
+            display: 'flex',
+            flexDirection: 'column',
+            flexShrink: 0,
+            height: { lg: 'auto', xs: BOTTOM_H },
+            minHeight: 0,
+            minWidth: 0,
+            order: 3,
+          }}
+        >
           <BottomTabs />
         </Box>
       </Box>
 
       <Box
         sx={{
-          borderLeft: hairline,
-          display: { lg: 'flex', xs: 'none' },
+          borderLeft: { lg: hairline, xs: 'none' },
+          borderTop: { lg: 'none', xs: hairline },
+          display: 'flex',
           flexDirection: 'column',
           minHeight: 0,
+          minWidth: 0,
+          order: 2,
           // Nothing here may bleed past the column; each region scrolls itself.
           overflow: 'hidden',
         }}
@@ -181,8 +231,9 @@ export const Dex: React.FC = () => {
         <Box
           sx={{
             display: 'flex',
-            flex: `${10 - formShare} 1 0`,
+            flex: { lg: `${10 - formShare} 1 0`, xs: 'none' },
             flexDirection: 'column',
+            height: { lg: 'auto', xs: 420 },
             minHeight: 96,
           }}
         >
@@ -192,7 +243,7 @@ export const Dex: React.FC = () => {
           sx={{
             borderTop: hairline,
             display: 'flex',
-            flex: `${formShare} 1 0`,
+            flex: { lg: `${formShare} 1 0`, xs: 'none' },
             flexDirection: 'column',
             minHeight: 0,
           }}

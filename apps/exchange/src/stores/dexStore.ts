@@ -52,6 +52,15 @@ export interface MarketData {
 }
 
 /**
+ * A book level the user clicked, waiting to be copied into the order forms.
+ * Plain decimal strings, never exponent notation.
+ */
+export interface OrderSelection {
+  price: string;
+  amount: string;
+}
+
+/**
  * DEX State interface
  */
 interface DexState {
@@ -62,6 +71,11 @@ interface DexState {
   // Order book
   orderBook: OrderBook;
   updateOrderBook: (orderBook: OrderBook) => void;
+
+  // Order entry: the last clicked book level
+  orderSelection: OrderSelection | null;
+  selectOrderBookLevel: (selection: OrderSelection) => void;
+  clearOrderSelection: () => void;
 
   // User orders
   userOrders: Order[];
@@ -77,6 +91,8 @@ interface DexState {
   // Loading states
   isOrderBookLoading: boolean;
   isMarketDataLoading: boolean;
+  isOrderBookError: boolean;
+  setOrderBookError: (failed: boolean) => void;
   setOrderBookLoading: (loading: boolean) => void;
   setMarketDataLoading: (loading: boolean) => void;
 
@@ -120,11 +136,15 @@ export const useDexStore = create<DexState>()(
           'dex/addUserOrder',
         ),
 
+      clearOrderSelection: () => set({ orderSelection: null }, false, 'dex/clearOrderSelection'),
+
       clearUserOrders: () => set({ userOrders: [] }, false, 'dex/clearUserOrders'),
       isMarketDataLoading: false,
+      isOrderBookError: false,
       isOrderBookLoading: false,
       marketData: initialMarketData,
       orderBook: { asks: [], bids: [] },
+      orderSelection: null,
 
       removeUserOrder: (orderId) =>
         set(
@@ -140,9 +160,11 @@ export const useDexStore = create<DexState>()(
         set(
           {
             isMarketDataLoading: false,
+            isOrderBookError: false,
             isOrderBookLoading: false,
             marketData: initialMarketData,
             orderBook: { asks: [], bids: [] },
+            orderSelection: null,
             selectedPair: null,
             userOrders: [],
           },
@@ -152,15 +174,35 @@ export const useDexStore = create<DexState>()(
       // Initial state
       selectedPair: null,
 
+      selectOrderBookLevel: (selection) =>
+        // A fresh object each time, so clicking the same level again refills the forms.
+        set({ orderSelection: { ...selection } }, false, 'dex/selectOrderBookLevel'),
+
       setMarketDataLoading: (loading) =>
         set({ isMarketDataLoading: loading }, false, 'dex/setMarketDataLoading'),
+
+      setOrderBookError: (failed) =>
+        set({ isOrderBookError: failed }, false, 'dex/setOrderBookError'),
 
       // Loading state actions
       setOrderBookLoading: (loading) =>
         set({ isOrderBookLoading: loading }, false, 'dex/setOrderBookLoading'),
 
       // Trading pair actions
-      setSelectedPair: (pair) => set({ selectedPair: pair }, false, 'dex/setSelectedPair'),
+      setSelectedPair: (pair) =>
+        set(
+          (state) => ({
+            // A level clicked on one market must not price an order on another.
+            orderSelection:
+              pair?.amountAsset === state.selectedPair?.amountAsset &&
+              pair?.priceAsset === state.selectedPair?.priceAsset
+                ? state.orderSelection
+                : null,
+            selectedPair: pair,
+          }),
+          false,
+          'dex/setSelectedPair',
+        ),
 
       // Market data actions
       updateMarketData: (data) =>
@@ -212,6 +254,13 @@ export const selectMarketData = (state: DexState) => state.marketData;
 export const selectIsOrderBookLoading = (state: DexState) => state.isOrderBookLoading;
 export const selectIsLoading = (state: DexState) =>
   state.isOrderBookLoading || state.isMarketDataLoading;
+
+export const selectIsOrderBookError = (state: DexState) => state.isOrderBookError;
+export const selectOrderSelection = (state: DexState) => state.orderSelection;
+export const selectSelectOrderBookLevel = (state: DexState) => state.selectOrderBookLevel;
+export const selectClearOrderSelection = (state: DexState) => state.clearOrderSelection;
+export const selectSetOrderBookLoading = (state: DexState) => state.setOrderBookLoading;
+export const selectSetOrderBookError = (state: DexState) => state.setOrderBookError;
 
 export const selectSetSelectedPair = (state: DexState) => state.setSelectedPair;
 export const selectUpdateOrderBook = (state: DexState) => state.updateOrderBook;
