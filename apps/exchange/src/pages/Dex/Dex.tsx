@@ -1,6 +1,5 @@
 import { Box, useTheme } from '@mui/material';
 import { useEffect, useState } from 'react';
-import { useMarketStats24h, useOrderBook } from '@/api/services/matcherService';
 import { TradingViewChart } from '@/features/dex/TradingViewChart';
 import { BottomTabs } from '@/features/dex/terminal/BottomTabs';
 import { MarketSearchDialog } from '@/features/dex/terminal/MarketSearchDialog';
@@ -10,16 +9,9 @@ import { PairStats } from '@/features/dex/terminal/PairStats';
 import { SymbolButton } from '@/features/dex/terminal/SymbolButton';
 import { BOTTOM_H, RIGHT_COL_W } from '@/features/dex/terminal/terminalTokens';
 import { useAvailablePairs } from '@/features/dex/useAvailablePairs';
+import { useMarketFeed } from '@/features/dex/useMarketFeed';
 import { useHotkey } from '@/hooks';
-import {
-  selectSelectedPair,
-  selectSetOrderBookError,
-  selectSetOrderBookLoading,
-  selectSetSelectedPair,
-  selectUpdateMarketData,
-  selectUpdateOrderBook,
-  useDexStore,
-} from '@/stores/dexStore';
+import { selectSelectedPair, selectSetSelectedPair, useDexStore } from '@/stores/dexStore';
 import { tokens } from '@/theme/tokens/semantic';
 
 const FORM_SHARE_KEY = 'dex.formShare';
@@ -36,10 +28,6 @@ export const Dex: React.FC = () => {
   const t = tokens(useTheme().palette.mode);
   const selectedPair = useDexStore(selectSelectedPair);
   const setSelectedPair = useDexStore(selectSetSelectedPair);
-  const updateOrderBook = useDexStore(selectUpdateOrderBook);
-  const updateMarketData = useDexStore(selectUpdateMarketData);
-  const setOrderBookLoading = useDexStore(selectSetOrderBookLoading);
-  const setOrderBookError = useDexStore(selectSetOrderBookError);
   const [pickerOpen, setPickerOpen] = useState(false);
   // Tenths of the right column given to the order ticket. Remembered, because a
   // trader's preference here is a working habit, not a per-visit whim.
@@ -80,70 +68,7 @@ export const Dex: React.FC = () => {
   useHotkey('k', () => setPickerOpen(true), { metaKey: true });
   useHotkey('k', () => setPickerOpen(true), { ctrlKey: true });
 
-  const {
-    data: orderBookData,
-    dataUpdatedAt,
-    errorUpdatedAt,
-    isError: isBookError,
-    isLoading: isBookLoading,
-  } = useOrderBook(selectedPair?.amountAsset || '', selectedPair?.priceAsset || '', 50, {
-    enabled: !!selectedPair,
-  });
-  // A retry after a failed first fetch reports "loading" again; keep showing the
-  // failure until a fetch succeeds instead of flickering between the two.
-  const bookFailed =
-    isBookError || errorUpdatedAt > dataUpdatedAt || (!selectedPair && !!pairsError);
-  const bookLoading = !bookFailed && (isBookLoading || (!selectedPair && pairsLoading));
-  useEffect(() => {
-    setOrderBookLoading(bookLoading);
-    setOrderBookError(bookFailed);
-  }, [bookLoading, bookFailed, setOrderBookLoading, setOrderBookError]);
-
-  useEffect(() => {
-    // Nothing to show for this pair: drop the previous pair's levels, or the
-    // spread and the forms' quick-fill keep quoting them.
-    if (!orderBookData || bookFailed) {
-      updateOrderBook({ asks: [], bids: [] });
-      return;
-    }
-    updateOrderBook({
-      asks: orderBookData.asks.map((ask, idx) => ({
-        amount: ask.amount.toString(),
-        id: `ask-${idx}`,
-        price: ask.price.toString(),
-        timestamp: orderBookData.timestamp,
-        type: 'sell' as const,
-      })),
-      bids: orderBookData.bids.map((bid, idx) => ({
-        amount: bid.amount.toString(),
-        id: `bid-${idx}`,
-        price: bid.price.toString(),
-        timestamp: orderBookData.timestamp,
-        type: 'buy' as const,
-      })),
-    });
-  }, [orderBookData, bookFailed, updateOrderBook]);
-
-  const { data: stats24h } = useMarketStats24h(
-    selectedPair?.amountAsset || '',
-    selectedPair?.priceAsset || '',
-    { enabled: !!selectedPair },
-  );
-  useEffect(() => {
-    if (!stats24h) return;
-    const bestBid = orderBookData?.bids[0]?.price ?? 0;
-    const bestAsk = orderBookData?.asks[0]?.price ?? 0;
-    const mid = bestBid > 0 && bestAsk > 0 ? (bestBid + bestAsk) / 2 : bestBid || bestAsk || 0;
-    updateMarketData({
-      currentPrice: stats24h.hasTrades ? stats24h.lastPrice : mid,
-      high24h: stats24h.high24h,
-      lastPrice: stats24h.lastPrice,
-      low24h: stats24h.low24h,
-      priceChange24h: stats24h.priceChange24h,
-      priceChangePercent24h: stats24h.priceChangePercent24h,
-      volume24h: stats24h.volume24h,
-    });
-  }, [stats24h, orderBookData, updateMarketData]);
+  useMarketFeed(selectedPair, { pairsError, pairsLoading });
 
   const base = selectedPair?.amountAssetName || selectedPair?.amountAsset || '—';
   const quote = selectedPair?.priceAssetName || selectedPair?.priceAsset || '—';

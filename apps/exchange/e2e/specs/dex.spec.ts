@@ -49,10 +49,20 @@ test('the markets page renders its watchlist', async ({ page }) => {
   await expect(page.getByRole('main').getByRole('listitem')).toHaveCount(4);
 });
 
-test('the order book page renders both sides of its sample book', async ({ page }) => {
+test('the order book page renders the live book for the pair in its URL', async ({
+  page,
+  network,
+}) => {
+  test.skip(
+    test.info().project.name === 'live-testnet',
+    'Needs the mocked book: testnet may be empty',
+  );
+  network.override(ASSETS_URL, assets);
+  network.override(ORDER_BOOK_URL, BOOK);
   await createLocalWallet(page);
   await visit(page, '/desktop/orderbook');
-  await expect(page.getByRole('heading', { name: 'Sell Orders' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Buy Orders' })).toBeVisible();
-  await expect(page.getByText('135.25')).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'Market' })).toBeVisible();
+  await expect(page).toHaveURL(/[?&]pair=/);
+  await expect(page.getByTestId('ask-row')).toHaveCount(2);
+  await expect(page.getByTestId('bid-row')).toHaveCount(2);
 });
