@@ -38,8 +38,12 @@ test.describe('funded testnet account', { tag: '@live' }, () => {
   test('a small send is confirmed by the node', async ({ signedInPage: page, request }) => {
     const recipient = libs.crypto.address(`${seed()} second`, CHAIN_ID);
     await visit(page, '/desktop/wallet/portfolio');
-    await page.getByRole('main').getByRole('button', { exact: true, name: 'Send' }).click();
     const dialog = page.getByRole('dialog');
+    // A click that lands before the page has hydrated opens nothing: click again until it does.
+    await expect(async () => {
+      await page.getByRole('main').getByRole('button', { exact: true, name: 'Send' }).click();
+      await expect(dialog).toBeVisible({ timeout: 5_000 });
+    }).toPass({ timeout: 60_000 });
     await dialog.getByRole('spinbutton', { name: 'Amount' }).fill('0.001');
     await dialog.getByRole('textbox', { name: 'To' }).fill(recipient);
     const broadcast = page.waitForResponse(
