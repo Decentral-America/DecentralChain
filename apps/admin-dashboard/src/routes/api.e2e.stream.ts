@@ -88,6 +88,12 @@ export const ALL_SPECS = {
   ],
 } as const;
 
+// The only values `specs` may take. They reach a CI runner, so nothing else is forwarded.
+const ALLOWED_SPECS: ReadonlySet<unknown> = new Set([
+  ...SMOKE_SPECS,
+  ...Object.values(ALL_SPECS).flat(),
+]);
+
 interface VitestJsonAssertionResult {
   title: string;
   fullName: string;
@@ -274,6 +280,13 @@ export async function action({ request }: ActionFunctionArgs) {
   const intent = body.intent;
 
   if (intent === 'start') {
+    if (
+      body.specs !== undefined &&
+      body.specs !== null &&
+      !(Array.isArray(body.specs) && body.specs.every((spec) => ALLOWED_SPECS.has(spec)))
+    ) {
+      return Response.json({ error: 'specs must be a list of known spec paths' }, { status: 400 });
+    }
     const rateLimitResult = checkStartRateLimit(user);
     if (!rateLimitResult.ok) {
       return Response.json(
