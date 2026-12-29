@@ -3,19 +3,17 @@
  * Implements app-wide keyboard navigation for power users
  *
  * Shortcuts:
- * - Ctrl/Cmd + K: Navigate to DEX
- * - Ctrl/Cmd + W: Navigate to Wallet
- * - Ctrl/Cmd + S: Navigate to Settings
- * - Ctrl/Cmd + /: Toggle help/shortcuts modal
- * - Ctrl/Cmd + ,: Navigate to Settings (Mac standard)
+ * - Ctrl + K: Navigate to DEX
+ * - Ctrl + W: Navigate to Wallet
+ * - Ctrl + ,: Navigate to Settings
  * - Escape: Close active modal/dropdown
+ *
+ * Browser shortcuts (find, print, save, new tab, address bar) are left to the browser.
  */
 
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { useAuth } from '@/contexts';
 import { useHotkey, useKeyboardShortcuts } from '@/hooks';
-import { logger } from '@/lib/logger';
 
 interface GlobalKeyboardShortcutsProps {
   /**
@@ -44,9 +42,7 @@ interface GlobalKeyboardShortcutsProps {
  */
 export function GlobalKeyboardShortcuts({ onShortcutTriggered }: GlobalKeyboardShortcutsProps) {
   const navigate = useNavigate();
-  const location = useLocation();
   const { user } = useAuth();
-  const [helpModalOpen, setHelpModalOpen] = useState(false);
 
   // Only enable shortcuts when user is authenticated
   const isEnabled = !!user;
@@ -60,63 +56,12 @@ export function GlobalKeyboardShortcuts({ onShortcutTriggered }: GlobalKeyboardS
         onShortcutTriggered?.('Navigate to Settings');
       },
 
-      // Help/shortcuts modal
-      'ctrl+/': () => {
-        setHelpModalOpen((prev) => !prev);
-        onShortcutTriggered?.('Toggle Help');
-      },
-
-      // Search functionality
-      'ctrl+f': () => {
-        // Focus search input if exists
-        const searchInput = document.querySelector<HTMLInputElement>(
-          'input[type="search"], input[placeholder*="Search"]',
-        );
-        if (searchInput) {
-          searchInput.focus();
-          searchInput.select();
-        }
-        onShortcutTriggered?.('Focus Search');
-      },
       // Primary navigation
       'ctrl+k': () => {
         void navigate('/desktop/dex');
         onShortcutTriggered?.('Navigate to DEX');
       },
 
-      'ctrl+l': () => {
-        // Navigate to leasing
-        void navigate('/desktop/wallet/leasing');
-        onShortcutTriggered?.('View Leasing');
-      },
-
-      // Quick actions
-      'ctrl+n': () => {
-        // Navigate to create transaction based on current page
-        if (location.pathname.includes('/wallet')) {
-          void navigate('/desktop/wallet/send');
-        } else if (location.pathname.includes('/dex')) {
-          // Focus on trading form
-          document.querySelector<HTMLInputElement>('input[name="amount"]')?.focus();
-        }
-        onShortcutTriggered?.('New Action');
-      },
-
-      'ctrl+p': () => {
-        // Navigate to portfolio view
-        void navigate('/desktop/wallet/portfolio');
-        onShortcutTriggered?.('View Portfolio');
-      },
-      'ctrl+s': () => {
-        void navigate('/desktop/settings');
-        onShortcutTriggered?.('Navigate to Settings');
-      },
-
-      'ctrl+t': () => {
-        // Navigate to transaction history
-        void navigate('/desktop/wallet/transactions');
-        onShortcutTriggered?.('View Transactions');
-      },
       'ctrl+w': () => {
         void navigate('/desktop/wallet');
         onShortcutTriggered?.('Navigate to Wallet');
@@ -133,13 +78,6 @@ export function GlobalKeyboardShortcuts({ onShortcutTriggered }: GlobalKeyboardS
   useHotkey(
     'Escape',
     () => {
-      // Close help modal if open
-      if (helpModalOpen) {
-        setHelpModalOpen(false);
-        onShortcutTriggered?.('Close Help');
-        return;
-      }
-
       // Close any open modals (trigger click on modal overlay)
       const modalOverlay = document.querySelector('[data-modal-overlay]');
       if (modalOverlay) {
@@ -162,68 +100,5 @@ export function GlobalKeyboardShortcuts({ onShortcutTriggered }: GlobalKeyboardS
     },
   );
 
-  // Show keyboard shortcuts help modal
-  useEffect(() => {
-    if (!helpModalOpen) return;
-
-    // Log keyboard shortcuts (in production, show modal)
-    logger.debug(`
-🎹 Keyboard Shortcuts:
-
-Navigation:
-  Ctrl/Cmd + K  →  DEX
-  Ctrl/Cmd + W  →  Wallet
-  Ctrl/Cmd + S  →  Settings
-  Ctrl/Cmd + ,  →  Settings
-
-Actions:
-  Ctrl/Cmd + N  →  New Transaction/Order
-  Ctrl/Cmd + P  →  Portfolio
-  Ctrl/Cmd + T  →  Transactions
-  Ctrl/Cmd + L  →  Leasing
-  Ctrl/Cmd + F  →  Search
-
-Other:
-  Ctrl/Cmd + /  →  Show/Hide Help
-  Escape        →  Close Modal/Dropdown
-    `);
-
-    // Auto-close help after 10 seconds
-    const timeout = setTimeout(() => setHelpModalOpen(false), 10000);
-    return () => clearTimeout(timeout);
-  }, [helpModalOpen]);
-
   return null; // This is a logic-only component
-}
-
-/**
- * Hook to get keyboard shortcuts status and metadata
- * Useful for displaying keyboard shortcuts in UI tooltips
- */
-export function useKeyboardShortcutsInfo() {
-  const { user } = useAuth();
-  const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
-
-  const modifierKey = isMac ? '⌘' : 'Ctrl';
-  const altKey = isMac ? '⌥' : 'Alt';
-  const shiftKey = isMac ? '⇧' : 'Shift';
-
-  return {
-    altKey,
-    isEnabled: !!user,
-    modifierKey,
-    shiftKey,
-    shortcuts: {
-      dex: `${modifierKey} + K`,
-      escape: 'Esc',
-      help: `${modifierKey} + /`,
-      leasing: `${modifierKey} + L`,
-      newAction: `${modifierKey} + N`,
-      portfolio: `${modifierKey} + P`,
-      search: `${modifierKey} + F`,
-      settings: `${modifierKey} + S`,
-      transactions: `${modifierKey} + T`,
-      wallet: `${modifierKey} + W`,
-    },
-  };
 }

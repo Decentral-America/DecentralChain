@@ -165,9 +165,6 @@ vi.mock('@/lib/logger', () => ({
 }));
 // Dex.contrast.test.tsx — the heavy feature panels are stubbed there too, so
 // this isolates the page chrome exactly as that file already does.
-vi.mock('@/features/dex/TradingPairSelector', () => ({
-  TradingPairSelector: () => <div>pair-selector</div>,
-}));
 vi.mock('@/features/dex/useAvailablePairs', () => ({
   useAvailablePairs: () => ({ defaultPair: null, error: null, isLoading: false, pairs: [] }),
 }));
@@ -176,7 +173,6 @@ vi.mock('@/features/dex/BuyOrderForm', () => ({ BuyOrderForm: () => <div>buy-for
 vi.mock('@/features/dex/SellOrderForm', () => ({ SellOrderForm: () => <div>sell-form</div> }));
 vi.mock('@/features/dex/TradeHistory', () => ({ TradeHistory: () => <div>trade-history</div> }));
 vi.mock('@/features/dex/TradingViewChart', () => ({ TradingViewChart: () => <div>chart</div> }));
-vi.mock('@/features/dex/UserOrders', () => ({ UserOrders: () => <div>user-orders</div> }));
 // Swap's panels read the AMM through TanStack Query. This suite renders each
 // page bare to read its panel backgrounds, with no QueryClient — so the hooks
 // are stubbed rather than the whole suite gaining a provider.

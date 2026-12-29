@@ -17,11 +17,6 @@ interface UseGatewayReturn {
   getDepositDetails: (assetId: string, userAddress: string) => Promise<DepositDetails>;
   getWithdrawDetails: (assetId: string, targetAddress: string) => Promise<WithdrawDetails>;
   getDepositAddress: (assetId: string, userAddress: string) => Promise<string>;
-  getRobinAddress: (
-    assetId: string,
-    userAddress: string,
-    recaptcha: string,
-  ) => Promise<{ address: string; expiry: Date }>;
   hasSupportOf: (assetId: string, type: GatewayType) => boolean;
   loading: boolean;
   error: string | null;
@@ -114,35 +109,6 @@ export const useGateway = (): UseGatewayReturn => {
   );
 
   /**
-   * Get round-robin temporary deposit address
-   * @param assetId - Asset ID
-   * @param userAddress - User's DecentralChain address
-   * @param recaptcha - Recaptcha token
-   * @returns Temporary address with expiry time
-   */
-  const getRobinAddress = useCallback(
-    async (
-      assetId: string,
-      userAddress: string,
-      recaptcha: string,
-    ): Promise<{ address: string; expiry: Date }> => {
-      setLoading(true);
-      setError(null);
-      try {
-        const result = await gatewayService.getRobinAddress(assetId, userAddress, recaptcha);
-        return result;
-      } catch (err) {
-        const errorMsg = formatGatewayError(err);
-        setError(errorMsg);
-        throw err;
-      } finally {
-        setLoading(false);
-      }
-    },
-    [gatewayService],
-  );
-
-  /**
    * Check if gateway supports an operation for an asset
    * @param assetId - Asset ID to check
    * @param type - Operation type ('deposit' or 'withdraw')
@@ -167,7 +133,6 @@ export const useGateway = (): UseGatewayReturn => {
     error,
     getDepositAddress,
     getDepositDetails,
-    getRobinAddress,
     getWithdrawDetails,
     hasSupportOf,
     loading,
