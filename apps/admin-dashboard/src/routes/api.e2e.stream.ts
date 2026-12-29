@@ -304,6 +304,10 @@ export async function action({ request }: ActionFunctionArgs) {
     const customSpecs = Array.isArray(body.specs) ? (body.specs as string[]) : null;
     const suite: E2ESuite =
       body.suite === 'smoke' ? 'smoke' : body.suite === 'custom' ? 'custom' : 'full';
+    // An empty list would make the workflow run every spec under the "custom" label.
+    if (suite === 'custom' && !customSpecs?.length) {
+      return Response.json({ error: 'A custom run needs at least one spec' }, { status: 400 });
+    }
     const specsToRun = customSpecs ?? (suite === 'smoke' ? SMOKE_SPECS : []);
 
     const runId = crypto.randomUUID();

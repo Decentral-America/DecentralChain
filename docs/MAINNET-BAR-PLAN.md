@@ -38,9 +38,10 @@ scheme `S`, a placeholder genesis and no peers (`node-scala/node/decentralchain-
 ## D-2. Stagenet seeds, validators and topology (ECO-2108, decided 2026-12-02)
 
 ### Decision
-- **Validators: 4.** Matches the four-node testnet and tolerates one faulty or offline validator under the BFT
-  rule (n ≥ 3f + 1).
-- **Seed nodes (peers): the same four hosts**, each listing the other three as `known-peers`; no separate seed
+- **Validators: 4.** Matches the four-node testnet and tolerates one faulty or offline validator process under
+  the BFT rule (n ≥ 3f + 1). It does not tolerate losing a machine: as on testnet, three validators share the
+  one LKE worker.
+- **Seed nodes (peers): the same four nodes**, each listing the other three as `known-peers`; no separate seed
   tier. Peer addresses go in `decentralchain-stagenet.conf` only after the hosts exist.
 - **Seed phrases and wallet passwords:** one per validator, generated at provisioning time, stored only in the
   secret manager the infra repo already uses (never in a repo, a ticket, a log or a chat). The infra owner

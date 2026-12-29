@@ -52,6 +52,12 @@ describe('POST /api/e2e/stream start: spec allowlist', () => {
     expect(dispatchWorkflow).not.toHaveBeenCalled();
   });
 
+  it('rejects a custom run with no specs', async () => {
+    expect((await start('u-empty', [])).status).toBe(400);
+    expect((await start('u-missing', undefined)).status).toBe(400);
+    expect(dispatchWorkflow).not.toHaveBeenCalled();
+  });
+
   it('dispatches listed specs', async () => {
     const specs = ['src/transactions/transfer.spec.ts', 'src/network/peers.spec.ts'];
     expect((await start('u-ok', specs)).status).toBe(200);
