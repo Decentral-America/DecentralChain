@@ -1,5 +1,5 @@
 /**
- * Last price and 24h change for many markets at once, from data-service pair
+ * Last price, 24h change and 24h volume for many markets at once, from data-service pair
  * stats (`/v0/pairs`). The stats table covers the last 24 hours, so a market
  * with no trade in that window has no entry.
  */
@@ -14,6 +14,8 @@ export interface PairStat {
   lastPrice: number;
   /** Percent change from the first to the last trade of the window. */
   change24h: number;
+  /** 24h volume in units of the amount asset. */
+  volume24h: number;
 }
 
 /**
@@ -25,7 +27,12 @@ export type PairStatsResult =
 
 interface PairsResponse {
   data: Array<{
-    data: { firstPrice: string | number; lastPrice: string | number; txsCount: number } | null;
+    data: {
+      firstPrice: string | number;
+      lastPrice: string | number;
+      txsCount: number;
+      volume: string | number;
+    } | null;
   }>;
 }
 
@@ -54,6 +61,7 @@ export function usePairStats(pairs: TradingPair[], enabled: boolean): PairStatsR
         traded.set(id, {
           change24h: first > 0 ? ((last - first) / first) * 100 : 0,
           lastPrice: last,
+          volume24h: Number(stats.volume),
         });
       });
       return traded;

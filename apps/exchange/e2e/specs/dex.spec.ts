@@ -5,6 +5,14 @@ import { ASSETS_URL, assets, BOOK, ORDER_BOOK_URL } from '../fixtures/book';
 import { expect, test } from '../fixtures/network.fixture';
 import { createLocalWallet, visit } from '../fixtures/wallet';
 
+const market = (amountAsset: string, amountAssetName: string, created: number) => ({
+  amountAsset,
+  amountAssetName,
+  created,
+  priceAsset: 'DCC',
+  priceAssetName: 'DCC',
+});
+
 test('order book rows render from the matcher response', async ({ page, network }) => {
   test.skip(
     test.info().project.name === 'live-testnet',
@@ -42,11 +50,39 @@ test('the market list renders and can be searched', async ({ page, network }) =>
   }
 });
 
-test('the markets page renders its watchlist', async ({ page }) => {
+test('the markets page lists the matcher’s visible pairs with their 24h figures', async ({
+  page,
+  network,
+}) => {
+  test.skip(
+    test.info().project.name === 'live-testnet',
+    'Needs mocked markets: testnet figures change',
+  );
+  network.override(/\/matcher\/orderbook( |\?|$)/, {
+    markets: [
+      market('BUSYID', 'BUSY', 3),
+      market('QUIETID', 'QUIET', 2),
+      market('HIDDENID', 'E2ETestTkn', 1),
+    ],
+  });
+  // One entry per requested pair, in order: only the first has traded.
+  network.override(/\/v0\/pairs/, {
+    __type: 'list',
+    data: [
+      { __type: 'pair', data: { firstPrice: 2, lastPrice: 2.5, txsCount: 3, volume: 12 } },
+      { __type: 'pair', data: null },
+    ],
+  });
   await createLocalWallet(page);
   await visit(page, '/desktop/markets');
-  await expect(page.getByRole('heading', { name: 'Watchlist' })).toBeVisible();
-  await expect(page.getByRole('main').getByRole('listitem')).toHaveCount(4);
+  const main = page.getByRole('main');
+  await expect(main.getByText('BUSY / DCC')).toBeVisible();
+  await expect(main.getByText('2.5', { exact: true })).toBeVisible();
+  await expect(main.getByText('+25.00%')).toBeVisible();
+  await expect(main.getByText('Vol 12 BUSY')).toBeVisible();
+  await expect(main.getByText('QUIET / DCC')).toBeVisible();
+  await expect(main.getByText('No trades in 24h')).toBeVisible();
+  await expect(main.getByText('E2ETestTkn')).toHaveCount(0);
 });
 
 test('the order book page renders the live book for the pair in its URL', async ({

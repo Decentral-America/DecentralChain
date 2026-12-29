@@ -27,7 +27,9 @@ const PAIRS = [
 describe('usePairStats', () => {
   it('keeps each market’s stats on its own row when another has no trades', async () => {
     post.mockResolvedValueOnce({
-      data: { data: [{ data: null }, { data: { firstPrice: 2, lastPrice: 3, txsCount: 4 } }] },
+      data: {
+        data: [{ data: null }, { data: { firstPrice: 2, lastPrice: 3, txsCount: 4, volume: 10 } }],
+      },
     });
     const { result } = renderHook(() => usePairStats(PAIRS, true), { wrapper });
     expect(result.current.status).toBe('loading');
@@ -35,7 +37,7 @@ describe('usePairStats', () => {
     await waitFor(() => expect(result.current.status).toBe('ready'));
     const stats = result.current.status === 'ready' ? result.current.traded : new Map();
     expect(stats.has('QUIET/DCC')).toBe(false);
-    expect(stats.get('BUSY/DCC')).toEqual({ change24h: 50, lastPrice: 3 });
+    expect(stats.get('BUSY/DCC')).toEqual({ change24h: 50, lastPrice: 3, volume24h: 10 });
     expect(post).toHaveBeenCalledWith('/v0/pairs', {
       matcher: expect.stringMatching(/^3/),
       pairs: ['QUIET/DCC', 'BUSY/DCC'],
