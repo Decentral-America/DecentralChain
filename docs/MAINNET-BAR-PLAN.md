@@ -38,19 +38,22 @@ scheme `S`, a placeholder genesis and no peers (`node-scala/node/decentralchain-
 ## D-2. Stagenet seeds, validators and topology (ECO-2108, decided 2026-12-02)
 
 ### Decision
-- **Validators: 4.** Matches the four-node testnet, tolerates one faulty or offline validator under the BFT
-  rule (n ≥ 3f + 1), and is small enough to run on four plain VPSes.
-- **Seed nodes (peers): the same four hosts**, each listing the other three as `known-peers`; no separate seed
+- **Validators: 4.** Matches the four-node testnet and tolerates one faulty or offline validator process under
+  the BFT rule (n ≥ 3f + 1). It does not tolerate losing a machine: as on testnet, three validators share the
+  one LKE worker.
+- **Seed nodes (peers): the same four nodes**, each listing the other three as `known-peers`; no separate seed
   tier. Peer addresses go in `decentralchain-stagenet.conf` only after the hosts exist.
 - **Seed phrases and wallet passwords:** one per validator, generated at provisioning time, stored only in the
   secret manager the infra repo already uses (never in a repo, a ticket, a log or a chat). The infra owner
   holds access; the genesis config receives public addresses and keys only.
-- **Topology: plain VPSes created from code (Terraform in the infra repo) and destroyed after the soak**, one
-  region, no shared state with testnet or mainnet, no mainnet peers, no mainnet keys.
+- **Topology: the same as testnet, one Linode VPS plus an LKE cluster** (decided 2026-12-23, ECO-2491; replaces
+  the four plain VPSes decided 2026-12-02). Created from code (Terraform in the infra repo) and destroyed after
+  the soak, no shared state with testnet or mainnet, no mainnet peers, no mainnet keys. Sizes are recorded in the
+  infra repo, `docs/decisions/2026-12-02-per-network-layout.md`.
 
 ### Reason
-The simplest topology that still exercises multi-validator consensus, is disposable, and keeps secrets out of
-version control. Kubernetes or a shared cluster would couple stagenet to testnet's blast radius.
+Stagenet rehearses testnet and mainnet operations, so it uses the deployment path those networks use. A
+separate cluster, VPS and secrets keep it disposable and apart from testnet.
 
 ### Consequences
 - ECO-2109 generates the genesis from four public keys supplied at provisioning time.
