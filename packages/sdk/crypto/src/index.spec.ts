@@ -468,6 +468,28 @@ test('signBytes/verifySignature', async () => {
   );
 });
 
+test('verifySignature returns false for a wrong signature or public key length', async () => {
+  const privateKey = await createPrivateKey(utf8Encode('1f98af466da54014bdc08bfbaaaf3c67'));
+  const publicKey = await createPublicKey(privateKey);
+  const bytes = Uint8Array.from([1, 2, 3, 4]);
+  const signature = await signBytes(privateKey, bytes);
+
+  for (const bad of [
+    new Uint8Array(0),
+    signature.slice(0, 63),
+    Uint8Array.from([...signature, 0]),
+  ]) {
+    await expect(verifySignature(publicKey, bytes, bad)).resolves.toBe(false);
+  }
+  for (const bad of [
+    new Uint8Array(0),
+    publicKey.slice(0, 31),
+    Uint8Array.from([...publicKey, 0]),
+  ]) {
+    await expect(verifySignature(bad, bytes, signature)).resolves.toBe(false);
+  }
+});
+
 describe('verifyAddress', () => {
   test.each([
     {

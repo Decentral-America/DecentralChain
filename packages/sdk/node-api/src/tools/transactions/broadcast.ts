@@ -7,13 +7,13 @@ import {
 import { broadcast } from '../../api-node/transactions';
 import { type TLong } from '../../interface';
 import { head, toArray } from '../utils';
-import wait from './wait';
+import wait, { DEFAULT_MAX_WAIT_MS } from './wait';
 
 const DEFAULT_BROADCAST_OPTIONS: IOptions = {
   chain: false,
   confirmations: -1,
-  maxWaitTime: 0,
-  requestInterval: 0,
+  maxWaitTime: DEFAULT_MAX_WAIT_MS,
+  requestInterval: 250,
 };
 
 export type TMap<MAP extends Record<string | number, unknown>, Key extends keyof MAP> = MAP[Key];
@@ -34,6 +34,7 @@ export type TMapTuple<
 export default function <T extends SignedTransaction<Transaction<TLong>>[]>(
   base: string,
   list: T,
+  options?: Partial<IOptions>,
 ): Promise<TMapTuple<T, TransactionMap, 'type'> & WithApiMixin>;
 export default function <T extends Transaction<TLong>>(
   base: string,
