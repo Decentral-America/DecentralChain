@@ -132,7 +132,7 @@ overrides:
   # glob <14.0.6 (GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g, GHSA-3g3m-2fjr-6pw4) and minimatch <11.0.8
   # (GHSA-c859-jr93-m5j4, GHSA-g3hv-75wg-m249). No backports for older majors; the named
   # glob/globSync/minimatch exports their dependents use are unchanged.
-  glob: '>=14.0.6 <15'
+  glob: '>=14.0.6 <16'
   minimatch: '>=11.0.8 <12'
   # brace-expansion <5.0.8: two DoS advisories -- CVE-2026-14257 (exponential-time
   # expansion of consecutive non-expanding {} groups, fixed 5.0.7) and
